@@ -65,3 +65,9 @@ The tools do not establish collision-free workspace, whole-body stance/swing fea
 ## Evidence status
 
 No project geometry configuration is committed by these tools. No workspace result or performance claim is made. Synthetic test fixtures are explicitly non-project values. Phase 1 remains open.
+
+## Sampled inter-leg collision screening
+
+`collision_screening.py` consumes selected joint angles from the world-frame trajectory report and approximates coxa, femur, and tibia links as capsules with explicit caller-supplied radii. It checks link pairs belonging to different legs at the supplied samples. It does not model same-leg self-collision, the body, actuators, cables, feet, ground, or collisions between samples. Placeholder radii in examples are not robot dimensions.
+
+See [sampled inter-leg collision screening](../../docs/mechanical-design/sampled-inter-leg-collision-screening.md) for the input contract, collision criterion, interpretation, and limitations.
