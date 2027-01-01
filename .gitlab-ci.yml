@@ -1,6 +1,7 @@
 workflow:
   rules:
     # Run once for merge requests, and for direct pushes to the project branches.
+    - if: '$CI_PIPELINE_SOURCE == "external_pull_request_event"'
     - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
     - if: '$CI_COMMIT_BRANCH == "feat/phase-1-mechanical-engineering"'
     - if: '$CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH'
