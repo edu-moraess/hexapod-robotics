@@ -147,3 +147,10 @@ python tools/geometry/kinematic_axis_reconciliation.py assembly_manifest.json si
 The tolerance values above illustrate syntax only; they are not project-approved acceptance limits. The tool compares analytical equations with caller-supplied manifest metadata. It does not import CAD solids or prove physical alignment or feasibility.
 
 See [analytical-to-CAD joint-axis reconciliation](../../docs/mechanical-design/analytical-cad-axis-reconciliation.md).
+
+
+## Parametric mechanical-design input register
+
+`config/mechanical-design/design-parameters.template.json` is an intentionally unpopulated six-leg input template. It separates body envelope, per-leg attachment datums, effective link lengths, joint limits, foot-contact offsets, and provenance. All unresolved numeric values are `null`; do not replace them with guessed values to make analysis run.
+
+See [parametric mechanical design input register](../../docs/mechanical-design/parametric-design-input-register.md). The template is an intake artifact, not an approved design or valid analysis configuration.
