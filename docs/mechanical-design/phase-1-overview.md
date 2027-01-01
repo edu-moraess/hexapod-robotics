@@ -4,7 +4,11 @@
 
 **Status: In progress — not approved complete.** By project-owner direction, Candidate C (18 actuated DOF; yaw-pitch-pitch per leg) is the working reference architecture for the next design iteration. This is not an architecture freeze or fabrication approval. Candidates A and B remain documented alternatives. The quantitative terrain envelope, chassis geometry, payload, gait, materials, and component lot remain unspecified.
 
-## Working reference architecture\n\n- [Mechanical reference architecture — 18 DOF](mechanical-reference-architecture.md) — joint-axis chain, frame conventions, six-leg layout template, motion objectives, actuation/power implications, and Phase 1 gates.\n\n## Candidate topologies
+## Working reference architecture
+
+- [Mechanical reference architecture — 18 DOF](mechanical-reference-architecture.md) — joint-axis chain, frame conventions, six-leg layout template, motion objectives, actuation/power implications, and Phase 1 gates.
+
+## Candidate topologies
 
 | Candidate | Definition used in the preliminary model | Main question |
 |---|---|---|
