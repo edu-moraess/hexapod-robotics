@@ -33,8 +33,8 @@ All lengths are metres and all angles are radians. The geometry values must come
 ## Run
 
 ```bash
-python tools/geometry/trajectory_reachability.py \\
-  --config path/to/world_trajectory.json \\
+python tools/geometry/trajectory_reachability.py \
+  --config path/to/world_trajectory.json \
   --out build/world_trajectory_report.json
 
 python tools/geometry/run_tests.py
