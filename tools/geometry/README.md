@@ -31,6 +31,7 @@ The configuration represents one leg in the body frame. A six-leg assembly requi
 
 ```bash
 python tools/geometry/hexapod_workspace.py --config path/to/leg_geometry.json --out build/workspace_samples.csv --summary build/workspace_summary.json
+python tools/geometry/trajectory_reachability.py --config path/to/world_trajectory.json --out build/world_trajectory_report.json
 python tools/geometry/run_tests.py
 ```
 
@@ -51,10 +52,16 @@ Inverse kinematics uses u = hypot(x-bx, y-by)-c, v = bz-z, D² = u²+v², and co
 
 The dimensionless manipulability indicator is |rho * Lf * Lt * sin(q2)| / (Lf + Lt)^3. It is a normalized determinant magnitude for this ideal 3R point-foot mapping, not a complete condition-number or force-transmission assessment.
 
+## World-frame sampled trajectory extension
+
+The `trajectory_reachability.py` utility accepts six world-frame foot targets and a world-frame body pose at each strictly increasing timestamp. It applies the declared Z-Y-X rotation convention, transforms targets into the body frame, and evaluates the existing per-leg inverse kinematics.
+
+See [world-frame trajectory screening](../../docs/mechanical-design/world-frame-trajectory-screening.md) for the input contract, coordinate convention, output interpretation, and limitations. Only supplied samples are evaluated; interpolation, branch continuity, collisions, contact forces, stability, and actuator feasibility are not covered.
+
 ## Limitations
 
-The tool does not establish collision-free workspace, whole-body stance/swing feasibility, contact-force feasibility, friction, support margin, dynamic stability, actuator torque/speed/current/thermal limits, power, battery sizing, structural deflection, backlash, or manufacturing tolerance. Joint-grid sampling can miss narrow reachable regions. Point-foot geometry omits the actual foot/contact offset and must be replaced with CAD-derived transforms before final validation.
+The tools do not establish collision-free workspace, whole-body stance/swing feasibility, contact-force feasibility, friction, support margin, dynamic stability, actuator torque/speed/current/thermal limits, power, battery sizing, structural deflection, backlash, or manufacturing tolerance. Joint-grid sampling can miss narrow reachable regions. Point-foot geometry omits the actual foot/contact offset and must be replaced with CAD-derived transforms before final validation.
 
 ## Evidence status
 
-No project geometry configuration is committed by this tool addition. No workspace result or performance claim is made. Synthetic test fixtures are explicitly non-project values. Phase 1 remains open.
+No project geometry configuration is committed by these tools. No workspace result or performance claim is made. Synthetic test fixtures are explicitly non-project values. Phase 1 remains open.
