@@ -63,9 +63,17 @@ def _candidate_for_subset(points, target, indices, tolerance):
     k = len(columns)
     if k <= 3:
         # Full-column-rank least-squares normal equations; exactness is checked below.
-        gram = [[sum(col[r] * col[c] for col in columns)
-                 for c in range(k)] for r in range(k)]
-        rhs = [sum(col[r] * target[r] for col in columns) for r in range(k)]
+        # A has shape (3, k). Build A^T A and A^T b with
+        # contact columns indexed explicitly; include all three equilibrium
+        # equations even when only one or two contacts are active.
+        gram = [[
+            sum(columns[j][r] * columns[l][r] for r in range(3))
+            for l in range(k)
+        ] for j in range(k)]
+        rhs = [
+            sum(columns[j][r] * target[r] for r in range(3))
+            for j in range(k)
+        ]
         weights = _solve_square(gram, rhs, tolerance)
         if weights is None:
             return None
