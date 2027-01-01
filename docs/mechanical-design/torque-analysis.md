@@ -27,11 +27,11 @@ Equivalently, stack the active-contact Jacobians and forces and use the transpos
 
 ```text
 M(q) q_ddot + C(q,q_dot) q_dot + g(q)
-  = tau_act + sum_{i in S} J_v,i(q)^T F_ext,i + tau_friction,on_robot
+  = tau_act + sum_{i in S} J_{v,i}(q)^T F_{ext,i} + tau_friction,on_robot
 
 tau_act
   = M(q) q_ddot + C(q,q_dot) q_dot + g(q)
-    - sum_{i in S} J_v,i(q)^T F_ext,i - tau_friction,on_robot
+    - sum_{i in S} J_{v,i}(q)^T F_{ext,i} - tau_friction,on_robot
 ```
 
 Here `g(q)` is the generalized gravity term in the dynamics model. It is not itself a measured actuator torque; the actuator effort needed to compensate gravity appears through this term in the inverse-dynamics equation. `tau_friction,on_robot` is the signed generalized friction torque exerted on the robot; do not substitute a positively valued motor-loss magnitude without defining its sign. A robot-on-ground wrench has the opposite sign and must be reversed before use here. Reference [12] supports the Jacobian-transpose mapping but does not itself fix this action–reaction convention. For the planar pitch chain, a static vertical point load `F_z` at the toe contributes a pitch moment with magnitude equal to the vertical force times the horizontal moment arm; its sign follows from the configured `J_v(q)` and the declared force convention.
