@@ -58,6 +58,14 @@ The `trajectory_reachability.py` utility accepts six world-frame foot targets an
 
 See [world-frame trajectory screening](../../docs/mechanical-design/world-frame-trajectory-screening.md) for the input contract, coordinate convention, output interpretation, and limitations. Only supplied samples are evaluated. A discrete dynamic-programming selector chooses a minimum-travel IK candidate sequence per leg and reports sampled joint velocity/acceleration; it does not establish between-sample feasibility or apply actuator limits. Collisions, contact forces, stability, and actuator feasibility remain outside scope.
 
+## 3D frictional contact static-equilibrium candidate
+
+The `frictional_contact_equilibrium_3d.py` module evaluates static force and moment balance for three to six explicitly supplied active point contacts. It uses per-contact world-frame normal/tangent bases, unilateral normal reactions, and a conservative eight-facet inscribed approximation of the Coulomb friction cone. The minimum-norm solution is computed by Dykstra projections onto the equilibrium affine space and linear inequality half-spaces; the result reports feasibility, inequality, step, and projection-optimality checks. Equality inconsistency can establish mathematical infeasibility; failure to converge on the inequality intersection returns `SOLVER_INDETERMINATE`, not a guessed infeasibility result.
+
+Input requires explicit mass, centre of mass, gravity vector, all contact frames and friction coefficients, provenance source/revision, and positive solver tolerances. No physical defaults are injected. The command-line interface accepts a JSON input via `--input` and optionally writes `--output`.
+
+See [3D frictional contact static equilibrium](../../docs/mechanical-design/three-dimensional-frictional-contact-equilibrium.md) for equations, input/result contract, verification gates, and limitations. Synthetic unit tests are in `tests/test_frictional_contact_equilibrium_3d.py`. This is an implementation candidate pending execution in Colab; it does not provide project-specific load results or physical validation.
+
 ## Limitations
 
 The tools do not establish collision-free workspace, whole-body stance/swing feasibility, contact-force feasibility, friction, support margin, dynamic stability, actuator torque/speed/current/thermal limits, power, battery sizing, structural deflection, backlash, or manufacturing tolerance. Joint-grid sampling can miss narrow reachable regions. Point-foot geometry omits the actual foot/contact offset and must be replaced with CAD-derived transforms before final validation.
