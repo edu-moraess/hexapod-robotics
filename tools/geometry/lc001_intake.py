@@ -118,6 +118,10 @@ def _verify_artifact(root: Path, record: dict, group: str, blockers: list[str]) 
     if not isinstance(relative, str) or not relative.strip():
         blockers.append(f"{prefix}.path is missing.")
         return
+    relative_path = Path(relative)
+    if relative_path.is_absolute() or ".." in relative_path.parts:
+        blockers.append(f"{prefix}.path must be a normalized package-relative path.")
+        return
     if not isinstance(digest, str) or not re.fullmatch(r"[0-9a-fA-F]{64}", digest):
         blockers.append(f"{prefix}.sha256 must be a 64-character hexadecimal digest.")
         return
@@ -170,7 +174,9 @@ def validate_lc001_intake(data: dict, package_root: str | Path) -> dict:
         record = _mapping(artifacts[group], f"artifacts.{group}")
         _verify_artifact(Path(package_root), record, group, blockers)
         covers = record.get("covers_fields")
-        if not isinstance(covers, list) or not REQUIRED_FIELDS[group].issubset(set(covers)):
+        if (not isinstance(covers, list)
+                or any(not isinstance(item, str) for item in covers)
+                or not REQUIRED_FIELDS[group].issubset(set(covers))):
             blockers.append(
                 f"artifacts.{group}.covers_fields must include {sorted(REQUIRED_FIELDS[group])}."
             )
@@ -225,6 +231,11 @@ def validate_lc001_intake(data: dict, package_root: str | Path) -> dict:
                 for field in ("source_id", "test_method", "conditions", "revision"):
                     if not isinstance(evidence.get(field), str) or not evidence[field].strip():
                         blockers.append(f"{label}.friction_evidence.{field} is required.")
+                contact_source = artifacts.get("contacts", {}).get("revision")
+                if evidence.get("source_id") != contact_source:
+                    blockers.append(f"{label}.friction_evidence.source_id must match the released contacts artifact revision.")
+                if evidence.get("revision") != contact_source:
+                    blockers.append(f"{label}.friction_evidence.revision must match the released contacts artifact revision.")
             parsed_contacts.append({
                 "id": cid, "state": contact.get("state"),
                 "point_world_m": point, "normal_world": normal,
