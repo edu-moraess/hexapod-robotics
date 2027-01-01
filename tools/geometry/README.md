@@ -77,3 +77,9 @@ See [sampled inter-leg collision screening](../../docs/mechanical-design/sampled
 `intra_leg_collision_screening.py` checks the non-adjacent coxa/tibia capsule pair within each leg at supplied trajectory samples. Adjacent link pairs are excluded because their capsules meet at designed joints. Radii remain caller-supplied; no project dimensions are assumed.
 
 See [sampled intra-leg self-collision screening](../../docs/mechanical-design/sampled-intra-leg-self-collision-screening.md) for the criterion, input contract, and limitations.
+
+## Sampled leg-link versus body-envelope screening
+
+`body_envelope_collision_screening.py` screens selected leg-link capsules against a caller-supplied body-frame axis-aligned bounding box. Femur and tibia are checked by default; coxa is excluded because its attachment may intentionally intersect the body boundary. The box and link radii are placeholders until derived from CAD or measurements.
+
+See [sampled body-envelope collision screening](../../docs/mechanical-design/sampled-body-envelope-collision-screening.md) for the distance criterion, input contract, and limitations.
