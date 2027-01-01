@@ -55,5 +55,6 @@ See the [main report](../../reports/phase-1/phase-1-mechanical-engineering-repor
 
 [1]: https://towerpro.com.tw/product/mg90s-3/ "TowerPro MG90S product specification"
 [2]: https://www.pololu.com/blog/16/electrical-characteristics-of-servos-and-introduction-to-the-servo-control-interface "Pololu electrical characteristics of servos"
+[8]: https://lall.stanford.edu/papers/bretl_eqmcut_ieee_tro_projection_2008_08_01_01/pubdata/entry.pdf "Bretl and Lall, Testing static equilibrium for legged robots"
 [10]: https://www.mdpi.com/2076-3417/11/22/10705 "Shi et al., Structural Design, Simulation and Experiment of Quadruped Robot"
 [12]: https://modernrobotics.northwestern.edu/nu-gm-book-resource/11-5-force-control/ "Modern Robotics, Jacobian-transpose force control"
