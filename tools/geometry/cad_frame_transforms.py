@@ -11,7 +11,10 @@ or inspect CAD solids.
 """
 from __future__ import annotations
 
+import argparse
+import json
 import math
+from pathlib import Path
 from typing import Any, Sequence
 
 from cad_manifest import ManifestError, validate_manifest
@@ -78,15 +81,6 @@ def rotation_from_xyz(
         return _mat3_multiply(_mat3_multiply(rz, ry), rx)
     raise ManifestError(
         "rotation convention must be 'intrinsic_xyz' or 'extrinsic_xyz'."
-    )
-
-
-def _identity4() -> tuple[tuple[float, ...], ...]:
-    return (
-        (1.0, 0.0, 0.0, 0.0),
-        (0.0, 1.0, 0.0, 0.0),
-        (0.0, 0.0, 1.0, 0.0),
-        (0.0, 0.0, 0.0, 1.0),
     )
 
 
@@ -227,3 +221,26 @@ def evaluate_frame_transforms(manifest: dict[str, Any]) -> dict[str, Any]:
             "No collision, clearance, tolerance, mass-property, or physical-feasibility analysis is performed.",
         ],
     }
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("manifest", type=Path, help="CAD manifest JSON file")
+    parser.add_argument("--out", type=Path, help="Optional JSON report destination")
+    args = parser.parse_args()
+    try:
+        manifest = json.loads(args.manifest.read_text(encoding="utf-8"))
+        report = evaluate_frame_transforms(manifest)
+    except (OSError, json.JSONDecodeError, ManifestError) as exc:
+        parser.exit(2, f"INVALID: {exc}\\n")
+    rendered = json.dumps(report, indent=2, sort_keys=True) + "\\n"
+    if args.out:
+        args.out.parent.mkdir(parents=True, exist_ok=True)
+        args.out.write_text(rendered, encoding="utf-8")
+    else:
+        print(rendered, end="")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
