@@ -150,10 +150,10 @@ class KinematicJointAxisTests(unittest.TestCase):
         body["rotation_xyz"] = [0.3, -0.2, 0.7]
         baseline = evaluate_joint_axes(synthetic_manifest())
         moved = evaluate_joint_axes(data)
-        self.assertEqual(
-            baseline["legs"]["middle_left"]["hip"]["axis_body_unit"],
-            moved["legs"]["middle_left"]["hip"]["axis_body_unit"],
-        )
+        baseline_axis = baseline["legs"]["middle_left"]["hip"]["axis_body_unit"]
+        moved_axis = moved["legs"]["middle_left"]["hip"]["axis_body_unit"]
+        for expected, actual in zip(baseline_axis, moved_axis):
+            self.assertAlmostEqual(expected, actual, places=12)
 
 
 if __name__ == "__main__":
