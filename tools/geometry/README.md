@@ -56,7 +56,7 @@ The dimensionless manipulability indicator is |rho * Lf * Lt * sin(q2)| / (Lf + 
 
 The `trajectory_reachability.py` utility accepts six world-frame foot targets and a world-frame body pose at each strictly increasing timestamp. It applies the declared Z-Y-X rotation convention, transforms targets into the body frame, and evaluates the existing per-leg inverse kinematics.
 
-See [world-frame trajectory screening](../../docs/mechanical-design/world-frame-trajectory-screening.md) for the input contract, coordinate convention, output interpretation, and limitations. Only supplied samples are evaluated; interpolation, branch continuity, collisions, contact forces, stability, and actuator feasibility are not covered.
+See [world-frame trajectory screening](../../docs/mechanical-design/world-frame-trajectory-screening.md) for the input contract, coordinate convention, output interpretation, and limitations. Only supplied samples are evaluated. A discrete dynamic-programming selector chooses a minimum-travel IK candidate sequence per leg and reports sampled joint velocity/acceleration; it does not establish between-sample feasibility or apply actuator limits. Collisions, contact forces, stability, and actuator feasibility remain outside scope.
 
 ## Limitations
 
