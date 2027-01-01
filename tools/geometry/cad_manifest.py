@@ -70,7 +70,7 @@ def validate_manifest(data: dict, *, verify_source: bool = False,
     if root.get("schema_version") != SCHEMA_VERSION:
         raise ManifestError(f"schema_version must be {SCHEMA_VERSION!r}.")
     status = root.get("status")
-    if status not in {"draft", "released"}:
+    if not isinstance(status, str) or status not in {"draft", "released"}:
         raise ManifestError("status must be 'draft' or 'released'.")
 
     assembly = _mapping(root.get("assembly"), "assembly")
@@ -80,19 +80,25 @@ def validate_manifest(data: dict, *, verify_source: bool = False,
     source = _mapping(assembly.get("source"), "assembly.source")
     source_file = _text(source.get("file"), "assembly.source.file")
     source_format = _text(source.get("format"), "assembly.source.format").lower().lstrip(".")
-    if source_format not in FORMATS:
+    if not isinstance(source_format, str) or source_format not in FORMATS:
         raise ManifestError(f"Unsupported source format: {source_format}.")
     digest = _text(source.get("sha256"), "assembly.source.sha256").lower()
     if not re.fullmatch(r"[0-9a-f]{64}", digest):
         raise ManifestError("assembly.source.sha256 must be a 64-character hex SHA256.")
 
     units = _mapping(assembly.get("units"), "assembly.units")
-    if units.get("length") not in LENGTH_UNITS:
+    if not isinstance(units.get("length"), str) or units.get("length") not in LENGTH_UNITS:
         raise ManifestError("assembly.units.length must be 'm' or 'mm'.")
-    if units.get("angle") not in ANGLE_UNITS:
+    if not isinstance(units.get("angle"), str) or units.get("angle") not in ANGLE_UNITS:
         raise ManifestError("assembly.units.angle must be 'rad' or 'deg'.")
-    if units.get("mass") not in MASS_UNITS:
+    if not isinstance(units.get("mass"), str) or units.get("mass") not in MASS_UNITS:
         raise ManifestError("assembly.units.mass must be 'kg' or 'g'.")
+
+    convention = assembly.get("rotation_convention")
+    if not isinstance(convention, str) or convention not in {"intrinsic_xyz", "extrinsic_xyz"}:
+        raise ManifestError(
+            "assembly.rotation_convention must be 'intrinsic_xyz' or 'extrinsic_xyz'."
+        )
 
     frames = root.get("frames")
     if not isinstance(frames, list) or not frames:
@@ -104,7 +110,7 @@ def validate_manifest(data: dict, *, verify_source: bool = False,
         if frame_id in frame_map:
             raise ManifestError(f"Duplicate frame id: {frame_id}.")
         kind = frame.get("kind")
-        if kind not in FRAME_KINDS:
+        if not isinstance(kind, str) or kind not in FRAME_KINDS:
             raise ManifestError(f"Invalid frame kind for {frame_id}: {kind!r}.")
         parent = frame.get("parent")
         if parent is not None:
@@ -116,7 +122,7 @@ def validate_manifest(data: dict, *, verify_source: bool = False,
         if kind in {"leg_root", "joint_axis", "foot_contact"}:
             if leg not in LEG_IDS:
                 raise ManifestError(f"Frame {frame_id} requires a valid leg identifier.")
-        if kind == "joint_axis" and joint not in JOINT_IDS:
+        if kind == "joint_axis" and (not isinstance(joint, str) or joint not in JOINT_IDS):
             raise ManifestError(f"Joint-axis frame {frame_id} requires yaw, hip, or knee.")
         translation = _finite_vector(frame.get("translation"), 3,
                                       f"frame {frame_id}.translation")
@@ -143,6 +149,46 @@ def validate_manifest(data: dict, *, verify_source: bool = False,
     body_frames = [f for f in frame_map.values() if f["kind"] == "body"]
     if len(body_frames) != 1 or body_frames[0]["parent"] is not None:
         raise ManifestError("Exactly one root body frame with no parent is required.")
+    body_id = next(frame_id for frame_id, frame in frame_map.items()
+                   if frame["kind"] == "body")
+    semantic_frames = {}
+    for frame_id, frame in frame_map.items():
+        kind, leg, joint = frame["kind"], frame["leg"], frame["joint"]
+        if kind in {"leg_root", "joint_axis", "foot_contact"}:
+            key = (kind, leg, joint)
+            if key in semantic_frames:
+                raise ManifestError(
+                    f"Duplicate semantic frame for {kind}, leg {leg}, joint {joint}."
+                )
+            semantic_frames[key] = frame_id
+        if kind == "leg_root" and frame["parent"] != body_id:
+            raise ManifestError(f"Leg-root frame {frame_id} must be parented to the body frame.")
+        if kind == "joint_axis":
+            parent_spec = {
+                "yaw": ("leg_root", None),
+                "hip": ("joint_axis", "yaw"),
+                "knee": ("joint_axis", "hip"),
+            }[joint]
+            expected_parent = next((
+                candidate_id for candidate_id, candidate in frame_map.items()
+                if candidate["kind"] == parent_spec[0]
+                and candidate["leg"] == leg
+                and candidate["joint"] == parent_spec[1]
+            ), None)
+            if expected_parent is None or frame["parent"] != expected_parent:
+                raise ManifestError(
+                    f"Joint frame {frame_id} must be parented to the {parent_spec[1] or 'leg-root'} frame for {leg}."
+                )
+        if kind == "foot_contact":
+            knee_id = next((
+                candidate_id for candidate_id, candidate in frame_map.items()
+                if candidate["kind"] == "joint_axis"
+                and candidate["leg"] == leg and candidate["joint"] == "knee"
+            ), None)
+            if knee_id is None or frame["parent"] != knee_id:
+                raise ManifestError(
+                    f"Foot-contact frame {frame_id} must be parented to the knee frame for {leg}."
+                )
 
     components = root.get("components")
     if not isinstance(components, list):
@@ -155,15 +201,24 @@ def validate_manifest(data: dict, *, verify_source: bool = False,
         if component_id in component_ids:
             raise ManifestError(f"Duplicate component id: {component_id}.")
         component_ids.add(component_id)
-        if component.get("role") not in ROLES:
+        if not isinstance(component.get("role"), str) or component.get("role") not in ROLES:
             raise ManifestError(f"Invalid role for component {component_id}.")
         _text(component.get("source_instance"), f"component {component_id}.source_instance")
         frame_ref = _text(component.get("frame"), f"component {component_id}.frame")
         if frame_ref not in frame_map:
             raise ManifestError(f"Component {component_id} references missing frame {frame_ref}.")
         leg = component.get("leg")
-        if leg is not None and leg not in LEG_IDS:
+        if leg is not None and (not isinstance(leg, str) or leg not in LEG_IDS):
             raise ManifestError(f"Component {component_id} has invalid leg identifier.")
+        frame_leg = frame_map[frame_ref]["leg"]
+        if frame_leg is not None and leg != frame_leg:
+            raise ManifestError(
+                f"Component {component_id} leg does not match its referenced frame."
+            )
+        if component["role"] in {"coxa", "femur", "tibia", "foot"} and leg is None:
+            raise ManifestError(
+                f"Leg-specific component {component_id} requires a leg identifier."
+            )
         if leg is not None:
             component_roles_by_leg[leg].add(component["role"])
 
@@ -171,13 +226,15 @@ def validate_manifest(data: dict, *, verify_source: bool = False,
     if not isinstance(exclusions, list):
         raise ManifestError("collision_pair_rules must be an array.")
     pair_ids = set()
+    pair_keys = set()
     for index, rule in enumerate(exclusions):
         rule = _mapping(rule, f"collision_pair_rules[{index}]")
         pair_id = _text(rule.get("id"), f"collision_pair_rules[{index}].id")
         if pair_id in pair_ids:
             raise ManifestError(f"Duplicate collision-pair rule id: {pair_id}.")
         pair_ids.add(pair_id)
-        if rule.get("classification") not in {
+        classification = rule.get("classification")
+        if not isinstance(classification, str) or classification not in {
             "prohibited", "intentional_interface", "excluded_by_rule"
         }:
             raise ManifestError(f"Invalid collision-pair classification in {pair_id}.")
@@ -188,6 +245,22 @@ def validate_manifest(data: dict, *, verify_source: bool = False,
         if rule["component_a"] == rule["component_b"]:
             raise ManifestError(f"Rule {pair_id} must reference two distinct components.")
         _text(rule.get("rationale"), f"rule {pair_id}.rationale")
+        pair_key = frozenset((rule["component_a"], rule["component_b"]))
+        if pair_key in pair_keys:
+            raise ManifestError(f"Duplicate collision-pair definition in {pair_id}.")
+        pair_keys.add(pair_key)
+        if classification == "excluded_by_rule":
+            _text(rule.get("owner"), f"rule {pair_id}.owner")
+            review_date = _text(rule.get("review_date"), f"rule {pair_id}.review_date")
+            if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", review_date):
+                raise ManifestError(f"rule {pair_id}.review_date must use YYYY-MM-DD.")
+            try:
+                from datetime import date
+                date.fromisoformat(review_date)
+            except ValueError:
+                raise ManifestError(f"rule {pair_id}.review_date is not a valid calendar date.") from None
+        if classification == "intentional_interface":
+            _text(rule.get("interface_id"), f"rule {pair_id}.interface_id")
 
     missing = []
     required = {
