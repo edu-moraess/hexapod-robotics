@@ -34,6 +34,40 @@ Tripod gait remains a candidate baseline for level, predictable ground. It is **
 
 A slower or more conservative sequence (for example, ripple or wave-style support) may be considered if it improves support continuity, but it must be compared against the same mission and hardware constraints. No gait is selected by this document.
 
+## Provisional obstacle screening levels (not approved capabilities)
+
+Until the link geometry is defined, use the total nominal leg-link length
+`L_leg = L_f + L_t` as a dimensionless reference for candidate screening.
+For Candidate A, use its corresponding articulated-link reach definition and
+report the mapping explicitly; do not silently equate unlike topologies.
+
+The following are **proposed simulation screening points**, not measured
+performance, final system requirements, or a promise that the robot can clear
+these obstacles:
+
+| Screening case | Provisional vertical terrain variation | Purpose |
+|---|---:|---|
+| U1 — small irregularity | `0.10 L_leg` | Different foot-contact elevations and modest unevenness. |
+| U2 — larger irregularity / low rock | `0.15 L_leg` | Swing clearance, foothold selection, and posture adaptation. |
+| S1 — low step | `0.20 L_leg` | First elevated-obstacle feasibility case. |
+| S2 — higher step | `0.30 L_leg` | Stretch screening case; likely to expose reach, collision, and torque limits. |
+
+These ratios are deliberately provisional engineering test points chosen to
+compare candidate workspaces before physical dimensions are available. They
+must be revisited after link lengths, foot geometry, body clearance, joint
+limits, and actuator ratings are known. A ratio alone does not define a
+traversable obstacle: horizontal depth, top-surface width, edge shape, approach
+distance, friction, and the available landing area must also be parameterized.
+For each case, report success/failure and the limiting cause (reachability,
+collision, support/contact-force feasibility, friction, torque, or control
+uncertainty); do not label a case passed merely because an IK solution exists.
+
+The initial simulation matrix should therefore include U1, U2, S1, and S2 as
+separate cases, plus flat ground, ramp, cross-slope, and mixed transitions.
+Absolute heights in millimetres, gap width, slope angles, speed, payload, and
+operating duration remain TBD until the mission envelope and mechanical
+geometry are jointly reviewed. No vertical-wall or ceiling climbing is implied.
+
 ## Initial terrain verification matrix
 
 Use these as qualitative scenario classes for requirements and simulation design. They do not define numeric capability limits.
