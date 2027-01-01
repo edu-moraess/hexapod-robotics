@@ -197,7 +197,7 @@ A camera or depth sensor may later provide terrain geometry and candidate footho
 
 No numeric scores are assigned because the project's weights and target values are not defined. Full rationale is in [`architecture-comparison.md`](../../docs/mechanical-design/architecture-comparison.md).
 
-## CAD and model specification
+The next geometry-design increment is documented in the [parametric geometry design space](../../docs/mechanical-design/geometry-design-space.md). A dependency-free [single-leg workspace screening tool](../../tools/geometry/README.md) has also been added; its synthetic tests are not project dimensions or validation results.\n\n## CAD and model specification
 
 Once inputs are approved, a FreeCAD model could use named parameters for chassis dimensions, six attachment locations/azimuths, segment lengths/envelopes, joint limits, ground clearance, and candidate configuration A/B/C, with separate assemblies, coordinate frames, verified actuator envelopes, and swept-volume checks. The FreeCAD wiki documents geometry definitions and feature/object properties [11]; that general capability does not establish a parametric model, constraints, or robot CAD artifact in this project.
 
