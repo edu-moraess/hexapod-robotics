@@ -27,15 +27,16 @@ The actual MG90S current specification is absent from the manufacturer product p
 For an actuator set, calculate:
 
 ```text
-I_peak,bus >= sum_i I_peak,i,credible simultaneous case + I_logic + I_aux
-I_average,bus = time-average(sum_i I_i(t) + I_logic(t) + I_aux(t))
-E_battery >= P_average × runtime / usable_fraction / conversion_efficiency
-C_Ah >= I_average × runtime_h / usable_fraction
+I_peak,rail >= sum_i I_peak,i,credible concurrent case + I_logic,rail + I_aux,rail
+I_average,rail = time-average(sum_i I_i(t) + I_logic,rail(t) + I_aux,rail(t))
+P_avg,load = time-average(sum_k V_k I_k(t))
+E_batt,nom >= P_avg,load × runtime / (eta_path × f_usable)
+C_Ah >= E_batt,nom / V_batt,nom
 ```
 
-Then verify the battery's discharge rating, regulator continuous/peak capability, wiring/connectors, voltage droop, fusing, reverse-polarity/short protection, thermal limits, and transient response. Peak coincidence must reflect gait and contact loads rather than blindly summing all stall currents or assuming they never coincide.
+Current sums are per rail/bus and include only loads on that same electrical bus; do not add currents from different-voltage rails to estimate battery amp-hours. Compute average load power across all rails using their voltages and currents, then convert to nominal battery energy/capacity using the path efficiency and usable-energy fraction. Keep units consistent. Verify the battery discharge rating, regulator continuous/peak capability, wiring/connectors, voltage droop, fusing, reverse-polarity/short protection, thermal limits, and transient response. Peak coincidence must reflect gait and contact loads rather than blindly summing all stall currents or assuming they never coincide.
 
-Use a dedicated servo power rail selected for the verified actuator voltage and current; keep the logic rail within the selected ESP32 board/module requirements. Grounds must be referenced appropriately for signal return, unless galvanic isolation is deliberately designed. Do not route servo current through ESP32 GPIO or the PCA9685 IC. Espressif specifies a 2.3–3.6 V ESP32 supply range and recommends 3.3 V with at least 500 mA external supply for the chip-level reference; the exact module/board needs its own design check [4]. NXP specifies PCA9685 as a 16-channel LED PWM controller, with LED output-stage current limits of 25 mA sink/10 mA source at 5 V; this is not a servo motor power output [3].
+Use a dedicated servo power rail selected for the verified actuator voltage and current; keep the logic rail within the selected ESP32 board/module requirements. Grounds must be referenced appropriately for signal return, unless galvanic isolation is deliberately designed. Do not route servo current through ESP32 GPIO or the PCA9685 IC. Espressif's ESP32 Series Datasheet v5.3 recommends 3.3 V and at least 500 mA supply capability at chip level; the 2.3 V minimum applies only without in-package flash/PSRAM, while variants with 3.3 V in-package flash/PSRAM have a 3.0 V minimum. This is chip-level guidance, not a board-current measurement or universal regulator rating; check the exact chip/module/board and peripheral loads [4]. NXP specifies PCA9685 as a 16-channel LED PWM controller, with totem-pole LED output-stage ratings of 25 mA sink/10 mA source at 5 V; these are not servo motor power ratings [3].
 
 The manufacturer's MG90S page has an internally unclear voltage listing: stall torque is listed at 4.8 V and 6.6 V, speed at 4.8 V and 6.0 V, while the operating-voltage line states 4.8 V [1]. Ask the supplier to confirm the exact allowable range for the actual unit before choosing a rail. Do not infer a 6.6 V operating limit from the stall-torque datapoint.
 
@@ -47,7 +48,7 @@ See the [main report](../../reports/phase-1/phase-1-mechanical-engineering-repor
 
 ## References
 
-[1]: https://towerpro.com.tw/product/mg90s-3/ "TowerPro MG90S product specification"
-[2]: https://www.pololu.com/blog/16/electrical-characteristics-of-servos-and-introduction-to-the-servo-control-interface "Pololu electrical characteristics of servos"
-[3]: https://www.nxp.com/products/power-drivers/lighting-driver-and-control-ics/led-drivers/16-channel-12-bit-pwm-fm-plus-ic-bus-led-driver:PCA9685 "NXP PCA9685 product page and datasheet"
-[4]: https://documentation.espressif.com/esp32_datasheet_en.html "Espressif ESP32 series datasheet"
+[1]: https://towerpro.com.tw/product/mg90s-3/ "TowerPro, MG90S product page (no publication/revision date stated)"
+[2]: https://www.pololu.com/blog/16/electrical-characteristics-of-servos-and-introduction-to-the-servo-control-interface "Jan, Electrical characteristics of servos and introduction to the servo control interface, 3 February 2011 (generic servo guidance)"
+[3]: https://www.nxp.com/products/power-drivers/lighting-driver-and-control-ics/led-drivers/16-channel-12-bit-pwm-fm-plus-ic-bus-led-driver:PCA9685 "NXP, 16-Channel, 12-bit PWM Fm+ I²C-Bus LED Driver; datasheet Rev. 4.0, 16 April 2015"
+[4]: https://documentation.espressif.com/esp32_datasheet_en.html "Espressif, ESP32 Series Datasheet, v5.3, July 2026"

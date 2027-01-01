@@ -3,9 +3,9 @@
 - **Project:** Hexapod Robotics — ArqTech Labs
 - **Repository:** `edu-moraess/hexapod-robotics`
 - **Report date:** 2027-01-01
-**Status:** Phase 1 in progress. This is a preliminary, parametric engineering assessment; it is not an approved architecture or a completed mechanical design.
+**Status:** Phase 1 in progress. This is a preliminary analytical assessment with configurable unknowns; it is not an approved architecture, completed mechanical design, or parametric CAD model.
 
-Under the explicit models used here, **C (yaw-pitch-pitch) is the strongest kinematic candidate for a robot that must place all six feet independently in forward, lateral, vertical, and turning motions**. **B (pitch-pitch) is the lower-complexity candidate for primarily fore/aft walking on a flat surface**. **A (yaw-pitch with one rigid distal link) has a severe stance-placement constraint at fixed body height**. These findings do not select an architecture: the intended locomotion envelope, payload, geometry, component lot, and cost target remain unapproved.
+Under the explicit models used here, **C (yaw-pitch-pitch) is the strongest kinematic candidate for a robot that must place all six feet independently in forward, lateral, vertical, and turning motions**. **B (pitch-pitch) is the lower-complexity candidate for primarily fore/aft walking on a flat surface**. **A, modeled as vertical yaw, fixed coxa offset, one pitch joint, and one rigid distal link, constrains stance placement at fixed body height**. These findings do not select an architecture: the intended locomotion envelope, payload, geometry, component lot, and cost target remain unapproved.
 
 ## Requirements and evidence classification
 
@@ -15,10 +15,10 @@ Under the explicit models used here, **C (yaw-pitch-pitch) is the strongest kine
 | Confirmed | Candidate A's lateral neutral orientation near ±90° to the body longitudinal axis is a proposal, not a fixed requirement. | Keep each leg azimuth as a design parameter. |
 | Confirmed | Dimensions, links, joint travel, mass, payload, speed, foot-lift height, power, cost, and final hardware are not fixed. | Keep them configurable; do not infer final values. |
 | Confirmed | Phase 1 must compare geometry, kinematics, mechanical loading, stability, mass, electrical power, fabrication, maintenance, and expansion. | Use equations and evidence where possible, and mark unavailable numerical outputs. |
-| Hypothesis A | A has a vertical yaw axis, a fixed coxa offset, one pitch joint, and one rigid distal link. | This minimal interpretation allows a definite forward map. The project owner must confirm or replace it. |
+| Hypothesis A | A has a vertical yaw axis, a fixed coxa offset, one pitch joint, and one rigid distal link. | This is only the assumed mechanism for the conditional analysis. The intended post-pitch linkage remains unresolved. |
 | Hypothesis B | B has two pitch joints in one fixed vertical plane per leg. | Plane azimuth can vary by leg, but there is no active out-of-plane foot coordinate. |
 | Hypothesis C | C has a vertical yaw axis followed by two pitch links. | Standard yaw plus planar 2R leg model; offsets and sign conventions remain parameters. |
-| Sourced datum | TowerPro lists MG90S mass 13.4 g and stall torque 1.8 kgf·cm at 4.8 V and 2.2 kgf·cm at 6.6 V. | Convert to SI and calculate actuator-only reference subtotals. Not a selected actuator or verified procurement-lot value [1]. |
+| Sourced datum | TowerPro lists MG90S mass 13.4 g and prints stall-torque units as 1.8 kg/cm at 4.8 V and 2.2 kg/cm at 6.6 V. | SI conversions below are conditional on interpreting the printed unit as kgf·cm. Neither value is verified for the procurement lot [1]. |
 | Derived estimate | 12 reference servos total 160.8 g; 18 total 241.2 g; C adds 80.4 g over either 12-servo option. | Product of stated unit mass and actuator count only. It excludes every other robot part. |
 | Unknown | Application, terrain, stride, body pose, materials, dimensions, payload distribution, friction, servo current/continuous torque, fabrication process, supplier prices, and service life. | No numerical load, battery, total mass, cost, static margin, or measured workspace is asserted. |
 
@@ -43,7 +43,7 @@ z = z_i - L sin(q)
 
 This map has two joint variables. The foot therefore lies on a two-dimensional surface in 3D; it does not occupy a three-dimensional volume. The pitch angle simultaneously changes radial reach and height. If the body remains level at a fixed height and the foot stays on level ground, the foot-height constraint fixes `q` and therefore `rho`. Yaw then sweeps the foot around a horizontal arc at that radius. A generic stance translation changes both horizontal distance and direction from each hip, so this model cannot independently satisfy arbitrary foothold changes for three supporting legs.
 
-A's proposed neutral lateral angle near ±90° is only one parameterization to compare. It changes the direction of the swept arc, not the coupling between height and radius. If the intended A design has extra passive links, a different actuator axis, or intentional body-height motion, its actual linkage must be specified before this conclusion can be applied to that different mechanism.
+A's proposed neutral lateral angle near ±90° is only one parameterization to compare. It changes the direction of the swept arc, not the coupling between height and radius. This conclusion applies only to the assumed vertical yaw, fixed coxa offset, one pitch joint, and rigid distal link. The project's intended post-pitch linkage and joint-axis arrangement remain unresolved; a different mechanism requires its own model before the conclusion can be applied.
 
 ### B — fixed-plane pitch-pitch
 
@@ -56,7 +56,7 @@ y = y_i + s sin(beta_i)
 z = z_i - L_f sin(q_1) - L_t sin(q_1+q_2)
 ```
 
-After removing offset `c`, the unconstrained planar reach condition is `|L_f-L_t| <= D <= L_f+L_t`, where `D` is the distance from the first pitch axis to the foot. Joint limits and physical link envelopes reduce that workspace. The planar Jacobian determinant magnitude is `L_f L_t |sin(q_2)|`; full extension and full fold are singular or poorly conditioned [5].
+After removing offset `c`, the unconstrained planar reach condition is `|L_f-L_t| <= D <= L_f+L_t`, where `D` is the distance from the first pitch axis to the foot. Joint limits and physical link envelopes reduce that workspace. The planar Jacobian determinant magnitude, **derived here from the stated map**, is `L_f L_t |sin(q_2)|`; full extension and full fold are singular or poorly conditioned. Reference [5] supports the 2R reach boundary and boundary singularity, not this explicit determinant formula.
 
 B provides two coordinates in a fixed vertical plane: one horizontal coordinate along that plane and one vertical coordinate. It can therefore vary fore/aft stride and lift height when the relevant plane is aligned with the intended stride. It cannot independently change the foot coordinate normal to that plane. During stance, a fixed world foot imposes the body-relative velocity `-v_B - omega_B × r_i`; its horizontal part must remain along each active leg's fixed plane. Thus a common body translation or turn is feasible only when all active support legs' planes and footholds agree with that motion. A sagittal arrangement favors the motion it was aligned to; it does not establish lateral capability.
 
@@ -97,13 +97,16 @@ sum_i (r_i-r_G) × f_i = 0
 ||f_t,i|| <= mu_i f_n,i
 ```
 
-On level terrain, with exactly three non-collinear point contacts and vertical forces only, the three vertical reactions can be solved from vertical-force balance and two moment balances. Their values are the barycentric weights of the projected center of mass in the support triangle times total weight. The loads are equal only when the geometry places the center of mass at that triangle's centroid. With four or more active contacts, force sharing is generally underdetermined; it requires a load-sharing assumption or constrained optimization. A support polygon alone does not prove contact-force feasibility when friction, terrain normals, torque bounds, or dynamic motion matter [8].
+Here `f_i` is the contact force exerted by the environment on the robot. On level terrain, with exactly three non-collinear point contacts and vertical forces only, the three vertical reactions can be solved from vertical-force balance and two moment balances. Their values are the barycentric weights of the projected center of mass in the support triangle times total weight. The loads are equal only when the geometry places the center of mass at that triangle's centroid. With four or more active contacts, force sharing is generally underdetermined; it requires a load-sharing assumption or constrained optimization. A support polygon alone does not prove contact-force feasibility when friction, terrain normals, torque bounds, or dynamic motion matter [8].
 
-For a leg with Jacobian `J(q)` and foot wrench `F`, contact loading maps to joint torque through `tau_contact = J(q)^T F`. Include link gravity, inertia, Coriolis/centrifugal terms, transmission friction, impacts, and structural compliance:
+Let `J_v(q) = ∂p_foot/∂q` and `F_ext` denote the force exerted by the environment on the robot (the ground-on-robot reaction). With torque positive in the direction of increasing `q`, the generalized contact torque is `Q_ext = J_v(q)^T F_ext`. For a full foot wrench, use the 6D geometric Jacobian and a wrench expressed in the matching frame. The ideal joint-space dynamics are:
 
 ```text
-tau = M(q) q_ddot + C(q,q_dot) q_dot + g(q) + J(q)^T F_foot + tau_friction
+M(q) q_ddot + C(q,q_dot) q_dot + g(q) = tau_act + J_v(q)^T F_ext + tau_friction,on_robot
+tau_act = M(q) q_ddot + C(q,q_dot) q_dot + g(q) - J_v(q)^T F_ext - tau_friction,on_robot
 ```
+
+`tau_friction,on_robot` is the signed generalized friction torque exerted on the robot; the actuator effort needed to overcome losses is not to be added with an assumed sign in place of it. If a source instead defines foot force as robot-on-ground, reverse its sign before using this equation. Reference [12] supports the Jacobian-transpose relation; the action–reaction sign follows from the explicit convention above.
 
 For the 2R pitch chain, the gravity-only terms with link masses `m_f,m_t`, center-of-mass distances `d_f,d_t`, and toe/payload mass `m_p` are:
 
@@ -121,13 +124,13 @@ A sensitivity relation is `tau = m g r_perp`. A 1 kg point mass produces 0.490 N
 
 ## MG90S suitability
 
-TowerPro's own product page lists a stated mass of 13.4 g, dimensions of 22.8 × 12.2 × 28.5 mm, stall torque of 1.8 kgf·cm at 4.8 V and 2.2 kgf·cm at 6.6 V, and speed values at 4.8 V and 6.0 V [1]. Converting the stall figures gives 0.1765 N·m at 4.8 V and 0.2157 N·m at 6.6 V. These are stall values; they do not establish continuous walking torque.
+TowerPro's product page states a mass of 13.4 g and headline dimensions of 22.8 × 12.2 × 28.5 mm. The separate configure table lists A–F dimensions of 32.5, 22.8, 28.4, 12.4, 32.1, and 18.5 mm, so the page's dimensional presentations are not reconciled [1]. It prints stall torque as 1.8 kg/cm at 4.8 V and 2.2 kg/cm at 6.6 V. **Only if** the vendor's `kg/cm` means kgf·cm, these convert to 0.1765 N·m and 0.2157 N·m respectively. These are stall values, not continuous walking torque, and the unit interpretation remains unconfirmed.
 
-The same manufacturer page states an operating-voltage line of 4.8 V while listing torque at 6.6 V and speed at 6.0 V [1]. Resolve this ambiguity with an authorized supplier for the exact purchased revision before setting the servo rail. TowerPro describes the gear set and shaft as upgraded to aluminum 6061-T6 [1]. The page does not state angular travel, current, continuous torque, thermal or duty-cycle limits, gear-life rating, or allowable radial/axial output-shaft load. It also warns buyers about counterfeit units, so revision and lot traceability matter.
+The same manufacturer page states an operating-voltage line of 4.8 V while listing torque at 6.6 V and speed at 6.0 V [1]. Do not infer a 6.0/6.6 V operating limit; resolve the voltage, dimensional, and unit ambiguities with the supplier for the exact revision and lot before selecting a rail or using torque conversions. TowerPro describes the gear set and shaft as upgraded to aluminum 6061-T6 [1]. The page does not state angular travel, current, continuous torque, thermal or duty-cycle limits, gear-life rating, or allowable radial/axial output-shaft load. It also warns buyers about counterfeit units, so revision and lot traceability matter.
 
 Pololu's general servo guidance notes that current is frequently unspecified, stall current sets a supply-sizing bound, and average current depends on the application [2]. Its generic micro-servo current range is not a measured MG90S rating. Do not use a shop listing or a generic category value as a substitute for testing the exact six- or 18-unit lot.
 
-**Preliminary judgment:** MG90S remains a low-cost investigation candidate, not an approved leg actuator. Its published stall rating alone is insufficient to qualify it for loaded walking. A structural pivot should carry link bending and radial loads through a supported shaft/bracket or appropriately selected bearing where analysis requires it. A published legged-robot design uses an opposing flange bearing to reduce radial force on a single-axis servo; that is a design precedent, not a load rating for this robot [10].
+**Preliminary judgment:** MG90S remains a low-cost investigation candidate, not an approved leg actuator. Its published stall rating alone is insufficient to qualify it for loaded walking. A structural pivot should carry link bending and radial loads through a supported shaft/bracket or appropriately selected bearing where analysis requires it. A published quadruped design uses an opposing flange bearing to reduce radial force on a single-axis servo; that is a design precedent, not a load rating for this robot [10].
 
 ## Mass, power, and cost
 
@@ -143,15 +146,15 @@ These subtotals exclude structure, brackets, links, feet, bearings, controller, 
 
 No MG90S average, movement, or stall current was found on the manufacturer's specification page [1]. Therefore peak current, battery capacity, regulator size, discharge rate, wire gauge, thermal load, and runtime cannot be honestly stated. Size from an exact part's verified limits and measurements across representative gait phases. Budget `I_peak` by a credible concurrent-load case and `I_average` by a measured gait cycle. Select battery capacity from average power/runtime with conversion losses and allowed depth of discharge; verify peak discharge separately.
 
-Keep actuator supply separate from logic power as a design option to evaluate. The ESP32 chip supply range is 2.3–3.6 V, with Espressif recommending 3.3 V and at least 500 mA external supply for its chip-level reference; the exact module/board still governs [4]. The PCA9685 is a 16-channel LED PWM controller with LEDn output-stage ratings of 25 mA sink / 10 mA source at 5 V, not a motor power stage [3]. If adopted, 12 PWM signals fit within its 16 channels; 18 signals require at least 18 output channels, e.g. more than one device. Power servos from a separately sized actuator rail, and design a safe signal reference and protection scheme.
+Keep actuator supply separate from logic power as a design option to evaluate. Espressif's ESP32 Series Datasheet v5.3 recommends 3.3 V and at least 500 mA supply capability at chip level; its stated 2.3 V minimum applies only when there is no in-package flash/PSRAM, while variants with 3.3 V in-package flash/PSRAM have a 3.0 V minimum. This is not a board-current measurement or universal board-regulator rating; verify the exact chip/module/board and peripherals [4]. The PCA9685 is a 16-channel LED PWM controller with totem-pole LED output-stage ratings of 25 mA sink / 10 mA source at 5 V, not a servo power output [3]. If adopted, 12 PWM signals fit within its 16 channels; 18 signals require at least 18 output channels, e.g. more than one device. Power servos from a separately sized actuator rail, and design a safe signal reference and protection scheme.
 
 Cost has no defensible numeric range without a region, currency, supplier, fabrication process, dated quotes, and BOM. The actuator-only formulas are `12 p_s` for A/B and `18 p_s` for C, where `p_s` is the verified unit price. C adds six actuator prices plus candidate-specific brackets, cabling, and supply capacity. If a PCA9685 is chosen, C also requires more PWM channels than one 16-channel device. The companion [`mass and power budget`](../../docs/mechanical-design/mass-and-power-budget.md) lists all TBD categories.
 
 ## Stability and tripod gait
 
-For flat rigid ground with point contacts and vertical normals, the projected center of mass must lie within the convex hull of the active support feet for static equilibrium. Define signed static margin as the minimum perpendicular distance to the support-polygon boundary, positive inside and negative outside. A two-phase tripod gait must be checked in both support triangles, at every relevant body pose and payload condition. Published hexapod work identifies tripod states whose projected center of gravity lies outside the triangle, demonstrating that alternating three-leg support is not automatically stable [7].
+For flat rigid ground with point contacts and vertical normals, the projected center of mass must lie within the convex hull of the active support feet as a geometric static-equilibrium screen. Define signed static margin as the minimum perpendicular distance to the support-polygon boundary, positive inside and negative outside. A two-phase tripod gait must be checked in both support triangles, at every relevant body pose and payload condition. Liu et al. report particular support triangles in their fault-tolerant gait study whose projected center of gravity lies outside the triangle; this is not evidence that every alternating tripod gait is unstable [7].
 
-The support polygon is only a screening condition. Static equilibrium also requires contact forces that balance the full wrench without violating friction, and feasible joint torques; dynamic stability additionally depends on velocity, acceleration, angular momentum, contact transitions, compliance, and disturbances [8] [9]. Under a reduced flat-ground quasi-static model, horizontal body acceleration shifts the effective load point approximately by `x_eff=x_G-h a_x/g`, `y_eff=y_G-h a_y/g`, with signs following the coordinate convention. Keeping this point inside a positive support margin is still not a complete dynamic proof.
+The support polygon is only a screening condition under those contact assumptions. Static equilibrium also requires contact forces that balance the full wrench without violating friction; feasible joint torques are a separate check [8]. Static and dynamic stability are distinct analyses [9]. Under a reduced flat-ground quasi-static model with constant COM height, negligible angular-momentum effects, and the stated sign convention, horizontal body acceleration shifts the effective load point by the derived approximation `x_eff=x_G-h a_x/g`, `y_eff=y_G-h a_y/g`. This reduced formula is not validated by [9], and keeping this point inside a positive support margin is not a complete dynamic proof.
 
 No numerical static margin or force distribution is reported because foot coordinates, body center of gravity, friction, gait phase, and mass distribution are unknown. Candidate C permits more foothold adjustment; it does not guarantee stability. Candidate B may support a tripod gait for compatible planes and longitudinal trajectories. Candidate A's reach coupling can make a geometrically favorable support triangle unreachable. See the [`preliminary stability analysis`](../../docs/mechanical-design/stability-preliminary-analysis.md).
 
@@ -174,7 +177,7 @@ No numeric scores are assigned because the project's weights and target values a
 
 ## CAD and model specification
 
-The FreeCAD model should use named, editable parameters for chassis dimensions; six attachment locations/azimuths; segment lengths and envelopes; joint limits; ground clearance; and candidate configuration A/B/C. Use separate assemblies or configuration variants, explicit body/hip/link coordinate frames, simplified but verified actuator envelopes, joint limits, and swept-volume collision checks. A FreeCAD document can retain editable feature definitions and parameters [11].
+Once inputs are approved, a FreeCAD model could use named parameters for chassis dimensions, six attachment locations/azimuths, segment lengths/envelopes, joint limits, ground clearance, and candidate configuration A/B/C, with separate assemblies, coordinate frames, verified actuator envelopes, and swept-volume checks. The FreeCAD wiki documents geometry definitions and feature/object properties [11]; that general capability does not establish a parametric model, constraints, or robot CAD artifact in this project.
 
 No `.FCStd` file is created in this contribution. The actual dimensions, intended Candidate A linkage, and actuator envelope are not confirmed; a model with invented dimensions would look more certain than the evidence supports. The supplied SVG is a labelled kinematic schematic, not a parametric model or validated CAD. Once inputs are approved, create editable `.FCStd` assemblies, drawings, and BOM and check collisions over complete stance and swing paths.
 
@@ -183,7 +186,7 @@ No `.FCStd` file is created in this contribution. The actual dimensions, intende
 1. **Most promising for the full stated motion envelope:** C, because it provides independently controllable yaw, radial reach, and foot height. Select only if the project's need for lateral motion, turns, and workspace justifies the added six actuators, mass, wiring, power, and maintenance burden.
 2. **Lowest complexity:** B, because it has 12 actuators and a planar two-link leg. It is a credible candidate if requirements prioritize slow forward/backward locomotion on flat ground and accept limited lateral stepping.
 3. **Largest spatial mobility:** C under the assumed serial yaw-pitch-pitch model.
-4. **Main limitation of A:** pitch couples foot height and radial distance, constraining level-ground stance placement. The actual passive-link mechanism is not yet specified.
+4. **Main limitation of A under the stated hypothesis:** pitch couples foot height and radial distance, constraining level-ground stance placement. The intended post-pitch linkage and joint-axis arrangement remain unspecified; this conclusion is conditional on the simplified model only.
 5. **Main limitation of B:** fixed-plane motion prevents independent out-of-plane foothold commands; turning and lateral translation depend on plane orientation and gait sequencing.
 6. **Main risks of C:** servo mass and peak current, output support loads, increased fabrication and maintenance, workspace singularities, collisions, and cost.
 7. **Actuator recommendation:** do not approve MG90S from stall torque alone. Its published voltage data needs clarification, and continuous torque/current/thermal and shaft-load ratings are missing.
@@ -193,15 +196,15 @@ This is a preliminary recommendation for review, not an approved design. Phase 1
 
 ## References
 
-[1]: https://towerpro.com.tw/product/mg90s-3/ "TowerPro MG90S product specification"
-[2]: https://www.pololu.com/blog/16/electrical-characteristics-of-servos-and-introduction-to-the-servo-control-interface "Pololu electrical characteristics of servos"
-[3]: https://www.nxp.com/products/power-drivers/lighting-driver-and-control-ics/led-drivers/16-channel-12-bit-pwm-fm-plus-ic-bus-led-driver:PCA9685 "NXP PCA9685 product page and datasheet"
-[4]: https://documentation.espressif.com/esp32_datasheet_en.html "Espressif ESP32 series datasheet"
-[5]: https://ed.iitm.ac.in/~sandipan/ed6007_2021_intro_to_IK_of_serial_manipulators.pdf "Bandyopadhyay, Introduction to inverse kinematics of serial manipulators"
-[6]: https://www.nature.com/articles/s41598-026-56856-0 "SPINDER open-source 18-DoF hexapod and analytic inverse kinematics"
-[7]: https://www.mdpi.com/2076-3417/10/8/2959 "Liu et al., Fault-tolerant tripod gait planning and verification of a hexapod robot"
-[8]: https://lall.stanford.edu/papers/bretl_eqmcut_ieee_tro_projection_2008_08_01_01/pubdata/entry.pdf "Bretl and Lall, Testing static equilibrium for legged robots"
-[9]: https://www.mdpi.com/2218-6581/10/3/100 "Coelho et al., Trends in the control of hexapod robots"
-[10]: https://www.mdpi.com/2076-3417/11/22/10705 "Shi et al., Structural Design, Simulation and Experiment of Quadruped Robot"
-[11]: https://wiki.freecad.org/FreeCAD_Scripting_Basics "FreeCAD scripting and editable feature documentation"
-[12]: https://modernrobotics.northwestern.edu/nu-gm-book-resource/11-5-force-control/ "Modern Robotics, Jacobian-transpose force control"
+[1]: https://towerpro.com.tw/product/mg90s-3/ "TowerPro, MG90S product page (no publication/revision date stated)"
+[2]: https://www.pololu.com/blog/16/electrical-characteristics-of-servos-and-introduction-to-the-servo-control-interface "Jan, Electrical characteristics of servos and introduction to the servo control interface, 3 February 2011"
+[3]: https://www.nxp.com/products/power-drivers/lighting-driver-and-control-ics/led-drivers/16-channel-12-bit-pwm-fm-plus-ic-bus-led-driver:PCA9685 "NXP, 16-Channel, 12-bit PWM Fm+ I²C-Bus LED Driver; datasheet Rev. 4.0, 16 April 2015"
+[4]: https://documentation.espressif.com/esp32_datasheet_en.html "Espressif, ESP32 Series Datasheet, v5.3, July 2026"
+[5]: https://ed.iitm.ac.in/~sandipan/ed6007_2021_intro_to_IK_of_serial_manipulators.pdf "Sandipan Bandyopadhyay, Introduction to the inverse kinematics of serial manipulators (no date stated)"
+[6]: https://www.nature.com/articles/s41598-026-56856-0 "Abderraouf Maoudj, Azhar Aulia Saputra, Brahim Brahmi, and Mourad Nouioua, SPINDER: an open-source 18-DoF hexapod robot with hierarchical central pattern generator control and analytic inverse kinematics, Scientific Reports 16, 26147 (9 June 2026)"
+[7]: https://www.mdpi.com/2076-3417/10/8/2959 "Yiqun Liu, Xuanxia Fan, Liang Ding, Jianfeng Wang, Tao Liu, and Haibo Gao, Fault-Tolerant Tripod Gait Planning and Verification of a Hexapod Robot, Applied Sciences 10(8), 2959 (24 April 2020)"
+[8]: https://lall.stanford.edu/papers/bretl_eqmcut_ieee_tro_projection_2008_08_01_01/pubdata/entry.pdf "Timothy Bretl and Sanjay Lall, Testing Static Equilibrium for Legged Robots, IEEE Transactions on Robotics (1 August 2008)"
+[9]: https://www.mdpi.com/2218-6581/10/3/100 "Joana Coelho, Fernando Ribeiro, Bruno Dias, Gil Lopes, and Paulo Flores, Trends in the Control of Hexapod Robots: A Survey, Robotics 10(3), 100 (4 August 2021)"
+[10]: https://www.mdpi.com/2076-3417/11/22/10705 "Yunde Shi, Shilin Li, Mingqiu Guo, Yuan Yang, Dan Xia, and Xiang Luo, Structural Design, Simulation and Experiment of Quadruped Robot, Applied Sciences 11(22), 10705 (12 November 2021)"
+[11]: https://wiki.freecad.org/FreeCAD_Scripting_Basics "FreeCAD Wiki, FreeCAD Scripting Basics (no author/date stated)"
+[12]: https://modernrobotics.northwestern.edu/nu-gm-book-resource/11-5-force-control/ "Modern Robotics, 11.5 Force Control, Northwestern University resource (no separate publication date stated)"

@@ -4,7 +4,7 @@
 
 For level, rigid ground with point feet and a support set `S`, form the convex hull of active foot contact points in the ground plane. The static support margin is the signed minimum distance from the center-of-mass projection to the polygon boundary: positive inside, zero on the boundary, negative outside. This is a useful screening condition for flat-ground postures, not a complete proof of equilibrium, disturbance resistance, or dynamic stability [7] [8]. On irregular terrain or with nonvertical contact normals, assess feasible contact forces and friction cones directly [8].
 
-For an alternating tripod gait, each phase has three stance feet. The two tripods must be checked separately throughout the cycle. A geometrically plausible triangle is not sufficient if the center of mass exits it, its margin approaches zero, friction is insufficient, legs saturate, or the required foot path is unreachable. The gait literature documents tripod support cases whose projected center of mass lies outside the support triangle [7].
+For an alternating tripod gait, each phase has three stance feet. The two tripods must be checked separately throughout the cycle. A geometrically plausible triangle is not sufficient if the center of mass exits it, its margin approaches zero, friction is insufficient, legs saturate, or the required foot path is unreachable. Liu et al. document particular support triangles in a fault-tolerant gait study whose projected center of mass lies outside the triangle; this does not imply that every ordinary alternating tripod gait is unstable [7].
 
 ## Contact-force distribution
 
@@ -21,7 +21,7 @@ where `W=mg`, `(x_i,y_i)` are active contact coordinates, and `(x_G,y_G)` is the
 
 ## Quasi-static acceleration screen
 
-For a flat-ground body whose center of mass is height `h` above the contact plane, a reduced quasi-static screen shifts the effective ground-plane point by approximately `x_eff = x_G - h a_x/g` and `y_eff = y_G - h a_y/g`, under the chosen sign convention and negligible angular momentum. Require this point to remain inside the support region with a declared positive margin. This is not a full dynamic criterion; body angular momentum, impact, compliance, actuator torque limits, and time-varying contact must be analyzed separately [8] [9].
+For a flat-ground body whose center of mass is at constant height `h` above the contact plane, a reduced quasi-static derivation with negligible angular-momentum effects shifts the effective ground-plane point by `x_eff = x_G - h a_x/g` and `y_eff = y_G - h a_y/g`, under the chosen sign convention. This approximation is a reduced model, not a formula validated by [9]. Require this point to remain inside the support region with a declared positive margin, while separately analyzing full force/friction feasibility [8], angular momentum, impact, compliance, actuator torque limits, and time-varying contact.
 
 ## Architecture implications
 
@@ -37,6 +37,6 @@ After geometry and payload assumptions are specified, compute both support trian
 
 ## References
 
-[7]: https://www.mdpi.com/2076-3417/10/8/2959 "Liu et al., Fault-tolerant tripod gait planning and verification of a hexapod robot"
-[8]: https://lall.stanford.edu/papers/bretl_eqmcut_ieee_tro_projection_2008_08_01_01/pubdata/entry.pdf "Bretl and Lall, Testing static equilibrium for legged robots"
-[9]: https://www.mdpi.com/2218-6581/10/3/100 "Coelho et al., Trends in the control of hexapod robots"
+[7]: https://www.mdpi.com/2076-3417/10/8/2959 "Yiqun Liu, Xuanxia Fan, Liang Ding, Jianfeng Wang, Tao Liu, and Haibo Gao, Fault-Tolerant Tripod Gait Planning and Verification of a Hexapod Robot, Applied Sciences 10(8), 2959 (24 April 2020)"
+[8]: https://lall.stanford.edu/papers/bretl_eqmcut_ieee_tro_projection_2008_08_01_01/pubdata/entry.pdf "Timothy Bretl and Sanjay Lall, Testing Static Equilibrium for Legged Robots, IEEE Transactions on Robotics (1 August 2008)"
+[9]: https://www.mdpi.com/2218-6581/10/3/100 "Joana Coelho, Fernando Ribeiro, Bruno Dias, Gil Lopes, and Paulo Flores, Trends in the Control of Hexapod Robots: A Survey, Robotics 10(3), 100 (4 August 2021)"

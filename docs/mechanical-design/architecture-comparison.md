@@ -2,7 +2,7 @@
 
 ## Scope and model assumptions
 
-This comparison uses the definitions and assumptions in the [geometry analysis](geometry-analysis.md). A is modeled as yaw plus one pitch joint followed by a rigid distal link; B as a fixed-plane two-link pitch-pitch chain; C as yaw plus two pitch links. Chassis dimensions, segment lengths, joint limits, payload, floor friction, gait, and component models are unknown. The qualitative entries below follow from the kinematic structure; they are not measured prototype performance.
+This comparison uses the definitions and assumptions in the [geometry analysis](geometry-analysis.md). A is only hypothesized as vertical yaw, fixed coxa offset, one pitch joint, and one rigid distal link; its intended post-pitch linkage and joint-axis arrangement remain unknown. B is a fixed-plane two-link pitch-pitch chain; C is yaw plus two pitch links. Chassis dimensions, segment lengths, joint limits, payload, floor friction, gait, and component models are unknown. The qualitative entries below follow from these assumed kinematic structures; they are not measured prototype performance.
 
 ## Capability comparison
 
@@ -23,7 +23,7 @@ This comparison uses the definitions and assumptions in the [geometry analysis](
 | Fabrication and maintenance | Medium; yaw axis alignment and support loads require care | Lowest expected joint count; linkage access and plane collisions still need checking | Highest expected joint/actuator count; more harnesses, interfaces, parts, and failure points |
 | Expansion | Limited by two-dimensional foot locus unless mechanism changes | Limited by fixed-plane kinematics | Supports more foothold directions and future whole-body coordination, but needs more hardware and validation |
 
-Official TowerPro specifications list 13.4 g and stall torque, not continuous torque or current; the mass subtotals are therefore a sourced reference scenario, not an approved BOM [1]. The 16-channel PCA9685 is an LED PWM controller whose output-stage ratings are not servo power ratings [3].
+TowerPro's product page claims 13.4 g and prints stall-torque units as `kg/cm`; any kgf·cm conversion is conditional on supplier confirmation. The mass subtotals are reference calculations, not a verified procurement-lot BOM, and the page does not specify continuous torque or current [1]. NXP identifies PCA9685 as a 16-channel LED controller; its LED output-stage ratings are not servo power ratings [3].
 
 ## Conditional recommendation
 
@@ -31,11 +31,11 @@ For a product requirement that truly includes independent forward, backward, lat
 
 For a low-speed, flat-ground, primarily fore/aft demonstrator, **B is the strongest simplicity candidate**. It can vary horizontal stride and vertical swing in its fixed plane, but cannot command out-of-plane foot motion. The leg planes and support phases must be co-designed for each requested translation and turn.
 
-**A should not be selected as a general-purpose walking solution under the single-distal-link model without further evidence.** At a fixed body height on level ground, the foot-height condition fixes pitch and thus radial reach; yaw then moves that foothold around an arc rather than independently extending/retracting it. A compliant/slider mechanism, a different joint/link definition, or deliberate body-height variation could change the result, but would be a different model that needs review.
+**Under the stated simplified A hypothesis only,** at a fixed body height on level ground, the foot-height condition fixes pitch and thus radial reach; yaw then moves that foothold around an arc rather than independently extending/retracting it. This conditional result is not a finding about the unconfirmed physical architecture. The actual post-pitch geometry is unspecified; no additional joint or mechanism is assumed, and a different confirmed linkage would require a new model.
 
 This comparison does not choose or freeze the project's architecture. The project owner must first approve the locomotion envelope, payload, terrain, speed, and acceptable budget, then review CAD and measured actuator data. See [the main report](../../reports/phase-1/phase-1-mechanical-engineering-report.md).
 
 ## References
 
-[1]: https://towerpro.com.tw/product/mg90s-3/ "TowerPro MG90S product specification"
-[3]: https://www.nxp.com/products/power-drivers/lighting-driver-and-control-ics/led-drivers/16-channel-12-bit-pwm-fm-plus-ic-bus-led-driver:PCA9685 "NXP PCA9685 product page and datasheet"
+[1]: https://towerpro.com.tw/product/mg90s-3/ "TowerPro, MG90S product page (no publication/revision date stated)"
+[3]: https://www.nxp.com/products/power-drivers/lighting-driver-and-control-ics/led-drivers/16-channel-12-bit-pwm-fm-plus-ic-bus-led-driver:PCA9685 "NXP, 16-Channel, 12-bit PWM Fm+ I²C-Bus LED Driver; datasheet Rev. 4.0, 16 April 2015"

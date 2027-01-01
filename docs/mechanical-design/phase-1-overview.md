@@ -8,7 +8,7 @@
 
 | Candidate | Definition used in the preliminary model | Main question |
 |---|---|---|
-| A | 12 actuators: yaw about vertical at each coxa, then one pitch axis and a rigid distal link. The neutral leg azimuth is configurable; a lateral orientation near ±90° to body longitudinal is one candidate, not a fixed choice. | Can a constrained-radius/height-coupled foot path support the required gait at constant body height? |
+| A | **Hypothesis only:** 12 actuators, vertical yaw at each coxa, fixed offset, one pitch axis, and one rigid distal link. The neutral leg azimuth is configurable; the actual post-pitch linkage and joint-axis arrangement remain unknown. | Under this simplified model, can the constrained-radius/height-coupled foot path support the required gait at constant body height? |
 | B | 12 actuators: two pitch joints forming a planar 2R chain in a fixed vertical plane for each leg. | Is fore/aft walking enough, and can fixed planes support the required lateral and turning motions without unacceptable slip? |
 | C | 18 actuators: coxa yaw plus femur and tibia pitch joints, modeled as a yaw joint followed by planar 2R. | Does the extra positioning capability justify added mass, power, cost, wiring, and mechanical complexity? |
 
@@ -16,7 +16,7 @@ These definitions are explicit kinematic assumptions, not verified CAD layouts. 
 
 ## Preliminary finding
 
-Under these assumptions, C has the broadest single-foot positional workspace. B is the simpler candidate for predominantly longitudinal motion on a flat floor. A offers yaw-dependent azimuth changes, but a single pitch output couples radial reach to foot height. With a level body and level ground, this constrains stance foot placement. These findings justify continued evaluation; they do not select or approve an architecture.
+Under these assumptions, C has the broadest single-foot positional workspace. B is the simpler candidate for predominantly longitudinal motion on a flat floor. Only under the simplified A hypothesis does one pitch output couple radial reach to foot height and constrain stance foot placement with a level body on level ground. The actual A linkage remains unconfirmed. These findings justify continued evaluation; they do not select or approve an architecture.
 
 ## Analysis documents
 
@@ -37,4 +37,4 @@ The gate requires reviewed requirements; a fair comparison of all three candidat
 
 ## References
 
-[1]: https://towerpro.com.tw/product/mg90s-3/ "TowerPro MG90S product specification"
+[1]: https://towerpro.com.tw/product/mg90s-3/ "TowerPro, MG90S product page (no publication/revision date stated)"

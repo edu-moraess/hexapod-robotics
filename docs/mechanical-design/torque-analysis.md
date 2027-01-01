@@ -6,7 +6,7 @@ No numeric joint torque is approved. Chassis/segment lengths, structural and act
 
 ## Contact-force solution
 
-For each support set, solve the whole-body force and moment equilibrium, not `total weight / 6`. For foot contacts `i` at positions `r_i`, reaction forces `f_i`, center of mass `r_G`, mass `m`, and gravity vector `g`:
+For each support set, solve the whole-body force and moment equilibrium, not `total weight / 6`. For foot contacts `i` at positions `r_i`, reaction forces `f_i` exerted by the environment on the robot, center of mass `r_G`, mass `m`, and gravity vector `g`:
 
 ```text
 sum_i f_i + m g = 0
@@ -17,13 +17,14 @@ Each contact must obey its ground normal and friction constraint, e.g. `||f_t,i|
 
 ## Joint torque from Jacobians and dynamics
 
-For joint coordinates `q`, foot Jacobian `J(q)`, and ground wrench `F_foot`, the joint load induced by the contact wrench is `tau_contact = J(q)^T F_foot`. Add gravity, link inertia, friction, and transmission effects. A general rigid-body model is
+Let `J_v(q) = ∂p_foot/∂q` and `F_ext` be the force exerted by the environment on the robot (the ground-on-robot reaction). With torque positive in the direction of increasing `q`, the generalized contact torque is `Q_ext = J_v(q)^T F_ext`. For a full foot wrench, use the 6D geometric Jacobian and a wrench expressed in the matching frame. A general rigid-body model is
 
 ```text
-tau = M(q) q_ddot + C(q,q_dot) q_dot + g(q) + J(q)^T F_foot + tau_friction
+M(q) q_ddot + C(q,q_dot) q_dot + g(q) = tau_act + J_v(q)^T F_ext + tau_friction,on_robot
+tau_act = M(q) q_ddot + C(q,q_dot) q_dot + g(q) - J_v(q)^T F_ext - tau_friction,on_robot
 ```
 
-with the sign convention stated for each model. The Jacobian-transpose mapping is a standard force/torque relation [12]. For the planar pitch chain, a static vertical point load `F_z` at the toe contributes a pitch moment with magnitude equal to the vertical force times the horizontal moment arm; its exact sign and value follow from the configured `J(q)` and full geometry.
+`tau_friction,on_robot` is the signed generalized friction torque exerted on the robot; do not substitute a positively valued motor-loss magnitude without defining its sign. A robot-on-ground wrench has the opposite sign and must be reversed before use here. Reference [12] supports the Jacobian-transpose mapping but does not itself fix this action–reaction convention. For the planar pitch chain, a static vertical point load `F_z` at the toe contributes a pitch moment with magnitude equal to the vertical force times the horizontal moment arm; its sign follows from the configured `J_v(q)` and the declared force convention.
 
 For a two-link pitch chain with center-of-mass distances `d_f,d_t` from the proximal end of each link, link masses `m_f,m_t`, and toe/payload mass `m_p`, a gravity-only pitch estimate (positive-angle convention of `geometry-analysis.md`) is
 
@@ -45,16 +46,16 @@ For sensitivity, the gravity moment from a point mass is `tau = m g r_perp`, whe
 
 ## Actuator gate
 
-The TowerPro MG90S product page lists stall torque and describes the gear set and shaft as upgraded to aluminum 6061-T6 [1]. It does not list continuous torque, rated current, angular travel, thermal or duty-cycle limits, gear-life rating, or allowable output-shaft radial/axial load. Pololu notes servo current is often unspecified and average draw depends on the application [2]. Therefore no MG90S torque margin, continuous-load safety, or runtime is calculated here. Obtain a traceable part/lot datasheet and characterize actual units before approval.
+The TowerPro MG90S product page prints stall-torque units as `kg/cm` (not explicitly `kgf·cm`) and describes the gear set and shaft as upgraded to aluminum 6061-T6 [1]. Any SI conversion is conditional on confirming that unit interpretation. The page does not list continuous torque, rated current, angular travel, thermal or duty-cycle limits, gear-life rating, or allowable output-shaft radial/axial load, and its operating-voltage line conflicts with torque/speed voltage points. Pololu notes servo current is often unspecified and average draw depends on the application [2]; this is generic servo guidance, not MG90S data. Therefore no MG90S torque margin, continuous-load safety, or runtime is calculated here. Obtain a traceable part/lot datasheet and characterize actual units before approval.
 
-The design should route structural bending and radial loads through a supported shaft/bracket or bearing where needed, instead of assuming the servo spline and housing are a structural bearing. A published legged-robot design uses an opposing flange bearing to reduce radial load on its servo shaft; that is a design precedent, not a load rating for this robot [10].
+The design should route structural bending and radial loads through a supported shaft/bracket or bearing where needed, instead of assuming the servo spline and housing are a structural bearing. A published quadruped design uses an opposing flange bearing to reduce radial load on its servo shaft; that is a design precedent, not a load rating for this robot [10].
 
 See the [main report](../../reports/phase-1/phase-1-mechanical-engineering-report.md) and [stability analysis](stability-preliminary-analysis.md).
 
 ## References
 
-[1]: https://towerpro.com.tw/product/mg90s-3/ "TowerPro MG90S product specification"
-[2]: https://www.pololu.com/blog/16/electrical-characteristics-of-servos-and-introduction-to-the-servo-control-interface "Pololu electrical characteristics of servos"
-[8]: https://lall.stanford.edu/papers/bretl_eqmcut_ieee_tro_projection_2008_08_01_01/pubdata/entry.pdf "Bretl and Lall, Testing static equilibrium for legged robots"
-[10]: https://www.mdpi.com/2076-3417/11/22/10705 "Shi et al., Structural Design, Simulation and Experiment of Quadruped Robot"
-[12]: https://modernrobotics.northwestern.edu/nu-gm-book-resource/11-5-force-control/ "Modern Robotics, Jacobian-transpose force control"
+[1]: https://towerpro.com.tw/product/mg90s-3/ "TowerPro, MG90S product page (no publication/revision date stated)"
+[2]: https://www.pololu.com/blog/16/electrical-characteristics-of-servos-and-introduction-to-the-servo-control-interface "Jan, Electrical characteristics of servos and introduction to the servo control interface, 3 February 2011 (generic servo guidance)"
+[8]: https://lall.stanford.edu/papers/bretl_eqmcut_ieee_tro_projection_2008_08_01_01/pubdata/entry.pdf "Timothy Bretl and Sanjay Lall, Testing Static Equilibrium for Legged Robots, IEEE Transactions on Robotics (1 August 2008)"
+[10]: https://www.mdpi.com/2076-3417/11/22/10705 "Yunde Shi, Shilin Li, Mingqiu Guo, Yuan Yang, Dan Xia, and Xiang Luo, Structural Design, Simulation and Experiment of Quadruped Robot, Applied Sciences 11(22), 10705 (12 November 2021)"
+[12]: https://modernrobotics.northwestern.edu/nu-gm-book-resource/11-5-force-control/ "Modern Robotics, 11.5 Force Control, Northwestern University resource (no separate publication date stated)"
