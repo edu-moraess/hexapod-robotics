@@ -42,3 +42,19 @@ This baseline separates project-confirmed facts from analysis assumptions, deriv
 Maintain the following as editable inputs: chassis length and width; body height; coxa/femur/tibia lengths and offsets; foot radius/geometry; ground clearance; attachment coordinates and azimuths; joint limits and travel; structural and actuator masses; battery mass; payload and payload location; desired speed, acceleration, stride, and foot-lift height; terrain and friction; and electrical operating voltage/current. Each approved value shall include units, source or derivation, tolerance/uncertainty, and a change history.
 
 See [the geometry analysis](../mechanical-design/geometry-analysis.md), [torque analysis](../mechanical-design/torque-analysis.md), [mass and power budget](../mechanical-design/mass-and-power-budget.md), and [the main Phase 1 report](../../reports/phase-1/phase-1-mechanical-engineering-report.md).
+
+
+## Initial uneven-terrain mission requirements
+
+The initial mission includes walking over uneven ground, including different foot-contact elevations, isolated low obstacles/rocks, ramps, and cross-slopes. Quantitative limits remain TBD and shall be approved before architecture freeze. Vertical wall/ceiling climbing is outside the initial scope. See the [irregular-terrain requirements and verification matrix](../mechanical-design/irregular-terrain-requirements.md).
+
+| ID | Requirement | Verification |
+|---|---|---|
+| SYS-F-005 | The selected design shall support foot contacts at different elevations within the approved initial terrain envelope. | Reachability, collision, support, and load analysis; later simulation and physical validation. |
+| SYS-F-006 | The locomotion system shall be capable of adjusting footholds and body posture for terrain variations within the approved envelope. | Whole-body kinematic and contact-feasibility review after architecture selection. |
+| SYS-F-007 | The system shall identify stance, swing, touchdown, and loss-of-contact states before treating a foot as a reliable support contact. | Sensor/estimation trade study and later contact-state tests. |
+| SYS-F-008 | A planned foothold outside the reachable workspace or joint limits shall be rejected explicitly; invalid targets shall not be silently clamped. | Automated unreachable-target and joint-limit tests in Phase 2. |
+| SYS-F-009 | Gait suitability shall be evaluated by terrain class and support transition; tripod gait shall not be assumed suitable for all uneven terrain. | Comparative gait analysis and terrain-matrix simulation. |
+| SYS-F-010 | The sensing architecture shall evaluate both terrain-perception and proprioceptive/contact-feedback options before selecting sensors. | Sensor trade study; no camera or sensor model is selected by this requirement. |
+
+No maximum step height, rock size, gap width, ramp angle, cross-slope, speed, or payload is specified by these requirements. Those values remain open mission inputs, not implied capabilities.
