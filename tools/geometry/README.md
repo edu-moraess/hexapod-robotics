@@ -122,3 +122,12 @@ python tools/geometry/kinematic_joint_axes.py path/to/assembly_manifest.json --o
 The source CAD datum, axis origin, direction, and positive joint sign must be independently reconciled before real CAD data is accepted. The utility does not infer axes from solids, apply joint motion, or automatically prove consistency with the analytical FK/IK equations.
 
 See [kinematic joint-axis frame contract](../../docs/mechanical-design/kinematic-joint-axis-frame-contract.md).
+
+
+## Analytical joint-axis reference from FK
+
+`kinematic_axis_reference.py` derives the yaw, hip, and knee axis origins and body-frame directions implied by the existing ideal 3R forward-kinematics equations for one leg. It uses caller-supplied `LegGeometry` and joint coordinates; it introduces no project dimensions. The hip/knee axes rotate with yaw, and the knee origin moves with hip angle.
+
+The tests independently check the rigid-axis derivative identity against finite differences of forward kinematics for all three joints. This validates mathematical consistency of the current equations, not correspondence with physical CAD.
+
+See [analytical joint-axis reference](../../docs/mechanical-design/analytical-joint-axis-reference.md).
