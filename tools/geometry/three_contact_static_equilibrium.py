@@ -70,8 +70,8 @@ def solve_three_contact_vertical(contacts, com_xy_m, mass_kg,
     reactions = [w * total for w in weights]
     residuals = {
         "vertical_force_n": sum(reactions)-total,
-        "moment_x_n_m": sum(reactions[i]*points[i][0] for i in range(3))-total*com[0],
-        "moment_y_n_m": sum(reactions[i]*points[i][1] for i in range(3))-total*com[1],
+        "moment_x_n_m": sum(reactions[i]*points[i][1] for i in range(3))-total*com[1],
+        "moment_y_n_m": sum(reactions[i]*points[i][0] for i in range(3))-total*com[0],
     }
     minimum = min(reactions)
     feasible = minimum >= -tol
