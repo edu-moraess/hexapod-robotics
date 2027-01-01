@@ -71,3 +71,9 @@ No project geometry configuration is committed by these tools. No workspace resu
 `collision_screening.py` consumes selected joint angles from the world-frame trajectory report and approximates coxa, femur, and tibia links as capsules with explicit caller-supplied radii. It checks link pairs belonging to different legs at the supplied samples. It does not model same-leg self-collision, the body, actuators, cables, feet, ground, or collisions between samples. Placeholder radii in examples are not robot dimensions.
 
 See [sampled inter-leg collision screening](../../docs/mechanical-design/sampled-inter-leg-collision-screening.md) for the input contract, collision criterion, interpretation, and limitations.
+
+## Non-adjacent intra-leg self-collision screening
+
+`intra_leg_collision_screening.py` checks the non-adjacent coxa/tibia capsule pair within each leg at supplied trajectory samples. Adjacent link pairs are excluded because their capsules meet at designed joints. Radii remain caller-supplied; no project dimensions are assumed.
+
+See [sampled intra-leg self-collision screening](../../docs/mechanical-design/sampled-intra-leg-self-collision-screening.md) for the criterion, input contract, and limitations.
