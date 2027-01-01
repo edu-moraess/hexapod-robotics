@@ -19,15 +19,18 @@ def synthetic_manifest():
             "id": root, "kind": "leg_root", "parent": "body", "leg": leg,
             "translation": [0, 0, 0], "rotation_xyz": [0, 0, 0],
         })
+        parent = root
         for joint in ("yaw", "hip", "knee"):
+            frame_id = f"{leg}_{joint}"
             frames.append({
-                "id": f"{leg}_{joint}", "kind": "joint_axis",
-                "parent": root, "leg": leg, "joint": joint,
+                "id": frame_id, "kind": "joint_axis",
+                "parent": parent, "leg": leg, "joint": joint,
                 "translation": [0, 0, 0], "rotation_xyz": [0, 0, 0],
             })
+            parent = frame_id
         foot = f"{leg}_foot"
         frames.append({
-            "id": foot, "kind": "foot_contact", "parent": root, "leg": leg,
+            "id": foot, "kind": "foot_contact", "parent": parent, "leg": leg,
             "translation": [0, 0, 0], "rotation_xyz": [0, 0, 0],
         })
         for role in ("coxa", "femur", "tibia", "foot"):
@@ -47,6 +50,7 @@ def synthetic_manifest():
                 "sha256": "0" * 64,
             },
             "units": {"length": "m", "angle": "rad", "mass": "kg"},
+            "rotation_convention": "intrinsic_xyz",
         },
         "frames": frames,
         "components": components,
@@ -134,6 +138,85 @@ class CadManifestTests(unittest.TestCase):
         data = synthetic_manifest()
         data["assembly"]["source"]["sha256"] = "not-a-hash"
         with self.assertRaisesRegex(ManifestError, "SHA256"):
+            validate_manifest(data)
+
+    def test_joint_axis_parent_chain_is_enforced(self):
+        data = synthetic_manifest()
+        data["frames"][2]["parent"] = "body"
+        with self.assertRaisesRegex(ManifestError, "must be parented"):
+            validate_manifest(data)
+
+    def test_duplicate_semantic_joint_frame_rejected(self):
+        data = synthetic_manifest()
+        duplicate = copy.deepcopy(next(
+            f for f in data["frames"]
+            if f.get("kind") == "joint_axis"
+            and f.get("leg") == "front_left" and f.get("joint") == "yaw"
+        ))
+        duplicate["id"] = "front_left_yaw_duplicate"
+        data["frames"].append(duplicate)
+        with self.assertRaisesRegex(ManifestError, "Duplicate semantic frame"):
+            validate_manifest(data)
+
+    def test_component_leg_must_match_frame_leg(self):
+        data = synthetic_manifest()
+        data["components"][0]["leg"] = "front_right"
+        with self.assertRaisesRegex(ManifestError, "does not match"):
+            validate_manifest(data)
+
+    def test_exclusion_requires_owner_and_valid_review_date(self):
+        data = synthetic_manifest()
+        data["collision_pair_rules"] = [{
+            "id": "pair-1", "classification": "excluded_by_rule",
+            "component_a": "front_left_coxa",
+            "component_b": "front_left_femur",
+            "rationale": "Synthetic fixture",
+        }]
+        with self.assertRaisesRegex(ManifestError, "owner"):
+            validate_manifest(data)
+        data["collision_pair_rules"][0].update({
+            "owner": "test-owner", "review_date": "2027-02-30",
+        })
+        with self.assertRaisesRegex(ManifestError, "valid calendar date"):
+            validate_manifest(data)
+
+    def test_intentional_interface_requires_interface_identifier(self):
+        data = synthetic_manifest()
+        data["collision_pair_rules"] = [{
+            "id": "pair-1", "classification": "intentional_interface",
+            "component_a": "front_left_coxa",
+            "component_b": "front_left_femur",
+            "rationale": "Synthetic fixture",
+        }]
+        with self.assertRaisesRegex(ManifestError, "interface_id"):
+            validate_manifest(data)
+
+    def test_duplicate_collision_pair_definition_rejected(self):
+        data = synthetic_manifest()
+        rule = {
+            "id": "pair-1", "classification": "prohibited",
+            "component_a": "front_left_coxa",
+            "component_b": "front_left_femur",
+            "rationale": "Synthetic fixture",
+        }
+        data["collision_pair_rules"] = [rule, {
+            **rule, "id": "pair-2",
+            "component_a": "front_left_femur",
+            "component_b": "front_left_coxa",
+        }]
+        with self.assertRaisesRegex(ManifestError, "Duplicate collision-pair"):
+            validate_manifest(data)
+
+    def test_unhashable_enum_values_return_manifest_error(self):
+        data = synthetic_manifest()
+        data["status"] = []
+        with self.assertRaisesRegex(ManifestError, "status"):
+            validate_manifest(data)
+
+    def test_rotation_convention_must_be_explicit(self):
+        data = synthetic_manifest()
+        del data["assembly"]["rotation_convention"]
+        with self.assertRaisesRegex(ManifestError, "rotation_convention"):
             validate_manifest(data)
 
 
