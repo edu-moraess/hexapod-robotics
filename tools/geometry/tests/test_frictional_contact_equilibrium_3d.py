@@ -188,6 +188,18 @@ class FrictionalContactEquilibrium3DTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "unique"):
             solve_frictional_contact_equilibrium(data)
 
+    def test_contact_state_must_be_explicit(self):
+        data = _base(_flat_triangle())
+        del data["contacts"][0]["state"]
+        with self.assertRaisesRegex(ValueError, "must be active"):
+            solve_frictional_contact_equilibrium(data)
+
+    def test_provenance_fields_must_be_strings(self):
+        data = _base(_flat_triangle())
+        data["provenance"]["revision"] = None
+        with self.assertRaisesRegex(ValueError, "revision must be a non-empty string"):
+            solve_frictional_contact_equilibrium(data)
+
     def test_swing_contact_is_rejected(self):
         data = _base(_flat_triangle())
         data["contacts"][0]["state"] = "swing"
