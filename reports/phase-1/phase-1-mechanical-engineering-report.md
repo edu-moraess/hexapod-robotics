@@ -22,7 +22,7 @@ Under the explicit models used here, **C (yaw-pitch-pitch) is the strongest kine
 | Derived estimate | 12 reference servos total 160.8 g; 18 total 241.2 g; C adds 80.4 g over either 12-servo option. | Product of stated unit mass and actuator count only. It excludes every other robot part. |
 | Unknown | Application, terrain, stride, body pose, materials, dimensions, payload distribution, friction, servo current/continuous torque, fabrication process, supplier prices, and service life. | No numerical load, battery, total mass, cost, static margin, or measured workspace is asserted. |
 
-A traceable requirements table with verification routes is maintained in [`system-requirements.md`](../../docs/requirements/system-requirements.md).
+A traceable requirements table with verification routes is maintained in [`system-requirements.md`](../../docs/requirements/system-requirements.md). The common candidate-comparison protocol is documented in the [Phase 1 geometry validation plan](../../docs/mechanical-design/phase-1-geometry-validation-plan.md).
 
 ## Model frames and forward geometry
 
