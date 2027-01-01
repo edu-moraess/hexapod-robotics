@@ -92,3 +92,18 @@ See [sampled body-envelope collision screening](../../docs/mechanical-design/sam
 This is metadata validation only. It does not import CAD, inspect solids, calculate clearances/collisions, or establish physical feasibility. Synthetic fixtures in its unit tests are not project dimensions or geometry.
 
 See [CAD manifest metadata validator](../../docs/mechanical-design/cad-manifest-metadata-validator.md) and [CAD geometry handoff contract](../../docs/mechanical-design/cad-geometry-handoff-and-collision-contract.md).
+
+
+## CAD frame-transform composition
+
+`cad_frame_transforms.py` validates the CAD manifest and composes every frame's local rigid transform into assembly-relative and body-relative 4×4 transforms. It normalizes millimetres/degrees to metres/radians and applies the manifest's explicit `intrinsic_xyz` or `extrinsic_xyz` convention. The body-relative transform of the root body is identity; its assembly-relative pose remains available separately.
+
+Run:
+
+```bash
+python tools/geometry/cad_frame_transforms.py path/to/assembly_manifest.json --out build/frame_transform_report.json
+```
+
+This computes static datum-frame transforms only. It does not import CAD solids, apply joint motion, or verify that a CAD exporter uses the declared convention. Real CAD data must be reconciled against independent reference points before acceptance.
+
+See [CAD frame-transform composition and validation](../../docs/mechanical-design/cad-frame-transform-composition.md).
