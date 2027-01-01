@@ -91,7 +91,7 @@ class CadManifestTests(unittest.TestCase):
 
     def test_frame_cycle_rejected(self):
         data = synthetic_manifest()
-        data["frames"][0]["parent"] = "front_left_root"
+        data["frames"][1]["parent"] = "front_left_yaw"
         with self.assertRaisesRegex(ManifestError, "cycle"):
             validate_manifest(data)
 
