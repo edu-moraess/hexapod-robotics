@@ -119,11 +119,16 @@ def validate_manifest(data: dict, *, verify_source: bool = False,
                 raise ManifestError(f"Frame {frame_id} cannot parent itself.")
         leg = frame.get("leg")
         joint = frame.get("joint")
-        if kind in {"leg_root", "joint_axis", "foot_contact"}:
-            if leg not in LEG_IDS:
-                raise ManifestError(f"Frame {frame_id} requires a valid leg identifier.")
-        if kind == "joint_axis" and (not isinstance(joint, str) or joint not in JOINT_IDS):
+        if leg is not None and (not isinstance(leg, str) or leg not in LEG_IDS):
+            raise ManifestError(f"Frame {frame_id} has an invalid leg identifier.")
+        if joint is not None and (not isinstance(joint, str) or joint not in JOINT_IDS):
+            raise ManifestError(f"Frame {frame_id} has an invalid joint identifier.")
+        if kind in {"leg_root", "joint_axis", "foot_contact"} and leg is None:
+            raise ManifestError(f"Frame {frame_id} requires a valid leg identifier.")
+        if kind == "joint_axis" and joint is None:
             raise ManifestError(f"Joint-axis frame {frame_id} requires yaw, hip, or knee.")
+        if kind != "joint_axis" and joint is not None:
+            raise ManifestError(f"Non-joint frame {frame_id} must not declare a joint identifier.")
         translation = _finite_vector(frame.get("translation"), 3,
                                       f"frame {frame_id}.translation")
         rotation = _finite_vector(frame.get("rotation_xyz"), 3,
