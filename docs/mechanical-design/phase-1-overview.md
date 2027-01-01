@@ -39,6 +39,7 @@ Under these assumptions, C has the broadest single-foot positional workspace. B 
 - [Mechanical load-case input register](load-case-input-register.md) — defines the evidence required before contact-force, torque, structural or actuator calculations can be accepted.
 - [Three-contact vertical static equilibrium](three-contact-static-equilibrium.md) — a restricted analytical solver for a three-point horizontal support case, with explicit assumptions and exclusions.
 - [Multi-contact vertical static equilibrium](multi-contact-vertical-equilibrium.md) — evaluates three to six contacts using a declared minimum-norm load-sharing rule, without treating it as a physical compliance model.
+- [Three-dimensional frictional contact static equilibrium](three-dimensional-frictional-contact-equilibrium.md) — specification for the next solver increment; not yet implemented or validated.
 - [Main report](../../reports/phase-1/phase-1-mechanical-engineering-report.md) — integrated findings, sources, assumptions, and outstanding measurements.
 
 ## Configurable inputs
