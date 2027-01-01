@@ -7,7 +7,7 @@ This baseline separates project-confirmed facts from analysis assumptions, deriv
 | Class | Current entry | Evidence / treatment |
 |---|---|---|
 | Confirmed | The project is a six-legged walking robot; the repository is in Phase 1. | Project brief and repository status. |
-| Confirmed | Candidates are A: 12 servos Yaw + Pitch; B: 12 Pitch + Pitch; C: 18 Yaw + Pitch + Pitch. | Project brief; no candidate selected. |
+| Confirmed | The comparison set is A: 12 actuators Yaw + Pitch; B: 12 Pitch + Pitch; C: 18 Yaw + Pitch + Pitch. | Project brief; see architecture comparison. |\n| Working baseline | Candidate C is the 18-DOF reference architecture for the next design iteration: six yaw-pitch-pitch legs. | Explicit project-owner direction; not a frozen architecture, final actuator selection, or fabrication approval. See [mechanical reference architecture](../mechanical-design/mechanical-reference-architecture.md). |
 | Confirmed | The analysis must consider locomotion, geometry, stability, payload, torque, mass, power, cost, fabrication, maintenance, and expansion. | Phase 1 task definition. |
 | Confirmed | Main planned controller is ESP32; PCA9685 remains optional. | Project brief; not an approved circuit. |
 | Hypothesis | Candidate A is modeled as a vertical coxa yaw followed by one pitch joint and one rigid distal link. | Needed to derive a definite chain; link arrangement must be checked against the intended mechanical concept. |
@@ -21,7 +21,7 @@ This baseline separates project-confirmed facts from analysis assumptions, deriv
 | Unknown | Battery chemistry/capacity, motor rail voltage, regulator ratings, peak/average current, discharge rate, protection, thermal limits, and power-distribution layout. | Calculate only after actuator and duty-cycle inputs are set. |
 | Unknown | Fabrication process, suppliers, local prices/currency, maintenance interval, and target cost. | Cost comparison remains a bill-of-materials formula, not a fabricated quote. |
 
-## System requirements
+## Working architecture decision\n\nThe current working baseline is Candidate C: six legs with three actuated revolute joints per leg (yaw, hip pitch, knee pitch), 18 actuated DOF total. Candidates A and B remain alternatives for comparison. The baseline may be revised if geometry, load, collision, stability, actuator, power, or fabrication analysis identifies a superior configuration. Architecture freeze requires the Phase 1 evidence gate and explicit project-owner approval.\n\n## System requirements
 
 | ID | Requirement | Verification |
 |---|---|---|
