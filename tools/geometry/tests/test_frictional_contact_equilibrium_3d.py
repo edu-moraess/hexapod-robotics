@@ -75,8 +75,9 @@ class FrictionalContactEquilibrium3DTests(unittest.TestCase):
 
     def test_zero_friction_required_tangential_reaction_is_not_called_feasible(self):
         angle = math.radians(10.0)
-        result = solve_frictional_contact_equilibrium(
-            _base(_sloped_triangle(angle, mu=0.0)))
+        data = _base(_sloped_triangle(angle, mu=0.0))
+        data["solver"]["max_iterations"] = 1000
+        result = solve_frictional_contact_equilibrium(data)
         # Dykstra does not provide a Farkas certificate for this inequality
         # infeasibility, so the honest result is indeterminate, not infeasible.
         self.assertEqual(result["status"], "SOLVER_INDETERMINATE")
@@ -222,10 +223,14 @@ class FrictionalContactEquilibrium3DTests(unittest.TestCase):
         result = solve_frictional_contact_equilibrium(data)
         self.assertEqual(result["status"], "SOLVER_INDETERMINATE")
 
-    def test_nonzero_lateral_gravity_with_vertical_normals_is_infeasible(self):
-        result = solve_frictional_contact_equilibrium(
-            _base(_flat_triangle(), gravity=(1.0, 0.0, -9.81)))
-        self.assertEqual(result["status"], "INFEASIBLE_UNDER_MODEL")
+    def test_lateral_gravity_blocked_by_zero_friction_remains_indeterminate(self):
+        data = _base(_flat_triangle(), gravity=(1.0, 0.0, -9.81))
+        data["solver"]["max_iterations"] = 1000
+        result = solve_frictional_contact_equilibrium(data)
+        # The affine equalities admit tangential reactions, but zero-friction
+        # half-spaces prohibit them. No inequality-infeasibility certificate
+        # is implemented, so do not overstate this as proven infeasible.
+        self.assertEqual(result["status"], "SOLVER_INDETERMINATE")
 
     def test_synthetic_fixture_is_explicitly_not_project_data(self):
         data = _base(_flat_triangle())
