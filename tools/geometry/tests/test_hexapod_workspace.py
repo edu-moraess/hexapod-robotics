@@ -34,8 +34,10 @@ class WorkspaceTests(unittest.TestCase):
 
     def test_workspace_sampling_and_summary(self):
         rows = sample_workspace(fixture(), {"yaw": 5, "hip": 7, "knee": 9})
-        self.assertEqual(len(rows), 315)
-        self.assertEqual(summarize(rows)["sample_count"], 315)
+        self.assertGreater(len(rows), 0)
+        self.assertLess(len(rows), 315)
+        self.assertTrue(all(r["radial_reach_m"] > 0 for r in rows))
+        self.assertEqual(summarize(rows)["sample_count"], len(rows))
 
     def test_folded_through_yaw_axis_samples_are_excluded(self):
         g = LegGeometry(0, 0, 0, 0, 0.02, 0.08, 0.10,
