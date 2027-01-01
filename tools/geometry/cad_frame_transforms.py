@@ -232,8 +232,8 @@ def main() -> int:
         manifest = json.loads(args.manifest.read_text(encoding="utf-8"))
         report = evaluate_frame_transforms(manifest)
     except (OSError, json.JSONDecodeError, ManifestError) as exc:
-        parser.exit(2, f"INVALID: {exc}\\n")
-    rendered = json.dumps(report, indent=2, sort_keys=True) + "\\n"
+        parser.exit(2, f"INVALID: {exc}" + chr(10))
+    rendered = json.dumps(report, indent=2, sort_keys=True) + chr(10)
     if args.out:
         args.out.parent.mkdir(parents=True, exist_ok=True)
         args.out.write_text(rendered, encoding="utf-8")
