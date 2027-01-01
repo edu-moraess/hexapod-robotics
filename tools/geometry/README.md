@@ -107,3 +107,18 @@ python tools/geometry/cad_frame_transforms.py path/to/assembly_manifest.json --o
 This computes static datum-frame transforms only. It does not import CAD solids, apply joint motion, or verify that a CAD exporter uses the declared convention. Real CAD data must be reconciled against independent reference points before acceptance.
 
 See [CAD frame-transform composition and validation](../../docs/mechanical-design/cad-frame-transform-composition.md).
+
+
+## Kinematic joint-axis frame composition
+
+`kinematic_joint_axes.py` requires an explicit `axis_vector` on each of the 18 joint-axis frames. Each vector is expressed in its own joint frame, normalized, and transformed into body coordinates using the composed CAD frame rotation. Positive motion follows the right-hand rule; the vector sign is significant.
+
+Run:
+
+```bash
+python tools/geometry/kinematic_joint_axes.py path/to/assembly_manifest.json --out build/kinematic_joint_axes.json
+```
+
+The source CAD datum, axis origin, direction, and positive joint sign must be independently reconciled before real CAD data is accepted. The utility does not infer axes from solids, apply joint motion, or automatically prove consistency with the analytical FK/IK equations.
+
+See [kinematic joint-axis frame contract](../../docs/mechanical-design/kinematic-joint-axis-frame-contract.md).
