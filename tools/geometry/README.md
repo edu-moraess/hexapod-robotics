@@ -169,3 +169,20 @@ python tools/geometry/design_parameters.py config/mechanical-design/design-param
 ```
 
 The committed `design-parameters.template.json` is intentionally `draft` with null values and must be rejected by analysis mode. Tests use explicitly synthetic fixture values only. Validation is data-contract checking, not CAD import, physical feasibility, or approval of dimensions. Foot-contact offsets are recorded but are not yet consumed by the point-foot FK model.
+
+
+## Multi-contact vertical static equilibrium
+
+`multi_contact_vertical_equilibrium.py` evaluates vertical force and moment balance for three to six point contacts on one common horizontal plane. For redundant contact sets, it selects the feasible nonnegative reaction vector with minimum Euclidean norm of normalized reactions. This is an explicit mathematical load-sharing convention, not a substitute for measured or modeled compliance/stiffness.
+
+Run:
+
+```bash
+python tools/geometry/multi_contact_vertical_equilibrium.py \
+  --config path/to/contact_case.json \
+  --out build/contact_equilibrium.json
+```
+
+The model rejects contact geometry without a two-dimensional support polygon and rejects CoM projections outside the feasible support region. It does not model tangential forces, friction, slopes, compliance, dynamics, joint torques or actuator limits. Inputs and fixtures must be explicitly sourced; synthetic tests are not project geometry.
+
+See [multi-contact vertical static equilibrium](../../docs/mechanical-design/multi-contact-vertical-equilibrium.md) for the load-sharing objective, equations, contract and limitations.
