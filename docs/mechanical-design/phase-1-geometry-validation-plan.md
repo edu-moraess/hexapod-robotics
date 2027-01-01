@@ -2,9 +2,9 @@
 
 ## Status
 
-**Proposed analysis protocol; no candidate passes or fails yet.** This plan defines the next engineering calculations for candidates A, B, and C using common mission scenarios. It does not select an architecture, approve dimensions, or claim simulation/CAD evidence.
+**Proposed analysis protocol; Phase 1 remains open.** Candidate C (18-DOF yaw-pitch-pitch) is the working reference for detailed design by project-owner direction. Candidates A and B remain comparison alternatives. This plan defines common evidence requirements and does not freeze the architecture, approve dimensions, or claim simulation/CAD evidence.
 
-## Objective
+## Objective\n\nPrioritize the detailed geometry and whole-body feasibility analysis of Candidate C while retaining comparable A/B results wherever they can materially inform the decision. The working baseline must be allowed to change if evidence shows that it is infeasible or inferior for the approved mission.
 
 Determine whether each candidate can place all six feet along required stance and swing paths over the same terrain and body-pose envelope, while respecting joint limits, mechanical clearances, support/contact feasibility, actuator loads, and packaging constraints.
 
@@ -77,7 +77,7 @@ For each vertical-variation case, independently parameterize obstacle depth, top
 
 ## Required comparison outputs
 
-For each candidate A/B/C, publish:
+For Candidate C, publish the full detailed design evidence. For A/B, retain comparable screening results and document any analysis that is not applicable. The comparison shall publish:
 1. Parameter table with source/status/uncertainty.
 2. Reachability maps and limiting joint configurations.
 3. Six-leg foothold feasibility across all common terrain cases.
@@ -91,8 +91,8 @@ Use the same scenarios, assumptions, solver tolerances, and scoring criteria for
 
 ## Decision gate
 
-A candidate may be recommended only after:
-- Candidate A's mechanism is unambiguously defined;
+The working Candidate C baseline may be recommended for architecture freeze only after:
+- Candidate C's mechanism, all joint axes, origins, offsets, and six body attachment frames are unambiguously defined;\n- Candidate A's mechanism is unambiguously defined if A remains a viable alternative;
 - the mission envelope, payload, speed, and operating duration are agreed;
 - comparable six-leg reachability and collision checks are complete;
 - contact-force and joint-load feasibility are demonstrated analytically;
@@ -103,4 +103,4 @@ The final recommendation shall state evidence, assumptions, uncertainty, unresol
 
 ## Current project status
 
-Phase 1 remains in progress. No candidate has passed this protocol. No final CAD, physical measurement, actuator bench test, or MuJoCo simulation result is claimed. MuJoCo remains a later validation tool after the mechanical parameters and model are sufficiently defined.
+Phase 1 remains in progress. Candidate C is the working reference, but it has not passed this protocol or been frozen. No final CAD, physical measurement, actuator bench test, or MuJoCo simulation result is claimed. MuJoCo remains a later validation tool after the mechanical parameters and model are sufficiently defined.
