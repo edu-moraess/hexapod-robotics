@@ -21,10 +21,12 @@ Under these assumptions, C has the broadest single-foot positional workspace. B 
 ## Analysis documents
 
 - [Architecture comparison](architecture-comparison.md) — common criteria, capability matrix, and conditional recommendation.
+- [Phase 1 geometry validation plan](phase-1-geometry-validation-plan.md) — common comparative protocol for workspace, six-leg feasibility, collision, contact forces, loads, and packaging.
 - [Geometry analysis](geometry-analysis.md) — frames, forward maps, workspaces, singularities, and collision-analysis plan.
 - [Torque analysis](torque-analysis.md) — load cases, statics, dynamics, and actuator-sizing method.
 - [Mass and power budget](mass-and-power-budget.md) — sourced actuator-only subtotal and unknown BOM/electrical terms.
-- [Preliminary stability analysis](stability-preliminary-analysis.md) — support polygons, tripod gait constraints, and force distribution.\n- [Irregular-terrain requirements](irregular-terrain-requirements.md) — proposed mission scope, gait policy, qualitative terrain test matrix, and staged implementation dependencies.
+- [Preliminary stability analysis](stability-preliminary-analysis.md) — support polygons, tripod gait constraints, and force distribution.
+- [Irregular-terrain requirements](irregular-terrain-requirements.md) — proposed mission scope, gait policy, qualitative terrain test matrix, and staged implementation dependencies.
 - [Main report](../../reports/phase-1/phase-1-mechanical-engineering-report.md) — integrated findings, sources, assumptions, and outstanding measurements.
 
 ## Configurable inputs
