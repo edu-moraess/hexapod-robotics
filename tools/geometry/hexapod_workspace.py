@@ -69,6 +69,8 @@ def _equivalent_angles(angle: float, limits: tuple[float, float]) -> list[float]
 def inverse_kinematics(g: LegGeometry, target: tuple[float, float, float], tol: float = 1e-10) -> list[tuple[float, float, float]]:
     """Return all yaw-pitch-pitch point-foot solutions within joint limits."""
     x, y, z = map(float, target)
+    if not all(math.isfinite(v) for v in (x, y, z)):
+        raise ValueError("Target coordinates must be finite.")
     dx, dy = x - g.base_x, y - g.base_y
     rho = math.hypot(dx, dy)
     if rho <= tol:
@@ -117,8 +119,13 @@ def sample_workspace(g: LegGeometry, samples: dict[str, int]) -> list[dict[str, 
     for q0 in _grid(g.yaw_limits, int(samples["yaw"])):
         for q1 in _grid(g.hip_limits, int(samples["hip"])):
             for q2 in _grid(g.knee_limits, int(samples["knee"])):
+                signed_rho = g.coxa + g.femur * math.cos(q1) + g.tibia * math.cos(q1 + q2)
+                # This screening model assumes an outward-facing leg; configurations
+                # that fold the foot through the yaw axis are excluded.
+                if signed_rho <= 0.0:
+                    continue
                 x, y, z = forward_kinematics(g, q0, q1, q2)
-                radial = math.hypot(x - g.base_x, y - g.base_y)
+                radial = signed_rho
                 rows.append({
                     "q_yaw_rad": q0, "q_hip_rad": q1, "q_knee_rad": q2,
                     "x_m": x, "y_m": y, "z_m": z, "radial_reach_m": radial,
