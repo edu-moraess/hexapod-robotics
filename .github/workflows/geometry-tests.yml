@@ -1,0 +1,26 @@
+name: Geometry unit tests
+
+on:
+  push:
+    branches:
+      - main
+      - feat/phase-1-mechanical-engineering
+  pull_request:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  geometry-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run geometry unit tests
+        run: python -m unittest discover -s tools/geometry/tests -v
