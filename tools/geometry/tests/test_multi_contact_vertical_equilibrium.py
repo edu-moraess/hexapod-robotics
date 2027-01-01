@@ -98,6 +98,32 @@ class MultiContactVerticalEquilibriumTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "mass"):
             self.solve(mass=0.0)
 
+    def test_translation_of_world_frame_does_not_change_reactions(self):
+        base = self.solve(com=(0.25, -0.2))
+        offset = (1_000_000.0, -2_000_000.0)
+        translated_contacts = [
+            {"id": item["id"],
+             "xy_m": [item["xy_m"][0] + offset[0],
+                      item["xy_m"][1] + offset[1]]}
+            for item in self.square
+        ]
+        translated = self.solve(
+            translated_contacts,
+            com=(0.25 + offset[0], -0.2 + offset[1])
+        )
+        base_map = {
+            x["id"]: x["normal_reaction_n"]
+            for x in base["contact_reactions"]
+        }
+        translated_map = {
+            x["id"]: x["normal_reaction_n"]
+            for x in translated["contact_reactions"]
+        }
+        for contact_id in base_map:
+            self.assertAlmostEqual(
+                base_map[contact_id], translated_map[contact_id], places=6
+            )
+
     def test_input_order_does_not_change_id_to_reaction_mapping(self):
         a = self.solve()
         b = self.solve(list(reversed(self.square)))
