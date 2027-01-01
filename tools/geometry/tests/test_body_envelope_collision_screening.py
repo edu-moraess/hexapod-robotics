@@ -61,7 +61,7 @@ class BodyEnvelopeCollisionTests(unittest.TestCase):
     def test_links_intersecting_body_envelope_are_reported(self):
         result = screen_body_envelope_collisions(
             geoms(), trajectory(), RADII,
-            (-0.1, -0.1, -0.1), (0.1, 0.1, 0.1),
+            (1.03, -0.1, -0.1), (1.10, 0.1, 0.1),
         )
         self.assertFalse(result["samples"][0]["collision_free"])
         self.assertGreater(len(result["samples"][0]["collisions"]), 0)
