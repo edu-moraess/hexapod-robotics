@@ -80,6 +80,8 @@ The integration should be delivered in the following order:
 
 The first project-specific integration target should be **LC-001 static stand intake**, because it exercises the full six-contact input contract without introducing gait transitions or transient dynamics.
 
+The initial intake implementation is tracked in [LC-001 Intake Gate](lc001-intake-gate.md) and `tools/geometry/lc001_intake.py`, with focused synthetic contract tests in `tools/geometry/tests/test_lc001_intake.py`. It is an evidence-integrity and completeness gate only; CAD semantics and independent mass-property validation remain follow-up work.
+
 The implementation must initially be an intake/validation path, not a calculation path. It must:
 
 - Require an immutable LC-001 case revision and explicit `status = released`.
