@@ -54,7 +54,7 @@ def complete_intake(package_root):
                 "source_id": "contacts-fixture-r1",
                 "test_method": "synthetic fixture only",
                 "conditions": "TEST-ONLY; not terrain characterization",
-                "revision": "fixture-r1",
+                "revision": "contacts-fixture-r1",
             },
         })
     return {
@@ -133,7 +133,7 @@ class LC001IntakeTests(unittest.TestCase):
         outside.write_text("TEST-ONLY", encoding="utf-8")
         data["artifacts"]["geometry"]["path"] = "../outside-lc001-fixture"
         report = validate_lc001_intake(data, self.root)
-        self.assertTrue(any("escapes the case package" in item for item in report["blockers"]))
+        self.assertTrue(any("normalized package-relative path" in item for item in report["blockers"]))
         outside.unlink(missing_ok=True)
 
     def test_symlink_outside_package_is_rejected(self):
