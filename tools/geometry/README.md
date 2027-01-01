@@ -31,10 +31,10 @@ The configuration represents one leg in the body frame. A six-leg assembly requi
 
 ```bash
 python tools/geometry/hexapod_workspace.py --config path/to/leg_geometry.json --out build/workspace_samples.csv --summary build/workspace_summary.json
-python -m unittest discover -s tools/geometry/tests -v
+python tools/geometry/run_tests.py
 ```
 
-No third-party Python packages are required.
+No third-party Python packages are required. Run the test suite from the repository root with `python tools/geometry/run_tests.py`; the runner configures the module search path so tests work without manually setting `PYTHONPATH`.
 
 ## Model
 
