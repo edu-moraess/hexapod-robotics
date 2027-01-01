@@ -206,6 +206,22 @@ class FrictionalContactEquilibrium3DTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "must be active"):
             solve_frictional_contact_equilibrium(data)
 
+    def test_collinear_contacts_with_off_line_com_are_infeasible(self):
+        contacts = [
+            _contact("A", (-1.0, 0.0, 0.0)),
+            _contact("B", (0.0, 0.0, 0.0)),
+            _contact("C", (1.0, 0.0, 0.0))
+        ]
+        result = solve_frictional_contact_equilibrium(
+            _base(contacts, com=(0.0, 0.25, 0.0)))
+        self.assertEqual(result["status"], "INFEASIBLE_UNDER_MODEL")
+
+    def test_iteration_limit_returns_indeterminate_not_feasible(self):
+        data = _base(_flat_triangle())
+        data["solver"]["max_iterations"] = 1
+        result = solve_frictional_contact_equilibrium(data)
+        self.assertEqual(result["status"], "SOLVER_INDETERMINATE")
+
     def test_nonzero_lateral_gravity_with_vertical_normals_is_infeasible(self):
         result = solve_frictional_contact_equilibrium(
             _base(_flat_triangle(), gravity=(1.0, 0.0, -9.81)))
