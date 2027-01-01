@@ -17,11 +17,11 @@ The input JSON has four top-level sections:
 - `artifacts`: exactly five evidence groups: `case_definition`, `geometry`, `mass_properties`, `gravity`, and `contacts`.
 - `model_inputs` and `solver`: mass, CoM, gravity, six contact records, and explicit numerical settings.
 
-Each artifact record requires a package-relative path, SHA-256, source revision, released status, source owner, independent reviewer, review date, `field_mapping_reviewed: true`, and a `covers_fields` list. The bytes are hashed at intake. Resolved paths must remain inside the case-package root; path traversal and symlinks resolving outside that root are rejected.
+Each artifact record requires a package-relative path, SHA-256, source revision, released status, source owner, independent reviewer, review date, `field_mapping_reviewed: true`, and a `covers_fields` list. The bytes are hashed at intake. Paths must be normalized and package-relative. Resolved paths must remain inside the case-package root; path traversal and symlinks resolving outside that root are rejected.
 
 A valid hash proves only that the referenced bytes match the declared digest. It does not prove that values were extracted correctly. The separate `field_mapping_reviewed` assertion and reviewer record are required, and the resulting report explicitly retains this limitation.
 
-The six contacts must each be explicitly active, uniquely identified, have finite point/normal/tangent/friction values, a right-handed orthonormal contact basis (`u × v = n`), and per-contact friction evidence containing source ID, test method, conditions, and revision. No contact state, terrain normal, friction value, mass, CoM, or gravity is inferred.
+The six contacts must each be explicitly active, uniquely identified, have finite point/normal/tangent/friction values, a right-handed orthonormal contact basis (`u × v = n`), and per-contact friction evidence containing source ID, test method, conditions, and revision. Friction evidence source ID and revision must match the released contacts-artifact revision. No contact state, terrain normal, friction value, mass, CoM, or gravity is inferred.
 
 ## Fail-closed behavior
 
