@@ -185,14 +185,20 @@ def _solve_dykstra(matrix, rhs, inequalities, feasibility_tol, step_tol,
         ineq_residual = max((max(0.0, _dot(a, x) - b)
                              for a, b in inequalities), default=0.0)
         step = _norm(_sub(x, previous_cycle))
-        if max(eq_residual, ineq_residual) <= feasibility_tol and step <= step_tol:
+        correction_sum = correction_affine[:]
+        for correction in corrections:
+            correction_sum = _add_scaled(correction_sum, correction, 1.0)
+        optimality_residual = _norm(_add_scaled(x, correction_sum, 1.0))
+        if (max(eq_residual, ineq_residual) <= feasibility_tol
+                and step <= step_tol and optimality_residual <= step_tol):
             return {"status": "FEASIBLE_UNDER_MODEL", "x": x,
                     "iterations": iteration, "equality_residual": eq_residual,
                     "inequality_violation": ineq_residual,
-                    "termination_reason": "Dykstra projections converged."}
+                    "step_norm": step, "optimality_residual": optimality_residual,
+                    "termination_reason": "Dykstra feasibility and projection optimality checks converged."}
     return {"status": "SOLVER_INDETERMINATE", "iterations": max_iterations,
             "equality_residual": eq_residual, "inequality_violation": ineq_residual,
-            "step_norm": step,
+            "step_norm": step, "optimality_residual": optimality_residual,
             "termination_reason": "Maximum iterations reached without certified convergence."}
 
 
