@@ -32,6 +32,7 @@ Under these assumptions, C has the broadest single-foot positional workspace. B 
 - [Preliminary stability analysis](stability-preliminary-analysis.md) — support polygons, tripod gait constraints, and force distribution.
 - [Irregular-terrain requirements](irregular-terrain-requirements.md) — proposed mission scope, gait policy, qualitative terrain test matrix, and staged implementation dependencies.
 - [Requirements traceability and verification matrix](requirements-traceability-matrix.md) — links mission requirements to mechanical inputs, evidence and acceptance gates; all unresolved limits remain explicit.
+- [Mechanical load-case input register](load-case-input-register.md) — defines the evidence required before contact-force, torque, structural or actuator calculations can be accepted.
 - [Main report](../../reports/phase-1/phase-1-mechanical-engineering-report.md) — integrated findings, sources, assumptions, and outstanding measurements.
 
 ## Configurable inputs
