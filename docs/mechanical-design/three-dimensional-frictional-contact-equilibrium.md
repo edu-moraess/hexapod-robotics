@@ -2,7 +2,7 @@
 
 ## Status
 
-**Specification stage — solver not implemented; no project load case is populated or accepted.** This contract defines the next software model. It does not release Candidate C, supply physical parameters, or establish robot stability.
+**Implementation candidate — synthetic tests authored; Colab validation pending. No project load case is populated or accepted.** The implementation is in `tools/geometry/frictional_contact_equilibrium_3d.py`. It does not release Candidate C, supply physical parameters, or establish robot stability.
 
 ## 1. Intended scope
 
@@ -59,7 +59,7 @@ subject to the six equilibrium equalities, unilateral normal constraints, and th
 
 This objective is a mathematical selection convention only. It is not a model of foot compliance, structural stiffness, actuator control, contact-patch deformation, or measured load sharing. The implementation must not imply otherwise.
 
-The numerical algorithm is an implementation gate: select and document a deterministic convex-QP method, define convergence and infeasibility handling, and test ill-conditioned and boundary cases before claiming a solver result. A failed or indeterminate numerical solve must not be relabelled as physical infeasibility.
+The implementation uses Dykstra's cyclic projections onto the equilibrium affine space and the unilateral/friction half-spaces. Because the objective is one-half the squared Euclidean norm, converged projection of the origin selects the minimum-norm feasible force vector. Convergence requires independent checks of equality residual, inequality violation, cycle step, and the projection optimality residual. This is a numerical iterative method, not a symbolic certificate for every infeasible inequality intersection. Inconsistent affine equilibrium equalities are reported as `INFEASIBLE_UNDER_MODEL`; if the intersection appears infeasible but the algorithm does not converge, it must return `SOLVER_INDETERMINATE`. A failed or indeterminate numerical solve must not be relabelled as physical infeasibility.
 
 ## 6. Required inputs and validation
 
@@ -130,4 +130,4 @@ Synthetic fixtures must be labelled synthetic. No test fixture may be represente
 
 A project-specific run remains blocked until released geometry and contact datums, mass and centre-of-mass data, per-contact terrain normals, justified friction coefficients, and reviewed provenance are supplied. The current null-valued design template is not a valid input.
 
-**Current disposition:** specification only. No frictional 3D solver, project-specific force result, actuator result, or physical validation is claimed.
+**Current disposition:** implementation candidate with synthetic regression tests; execution in the project's Colab validation workflow remains pending. No project-specific force result, actuator result, or physical validation is claimed.
