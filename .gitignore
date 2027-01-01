@@ -1,0 +1,73 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+.venv/
+venv/
+env/
+ENV/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# C and C++ build outputs
+build/
+cmake-build-*/
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+compile_commands.json
+*.o
+*.obj
+*.a
+*.lib
+*.so
+*.dylib
+*.dll
+*.exe
+*.out
+
+# PlatformIO
+.pio/
+.platformio/
+
+# FreeCAD autosaves, backups, and generated lock files
+*.FCStd1
+*.FCBak
+*.FCStd.~*
+*.FCMacro.~*
+*.FCStd.lock
+
+# Simulation and visualization outputs (keep source models/configuration)
+*.log
+*.tmp
+*.temp
+*.cache
+*.prof
+*.trace
+*.bag
+*.mcap
+*.db3
+*.sqlite
+*.sqlite3
+*.mp4
+*.avi
+*.mov
+*.gif
+*.png
+*.jpg
+*.jpeg
+*.webm
+
+# Editor and operating system
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
