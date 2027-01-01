@@ -73,11 +73,13 @@ class FrictionalContactEquilibrium3DTests(unittest.TestCase):
             self.assertAlmostEqual(contact["tangential_force_u_n"], expected_t, places=5)
             self.assertAlmostEqual(contact["tangential_force_v_n"], 0.0, places=5)
 
-    def test_zero_friction_blocks_required_tangential_reaction(self):
+    def test_zero_friction_required_tangential_reaction_is_not_called_feasible(self):
         angle = math.radians(10.0)
         result = solve_frictional_contact_equilibrium(
             _base(_sloped_triangle(angle, mu=0.0)))
-        self.assertEqual(result["status"], "INFEASIBLE_UNDER_MODEL")
+        # Dykstra does not provide a Farkas certificate for this inequality
+        # infeasibility, so the honest result is indeterminate, not infeasible.
+        self.assertEqual(result["status"], "SOLVER_INDETERMINATE")
 
     def test_exact_inscribed_polygon_boundary_is_feasible(self):
         angle = math.radians(8.0)
