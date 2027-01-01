@@ -2,7 +2,7 @@
 
 ## Purpose and status
 
-**Status: In progress — not approved complete.** This phase compares the three proposed actuator topologies before the project commits to dimensions, servos, or fabrication. The current analysis is parametric because chassis geometry, payload, terrain, gait, materials, and component lot have not been specified.
+**Status: In progress — not approved complete.** This phase compares the three proposed actuator topologies before the project commits to dimensions, servos, or fabrication. The initial mission now includes walking over uneven ground, but its quantitative terrain envelope, chassis geometry, payload, gait, materials, and component lot remain unspecified.
 
 ## Candidate topologies
 
@@ -24,12 +24,12 @@ Under these assumptions, C has the broadest single-foot positional workspace. B 
 - [Geometry analysis](geometry-analysis.md) — frames, forward maps, workspaces, singularities, and collision-analysis plan.
 - [Torque analysis](torque-analysis.md) — load cases, statics, dynamics, and actuator-sizing method.
 - [Mass and power budget](mass-and-power-budget.md) — sourced actuator-only subtotal and unknown BOM/electrical terms.
-- [Preliminary stability analysis](stability-preliminary-analysis.md) — support polygons, tripod gait constraints, and force distribution.
+- [Preliminary stability analysis](stability-preliminary-analysis.md) — support polygons, tripod gait constraints, and force distribution.\n- [Irregular-terrain requirements](irregular-terrain-requirements.md) — proposed mission scope, gait policy, qualitative terrain test matrix, and staged implementation dependencies.
 - [Main report](../../reports/phase-1/phase-1-mechanical-engineering-report.md) — integrated findings, sources, assumptions, and outstanding measurements.
 
 ## Configurable inputs
 
-Chassis length and width; body height; leg attachment coordinates/azimuths; coxa, femur, and tibia lengths; ground clearance; joint limits; materials; structural mass; actuator mass/torque/speed/current; payload; gait speed and foot-lift height; battery; and power architecture remain configurable. The official MG90S reference page itself leaves current and continuous torque unstated and presents voltage points that need supplier clarification [1].
+Chassis length and width; body height; leg attachment coordinates/azimuths; coxa, femur, and tibia lengths; ground clearance; joint limits; materials; structural mass; actuator mass/torque/speed/current; payload; gait speed and foot-lift height; terrain obstacle and slope limits; ground friction; contact/sensing strategy; battery; and power architecture remain configurable. The initial scope is uneven-ground walking, not vertical wall or ceiling climbing. The official MG90S reference page itself leaves current and continuous torque unstated and presents voltage points that need supplier clarification [1].
 
 ## Evidence expected for the Phase 1 gate
 
