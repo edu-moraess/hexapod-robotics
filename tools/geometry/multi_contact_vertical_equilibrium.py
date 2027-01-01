@@ -176,12 +176,14 @@ def solve_vertical_contact_equilibrium(
     total = mass * gravity
     reactions = [weight * total for weight in best]
     force_residual = sum(reactions) - total
+    # Evaluate moments in the translated local frame to avoid cancellation
+    # from large arbitrary world-coordinate offsets.
     moment_x_residual = sum(
-        reactions[i] * points[i][1] for i in range(len(points))
-    ) - total * com[1]
+        reactions[i] * local_points[i][1] for i in range(len(points))
+    ) - total * local_com[1]
     moment_y_residual = sum(
-        reactions[i] * points[i][0] for i in range(len(points))
-    ) - total * com[0]
+        reactions[i] * local_points[i][0] for i in range(len(points))
+    ) - total * local_com[0]
     residuals = {
         "vertical_force_n": force_residual,
         "moment_x_n_m": moment_x_residual,
@@ -226,6 +228,7 @@ def solve_vertical_contact_equilibrium(
         ],
         "load_sharing_objective": best_objective,
         "equilibrium_residuals": residuals,
+        "moment_residual_reference_xy_m": list(origin),
         "minimum_reaction_n": min(reactions),
         "limitations": [
             "Vertical static equilibrium only, on one common horizontal contact plane.",
