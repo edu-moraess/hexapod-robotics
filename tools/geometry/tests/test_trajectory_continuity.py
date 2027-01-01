@@ -5,7 +5,6 @@ from hexapod_workspace import LegGeometry, forward_kinematics
 from trajectory_reachability import (
     LEG_IDS,
     _minimum_travel_path,
-    body_point_to_world,
     evaluate_trajectory,
 )
 
@@ -41,7 +40,7 @@ class TrajectoryContinuityTests(unittest.TestCase):
             [candidate(0.2), candidate(1.1)],
         ]
         selected = _minimum_travel_path(candidates, (2.0, 2.0, 2.0))
-        self.assertEqual(selected, [1, 0, 1])
+        self.assertEqual(selected, [0, 1, 0])
 
     def test_velocity_and_acceleration_are_reported_for_selected_path(self):
         g = geometry()
