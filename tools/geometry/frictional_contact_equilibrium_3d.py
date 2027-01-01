@@ -69,10 +69,12 @@ def _validate_inputs(data):
     if _norm(gravity) <= 1e-12:
         raise ValueError("gravity_world_m_s2 must be nonzero.")
     provenance = data.get("provenance")
-    if not isinstance(provenance, dict) or not str(provenance.get("revision", "")).strip():
-        raise ValueError("provenance.revision is required.")
-    if not str(provenance.get("source", "")).strip():
-        raise ValueError("provenance.source is required.")
+    if not isinstance(provenance, dict):
+        raise ValueError("provenance must be an object.")
+    if not isinstance(provenance.get("revision"), str) or not provenance["revision"].strip():
+        raise ValueError("provenance.revision must be a non-empty string.")
+    if not isinstance(provenance.get("source"), str) or not provenance["source"].strip():
+        raise ValueError("provenance.source must be a non-empty string.")
     contacts = data.get("contacts")
     if not isinstance(contacts, list) or not 3 <= len(contacts) <= 6:
         raise ValueError("Between three and six active contacts are required.")
@@ -114,7 +116,7 @@ def _validate_inputs(data):
         handed = _cross(tangent_u, tangent_v)
         if _norm(_sub(handed, normal)) > 1e-8:
             raise ValueError(f"{prefix} basis must be right-handed: u cross v = n.")
-        if item.get("state", "active") != "active":
+        if item.get("state") != "active":
             raise ValueError(f"{prefix} must be active; swing/transition contacts are unsupported.")
         parsed.append({"id": cid, "point": point, "n": normal, "u": tangent_u,
                        "v": tangent_v, "mu": mu})
