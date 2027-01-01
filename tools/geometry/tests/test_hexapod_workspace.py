@@ -37,6 +37,16 @@ class WorkspaceTests(unittest.TestCase):
         self.assertEqual(len(rows), 315)
         self.assertEqual(summarize(rows)["sample_count"], 315)
 
+    def test_folded_through_yaw_axis_samples_are_excluded(self):
+        g = LegGeometry(0, 0, 0, 0, 0.02, 0.08, 0.10,
+                        (-0.2, 0.2), (3.0, 3.2), (-0.1, 0.1))
+        rows = sample_workspace(g, {"yaw": 2, "hip": 3, "knee": 3})
+        self.assertEqual(rows, [])
+
+    def test_non_finite_target_rejected(self):
+        with self.assertRaises(ValueError):
+            inverse_kinematics(fixture(), (math.nan, 0.0, 0.0))
+
     def test_invalid_link_length_rejected(self):
         g = LegGeometry(0, 0, 0, 0, 0, 0, 0.1, (-1, 1), (-1, 1), (-1, 1))
         with self.assertRaises(ValueError):
