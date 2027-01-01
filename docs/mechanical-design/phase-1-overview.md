@@ -2,9 +2,9 @@
 
 ## Purpose and status
 
-**Status: In progress — not approved complete.** This phase compares the three proposed actuator topologies before the project commits to dimensions, servos, or fabrication. The initial mission now includes walking over uneven ground, but its quantitative terrain envelope, chassis geometry, payload, gait, materials, and component lot remain unspecified.
+**Status: In progress — not approved complete.** By project-owner direction, Candidate C (18 actuated DOF; yaw-pitch-pitch per leg) is the working reference architecture for the next design iteration. This is not an architecture freeze or fabrication approval. Candidates A and B remain documented alternatives. The quantitative terrain envelope, chassis geometry, payload, gait, materials, and component lot remain unspecified.
 
-## Candidate topologies
+## Working reference architecture\n\n- [Mechanical reference architecture — 18 DOF](mechanical-reference-architecture.md) — joint-axis chain, frame conventions, six-leg layout template, motion objectives, actuation/power implications, and Phase 1 gates.\n\n## Candidate topologies
 
 | Candidate | Definition used in the preliminary model | Main question |
 |---|---|---|
@@ -16,7 +16,7 @@ These definitions are explicit kinematic assumptions, not verified CAD layouts. 
 
 ## Preliminary finding
 
-Under these assumptions, C has the broadest single-foot positional workspace. B is the simpler candidate for predominantly longitudinal motion on a flat floor. Only under the simplified A hypothesis does one pitch output couple radial reach to foot height and constrain stance foot placement with a level body on level ground. The actual A linkage remains unconfirmed. These findings justify continued evaluation; they do not select or approve an architecture.
+Under these assumptions, C has the broadest single-foot positional workspace. B is the simpler candidate for predominantly longitudinal motion on a flat floor. Only under the simplified A hypothesis does one pitch output couple radial reach to foot height and constrain stance foot placement with a level body on level ground. The actual A linkage remains unconfirmed. These findings support the owner's selection of C as the working reference for detailed design. They do not approve or freeze the final architecture.
 
 ## Analysis documents
 
