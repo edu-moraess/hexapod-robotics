@@ -131,3 +131,19 @@ See [kinematic joint-axis frame contract](../../docs/mechanical-design/kinematic
 The tests independently check the rigid-axis derivative identity against finite differences of forward kinematics for all three joints. This validates mathematical consistency of the current equations, not correspondence with physical CAD.
 
 See [analytical joint-axis reference](../../docs/mechanical-design/analytical-joint-axis-reference.md).
+
+## Analytical-to-CAD joint-axis reconciliation
+
+`kinematic_axis_reconciliation.py` compares the 18 analytical neutral-pose yaw/hip/knee axes with the explicit CAD-manifest axes and origins in the body frame. It requires six caller-supplied `LegGeometry.from_dict` configurations and explicit positive origin/angle tolerances. Direction comparison is signed under the right-hand rule, so an axis reversal is reported as a 180-degree discrepancy.
+
+Run:
+
+```bash
+python tools/geometry/kinematic_axis_reconciliation.py assembly_manifest.json six_leg_geometry.json \
+  --origin-tolerance-m 0.0001 --axis-tolerance-rad 0.001 \
+  --out build/axis_reconciliation.json
+```
+
+The tolerance values above illustrate syntax only; they are not project-approved acceptance limits. The tool compares analytical equations with caller-supplied manifest metadata. It does not import CAD solids or prove physical alignment or feasibility.
+
+See [analytical-to-CAD joint-axis reconciliation](../../docs/mechanical-design/analytical-cad-axis-reconciliation.md).
