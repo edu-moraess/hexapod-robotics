@@ -1,0 +1,60 @@
+# Single-leg geometry screening tool
+
+## Purpose
+
+A dependency-free analytical screening tool for the working Candidate C yaw-pitch-pitch leg. It samples joint-space limits, exports nominal point-foot workspace samples, calculates axis-aligned workspace bounds, and reports a dimensionless Jacobian-determinant indicator for proximity to kinematic singularity. Forward and inverse kinematics are unit-tested.
+
+## Configuration
+
+The JSON input schema is shown below. All values are placeholders for schema illustration only; they are not project dimensions and must not be used as a robot design.
+
+```json
+{
+  "attachment": {"x": 0.0, "y": 0.0, "z": 0.0, "azimuth_rad": 0.0},
+  "leg": {
+    "coxa_offset_m": 0.0,
+    "femur_length_m": 0.1,
+    "tibia_length_m": 0.1,
+    "joint_limits_rad": {
+      "yaw": [-1.0, 1.0],
+      "hip": [-0.8, 0.8],
+      "knee": [-2.0, 2.0]
+    }
+  },
+  "sampling": {"yaw": 21, "hip": 31, "knee": 31}
+}
+```
+
+The configuration represents one leg in the body frame. A six-leg assembly requires six attachment transforms and a whole-body collision/contact model.
+
+## Run
+
+```bash
+python tools/geometry/hexapod_workspace.py --config path/to/leg_geometry.json --out build/workspace_samples.csv --summary build/workspace_summary.json
+python -m unittest discover -s tools/geometry/tests -v
+```
+
+No third-party Python packages are required.
+
+## Model
+
+For body-frame yaw-axis location (bx, by, bz), neutral azimuth alpha, coxa offset c, femur Lf, tibia Lt, and joint coordinates (q0, q1, q2):
+
+```text
+rho = c + Lf*cos(q1) + Lt*cos(q1+q2)
+x = bx + rho*cos(alpha+q0)
+y = by + rho*sin(alpha+q0)
+z = bz - Lf*sin(q1) - Lt*sin(q1+q2)
+```
+
+Inverse kinematics uses u = hypot(x-bx, y-by)-c, v = bz-z, D² = u²+v², and cos(q2) = (D²-Lf²-Lt²)/(2LfLt). Both knee branches are checked against joint limits and verified by forward-kinematics residual.
+
+The dimensionless manipulability indicator is |rho * Lf * Lt * sin(q2)| / (Lf + Lt)^3. It is a normalized determinant magnitude for this ideal 3R point-foot mapping, not a complete condition-number or force-transmission assessment.
+
+## Limitations
+
+The tool does not establish collision-free workspace, whole-body stance/swing feasibility, contact-force feasibility, friction, support margin, dynamic stability, actuator torque/speed/current/thermal limits, power, battery sizing, structural deflection, backlash, or manufacturing tolerance. Joint-grid sampling can miss narrow reachable regions. Point-foot geometry omits the actual foot/contact offset and must be replaced with CAD-derived transforms before final validation.
+
+## Evidence status
+
+No project geometry configuration is committed by this tool addition. No workspace result or performance claim is made. Synthetic test fixtures are explicitly non-project values. Phase 1 remains open.
