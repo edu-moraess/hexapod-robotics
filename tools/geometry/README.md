@@ -83,3 +83,12 @@ See [sampled intra-leg self-collision screening](../../docs/mechanical-design/sa
 `body_envelope_collision_screening.py` screens selected leg-link capsules against a caller-supplied body-frame axis-aligned bounding box. Femur and tibia are checked by default; coxa is excluded because its attachment may intentionally intersect the body boundary. The box and link radii are placeholders until derived from CAD or measurements.
 
 See [sampled body-envelope collision screening](../../docs/mechanical-design/sampled-body-envelope-collision-screening.md) for the distance criterion, input contract, and limitations.
+
+
+## CAD assembly manifest metadata validation
+
+`cad_manifest.py` validates a future CAD assembly manifest's source provenance, explicit units, frame hierarchy, component references, and pair-specific collision rules. It supports draft and released states; released manifests require six leg roots, 18 joint-axis frames, six foot-contact frames, and coxa/femur/tibia/foot component records for every leg.
+
+This is metadata validation only. It does not import CAD, inspect solids, calculate clearances/collisions, or establish physical feasibility. Synthetic fixtures in its unit tests are not project dimensions or geometry.
+
+See [CAD manifest metadata validator](../../docs/mechanical-design/cad-manifest-metadata-validator.md) and [CAD geometry handoff contract](../../docs/mechanical-design/cad-geometry-handoff-and-collision-contract.md).
