@@ -1,4 +1,4 @@
-# Python
+# Python caches and virtual environments
 __pycache__/
 *.py[cod]
 *.pyo
@@ -35,39 +35,39 @@ compile_commands.json
 .pio/
 .platformio/
 
-# FreeCAD autosaves, backups, and generated lock files
+# FreeCAD autosaves and temporary locks; keep editable .FCStd and source files
 *.FCStd1
 *.FCBak
 *.FCStd.~*
 *.FCMacro.~*
 *.FCStd.lock
 
-# Simulation and visualization outputs (keep source models/configuration)
-*.log
+# Explicit generated-output locations; source evidence and selected media remain trackable
+/simulation/generated/
+/simulation/output/
+/reports/generated/
+
+# Temporary files and caches
 *.tmp
 *.temp
 *.cache
+**/.cache/
 *.prof
 *.trace
-*.bag
-*.mcap
-*.db3
-*.sqlite
-*.sqlite3
-*.mp4
-*.avi
-*.mov
-*.gif
-*.png
-*.jpg
-*.jpeg
-*.webm
+*.swp
+*.swo
+*~
 
-# Editor and operating system
+# Generated log/database outputs only in designated output areas
+/simulation/output/**/*.log
+/simulation/output/**/*.bag
+/simulation/output/**/*.mcap
+/simulation/output/**/*.db3
+/simulation/output/**/*.sqlite
+/simulation/output/**/*.sqlite3
+
+# Editors and operating systems
 .vscode/
 .idea/
 .DS_Store
 Thumbs.db
-*.swp
-*.swo
-*~
