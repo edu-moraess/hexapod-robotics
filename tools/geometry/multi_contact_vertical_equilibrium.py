@@ -187,7 +187,7 @@ def solve_vertical_contact_equilibrium(
         "moment_x_n_m": moment_x_residual,
         "moment_y_n_m": moment_y_residual
     }
-    if max(abs(v) for v in residuals.values()) > tol_n * max(1.0, scale):
+    if max(abs(v) for v in residuals.values()) > tol_n * max(1.0, extent):
         raise ArithmeticError("Computed reaction distribution exceeds residual tolerance.")
 
     return {
