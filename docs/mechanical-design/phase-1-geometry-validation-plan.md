@@ -4,7 +4,9 @@
 
 **Proposed analysis protocol; Phase 1 remains open.** Candidate C (18-DOF yaw-pitch-pitch) is the working reference for detailed design by project-owner direction. Candidates A and B remain comparison alternatives. This plan defines common evidence requirements and does not freeze the architecture, approve dimensions, or claim simulation/CAD evidence.
 
-## Objective\n\nPrioritize the detailed geometry and whole-body feasibility analysis of Candidate C while retaining comparable A/B results wherever they can materially inform the decision. The working baseline must be allowed to change if evidence shows that it is infeasible or inferior for the approved mission.
+## Objective
+
+Prioritize the detailed geometry and whole-body feasibility analysis of Candidate C while retaining comparable A/B results wherever they can materially inform the decision. The working baseline must be allowed to change if evidence shows that it is infeasible or inferior for the approved mission.
 
 Determine whether each candidate can place all six feet along required stance and swing paths over the same terrain and body-pose envelope, while respecting joint limits, mechanical clearances, support/contact feasibility, actuator loads, and packaging constraints.
 
@@ -92,7 +94,8 @@ Use the same scenarios, assumptions, solver tolerances, and scoring criteria for
 ## Decision gate
 
 The working Candidate C baseline may be recommended for architecture freeze only after:
-- Candidate C's mechanism, all joint axes, origins, offsets, and six body attachment frames are unambiguously defined;\n- Candidate A's mechanism is unambiguously defined if A remains a viable alternative;
+- Candidate C's mechanism, all joint axes, origins, offsets, and six body attachment frames are unambiguously defined;
+- Candidate A's mechanism is unambiguously defined if A remains a viable alternative;
 - the mission envelope, payload, speed, and operating duration are agreed;
 - comparable six-leg reachability and collision checks are complete;
 - contact-force and joint-load feasibility are demonstrated analytically;
