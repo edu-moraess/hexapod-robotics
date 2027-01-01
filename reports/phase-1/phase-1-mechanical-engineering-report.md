@@ -99,14 +99,24 @@ sum_i (r_i-r_G) × f_i = 0
 
 Here `f_i` is the contact force exerted by the environment on the robot. On level terrain, with exactly three non-collinear point contacts and vertical forces only, the three vertical reactions can be solved from vertical-force balance and two moment balances. Their values are the barycentric weights of the projected center of mass in the support triangle times total weight. The loads are equal only when the geometry places the center of mass at that triangle's centroid. With four or more active contacts, force sharing is generally underdetermined; it requires a load-sharing assumption or constrained optimization. A support polygon alone does not prove contact-force feasibility when friction, terrain normals, torque bounds, or dynamic motion matter [8].
 
-Let `J_v(q) = ∂p_foot/∂q` and `F_ext` denote the force exerted by the environment on the robot (the ground-on-robot reaction). With torque positive in the direction of increasing `q`, the generalized contact torque is `Q_ext = J_v(q)^T F_ext`. For a full foot wrench, use the 6D geometric Jacobian and a wrench expressed in the matching frame. The ideal joint-space dynamics are:
+Let `J_{v,i}(q) = ∂p_i/∂q` be the translational Jacobian for contact foot `i`, and let `F_{ext,i}` be the force exerted by the environment on the robot at that foot (ground-on-robot reaction). With generalized effort positive in the direction of increasing coordinates, one contact contributes `Q_{ext,i} = J_{v,i}(q)^T F_{ext,i}`. For the complete robot with active contact set `S`, sum all active-contact contributions:
 
 ```text
-M(q) q_ddot + C(q,q_dot) q_dot + g(q) = tau_act + J_v(q)^T F_ext + tau_friction,on_robot
-tau_act = M(q) q_ddot + C(q,q_dot) q_dot + g(q) - J_v(q)^T F_ext - tau_friction,on_robot
+Q_contact = sum_{i in S} J_v,i(q)^T F_ext,i
 ```
 
-`tau_friction,on_robot` is the signed generalized friction torque exerted on the robot; the actuator effort needed to overcome losses is not to be added with an assumed sign in place of it. If a source instead defines foot force as robot-on-ground, reverse its sign before using this equation. Reference [12] supports the Jacobian-transpose relation; the action–reaction sign follows from the explicit convention above.
+Equivalently, stack the active-contact Jacobians and forces and use the transpose mapping once. The single-contact expression is appropriate only for an isolated leg/contact model; it must not be mistaken for the complete multi-foot robot contribution. For a full foot wrench, use each 6D geometric Jacobian and a wrench expressed in the matching frame. The ideal whole-robot dynamics, with generalized actuator effort (zero in unactuated coordinates), are:
+
+```text
+M(q) q_ddot + C(q,q_dot) q_dot + g(q)
+  = tau_act + sum_{i in S} J_v,i(q)^T F_ext,i + tau_friction,on_robot
+
+tau_act
+  = M(q) q_ddot + C(q,q_dot) q_dot + g(q)
+    - sum_{i in S} J_v,i(q)^T F_ext,i - tau_friction,on_robot
+```
+
+Here `g(q)` is the generalized gravity term in the dynamics model. It is not itself a measured actuator torque; the actuator effort needed to compensate gravity appears through this term in the inverse-dynamics equation. `tau_friction,on_robot` is the signed generalized friction torque exerted on the robot; the actuator effort needed to overcome losses is not to be added with an assumed sign in place of it. If a source instead defines foot force as robot-on-ground, reverse its sign before using this equation. Reference [12] supports the Jacobian-transpose relation; the action–reaction sign follows from the explicit convention above.
 
 For the 2R pitch chain, the gravity-only terms with link masses `m_f,m_t`, center-of-mass distances `d_f,d_t`, and toe/payload mass `m_p` are:
 
