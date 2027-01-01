@@ -77,7 +77,7 @@ class CadManifestTests(unittest.TestCase):
 
     def test_released_manifest_rejects_missing_leg_frame(self):
         data = synthetic_manifest()
-        data["frames"] = [f for f in data["frames"] if f["id"] != "front_left_yaw"]
+        data["frames"] = [f for f in data["frames"] if f["id"] != "front_left_foot"]
         with self.assertRaisesRegex(ManifestError, "Released manifest is incomplete"):
             validate_manifest(data)
 
