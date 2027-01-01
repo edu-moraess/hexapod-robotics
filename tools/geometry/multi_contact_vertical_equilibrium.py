@@ -128,12 +128,21 @@ def solve_vertical_contact_equilibrium(
     if len(set(ids)) != len(ids):
         raise ValueError("Contact IDs must be unique.")
 
-    scale = max(1.0, *(abs(v) for p in points for v in p),
-                abs(com[0]), abs(com[1]))
-    area_scale = scale * scale
+    # Translate the geometry to the first contact before solving. This keeps
+    # the linear algebra invariant to a large arbitrary world-frame offset.
+    origin = points[0]
+    local_points = [(p[0] - origin[0], p[1] - origin[1]) for p in points]
+    local_com = (com[0] - origin[0], com[1] - origin[1])
+    extent = max(
+        max(p[0] for p in local_points) - min(p[0] for p in local_points),
+        max(p[1] for p in local_points) - min(p[1] for p in local_points)
+    )
+    if extent <= 0:
+        raise ValueError("Contact geometry is collinear or degenerate.")
+    area_scale = extent * extent
     non_collinear = False
-    for i, j, k in itertools.combinations(range(len(points)), 3):
-        a, b, c = points[i], points[j], points[k]
+    for i, j, k in itertools.combinations(range(len(local_points)), 3):
+        a, b, c = local_points[i], local_points[j], local_points[k]
         cross = ((b[0]-a[0])*(c[1]-a[1])
                  - (b[1]-a[1])*(c[0]-a[0]))
         if abs(cross) > geom_tol * area_scale:
@@ -142,13 +151,13 @@ def solve_vertical_contact_equilibrium(
     if not non_collinear:
         raise ValueError("Contact geometry is collinear or degenerate.")
 
-    target = (1.0, com[1], com[0])
+    target = (1.0, local_com[1], local_com[0])
     best = None
     best_objective = math.inf
     # Exhaustive active-set enumeration is bounded: at most 63 subsets.
     for size in range(1, len(points) + 1):
         for subset in itertools.combinations(range(len(points)), size):
-            candidate = _candidate_for_subset(points, target, subset, geom_tol)
+            candidate = _candidate_for_subset(local_points, target, subset, geom_tol)
             if candidate is None:
                 continue
             objective = sum(w*w for w in candidate)
