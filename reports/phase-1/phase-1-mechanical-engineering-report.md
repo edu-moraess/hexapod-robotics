@@ -3,9 +3,9 @@
 - **Project:** Hexapod Robotics — ArqTech Labs
 - **Repository:** `edu-moraess/hexapod-robotics`
 - **Report date:** 2027-01-01
-**Status:** Phase 1 in progress. This is a preliminary analytical assessment with configurable unknowns; it is not an approved architecture, completed mechanical design, or parametric CAD model.
+**Status:** Phase 1 in progress. Candidate C (18-DOF yaw-pitch-pitch) is the project-owner-directed working reference for the next design iteration. It is not a frozen/approved architecture, completed mechanical design, or parametric CAD model.
 
-Under the explicit models used here, **C (yaw-pitch-pitch) is the strongest kinematic candidate for a robot that must place all six feet independently in forward, lateral, vertical, and turning motions**. **B (pitch-pitch) is the lower-complexity candidate for primarily fore/aft walking on a flat surface**. **A, modeled as vertical yaw, fixed coxa offset, one pitch joint, and one rigid distal link, constrains stance placement at fixed body height**. These findings do not select an architecture: the intended locomotion envelope, payload, geometry, component lot, and cost target remain unapproved.
+Under the explicit models used here, **C (yaw-pitch-pitch) is the strongest kinematic candidate for a robot that must place all six feet independently in forward, lateral, vertical, and turning motions**. **B (pitch-pitch) is the lower-complexity candidate for primarily fore/aft walking on a flat surface**. **A, modeled as vertical yaw, fixed coxa offset, one pitch joint, and one rigid distal link, constrains stance placement at fixed body height**. The owner has directed the team to use C as the working baseline because of the intended multi-directional foothold and terrain-adaptation capability. This does not freeze the architecture: the locomotion envelope, payload, geometry, component lot, and cost target remain unapproved.
 
 ## Requirements and evidence classification
 
@@ -22,7 +22,7 @@ Under the explicit models used here, **C (yaw-pitch-pitch) is the strongest kine
 | Derived estimate | 12 reference servos total 160.8 g; 18 total 241.2 g; C adds 80.4 g over either 12-servo option. | Product of stated unit mass and actuator count only. It excludes every other robot part. |
 | Unknown | Application, terrain, stride, body pose, materials, dimensions, payload distribution, friction, servo current/continuous torque, fabrication process, supplier prices, and service life. | No numerical load, battery, total mass, cost, static margin, or measured workspace is asserted. |
 
-A traceable requirements table with verification routes is maintained in [`system-requirements.md`](../../docs/requirements/system-requirements.md). The common candidate-comparison protocol is documented in the [Phase 1 geometry validation plan](../../docs/mechanical-design/phase-1-geometry-validation-plan.md).
+The [18-DOF mechanical reference architecture](../../docs/mechanical-design/mechanical-reference-architecture.md) now defines the working joint chain, axes, coordinate convention, six-leg layout template, and validation gates. A traceable requirements table with verification routes is maintained in [`system-requirements.md`](../../docs/requirements/system-requirements.md). The common candidate-comparison protocol is documented in the [Phase 1 geometry validation plan](../../docs/mechanical-design/phase-1-geometry-validation-plan.md).
 
 ## Model frames and forward geometry
 
@@ -214,7 +214,7 @@ No `.FCStd` file is created in this contribution. The actual dimensions, intende
 7. **Actuator recommendation:** do not approve MG90S from stall torque alone. Its published voltage data needs clarification, and continuous torque/current/thermal and shaft-load ratings are missing.
 8. **Human decisions needed:** locomotion directions and terrain; acceptable speed and stride; target payload and location; body size/height limits; budget/currency and manufacturing process; acceptable battery/runtime; whether the extra freedom of C is worth its hardware cost; and confirmation of the intended A linkage.
 
-This is a preliminary recommendation for review, not an approved design. Phase 1 remains **in progress**. No physical measurements, prototype tests, CAD model, simulation, or implementation results are claimed. No Phase 2 work is included.
+Candidate C is the working reference by owner direction, not an approved or frozen design. Phase 1 remains **in progress**. No physical measurements, prototype tests, CAD model, simulation, or implementation results are claimed. No Phase 2 work is included.
 
 ## References
 
