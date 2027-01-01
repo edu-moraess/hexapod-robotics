@@ -8,7 +8,11 @@
 
 - [Mechanical reference architecture — 18 DOF](mechanical-reference-architecture.md) — joint-axis chain, frame conventions, six-leg layout template, motion objectives, actuation/power implications, and Phase 1 gates.
 
-## Geometry design space and analytical tooling\n\n- [Candidate C parametric geometry design space](geometry-design-space.md) — normalized design variables, screening metrics, multi-objective comparison, and geometry-freeze gate.\n- [Single-leg workspace screening tool](../../tools/geometry/README.md) — parameterized FK/IK and workspace sampling; synthetic test values only.\n\n## Candidate topologies
+## Geometry design space and analytical tooling
+
+- [Candidate C parametric geometry design space](geometry-design-space.md) — normalized design variables, screening metrics, multi-objective comparison, and geometry-freeze gate.\n- [Single-leg workspace screening tool](../../tools/geometry/README.md) — parameterized FK/IK and workspace sampling; synthetic test values only.
+
+## Candidate topologies
 
 | Candidate | Definition used in the preliminary model | Main question |
 |---|---|---|
@@ -34,6 +38,7 @@ Under these assumptions, C has the broadest single-foot positional workspace. B 
 - [Requirements traceability and verification matrix](requirements-traceability-matrix.md) — links mission requirements to mechanical inputs, evidence and acceptance gates; all unresolved limits remain explicit.
 - [Mechanical load-case input register](load-case-input-register.md) — defines the evidence required before contact-force, torque, structural or actuator calculations can be accepted.
 - [Three-contact vertical static equilibrium](three-contact-static-equilibrium.md) — a restricted analytical solver for a three-point horizontal support case, with explicit assumptions and exclusions.
+- [Multi-contact vertical static equilibrium](multi-contact-vertical-equilibrium.md) — evaluates three to six contacts using a declared minimum-norm load-sharing rule, without treating it as a physical compliance model.
 - [Main report](../../reports/phase-1/phase-1-mechanical-engineering-report.md) — integrated findings, sources, assumptions, and outstanding measurements.
 
 ## Configurable inputs
