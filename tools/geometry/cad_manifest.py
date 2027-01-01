@@ -49,10 +49,9 @@ def _text(value: Any, label: str) -> str:
 def _finite_vector(value: Any, size: int, label: str) -> tuple[float, ...]:
     if not isinstance(value, list) or len(value) != size:
         raise ManifestError(f"{label} must contain exactly {size} numeric values.")
-    try:
-        numbers = tuple(float(v) for v in value)
-    except (TypeError, ValueError):
-        raise ManifestError(f"{label} must contain numeric values.") from None
+    if any(isinstance(v, bool) or not isinstance(v, (int, float)) for v in value):
+        raise ManifestError(f"{label} must contain numeric values, not strings or booleans.")
+    numbers = tuple(float(v) for v in value)
     if not all(math.isfinite(v) for v in numbers):
         raise ManifestError(f"{label} must contain only finite values.")
     return numbers
@@ -286,8 +285,13 @@ def validate_manifest(data: dict, *, verify_source: bool = False,
 
     source_verified = None
     if verify_source:
-        root_dir = base_dir or Path.cwd()
-        source_path = (root_dir / source_file).resolve()
+        root_dir = (base_dir or Path.cwd()).resolve()
+        relative_source = Path(source_file)
+        if relative_source.is_absolute():
+            raise ManifestError("assembly.source.file must be relative to the manifest directory.")
+        source_path = (root_dir / relative_source).resolve()
+        if root_dir not in source_path.parents:
+            raise ManifestError("assembly.source.file must not escape the manifest directory.")
         if not source_path.is_file():
             raise ManifestError(f"CAD source file not found: {source_path}")
         hasher = hashlib.sha256()
