@@ -1,5 +1,6 @@
 import copy
 import unittest
+from pathlib import Path
 
 from cad_manifest import ManifestError, validate_manifest
 
@@ -218,6 +219,21 @@ class CadManifestTests(unittest.TestCase):
         del data["assembly"]["rotation_convention"]
         with self.assertRaisesRegex(ManifestError, "rotation_convention"):
             validate_manifest(data)
+
+    def test_transform_values_must_be_numeric_json_values(self):
+        data = synthetic_manifest()
+        data["frames"][1]["translation"][0] = "0.25"
+        with self.assertRaisesRegex(ManifestError, "numeric values"):
+            validate_manifest(data)
+
+    def test_source_path_cannot_escape_manifest_directory(self):
+        data = synthetic_manifest()
+        data["assembly"]["source"]["file"] = "../outside.step"
+        with self.assertRaisesRegex(ManifestError, "must not escape"):
+            validate_manifest(
+                data, verify_source=True,
+                base_dir=Path("/tmp/manifest-root"),
+            )
 
 
 if __name__ == "__main__":
