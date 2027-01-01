@@ -124,7 +124,8 @@ def _validate_inputs(data):
 def _project_affine_basis(matrix, rhs, rank_tolerance, consistency_tolerance):
     """Modified Gram-Schmidt row reduction; returns orthonormal equations q.x=beta."""
     basis, offsets = [], []
-    scale = max(1.0, *(_norm(row) for row in matrix), *(_norm([v]) for v in rhs))
+    # Rank decisions depend on the coefficient matrix, not on load magnitude.
+    scale = max(1.0, *(_norm(row) for row in matrix))
     for original, original_rhs in zip(matrix, rhs):
         row = list(original)
         value = original_rhs
