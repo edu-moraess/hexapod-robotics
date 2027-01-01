@@ -1,39 +1,40 @@
 # Phase 1 — Mechanical Engineering and Kinematic Architecture
 
-## Purpose
+## Purpose and status
 
-Establish a defensible, configurable mechanical and kinematic baseline before implementing kinematics, simulation, or firmware. Phase 1 is in progress; this overview is a plan, not a completed analysis or a final design.
+**Status: In progress — not approved complete.** This phase compares the three proposed actuator topologies before the project commits to dimensions, servos, or fabrication. The current analysis is parametric because chassis geometry, payload, terrain, gait, materials, and component lot have not been specified.
 
-## Candidate actuator topologies
+## Candidate topologies
 
-| Candidate | Joint arrangement | Potential evaluation questions (not conclusions) |
+| Candidate | Definition used in the preliminary model | Main question |
 |---|---|---|
-| A | 12 servos: Yaw + Pitch | Workspace per leg, linkage/load path, body clearance, two-axis reachability, control and packaging complexity. |
-| B | 12 servos: Pitch + Pitch | Workspace and leg orientation without yaw, body clearance, reachable support region, mechanical packaging. |
-| C | 18 servos: Yaw + Pitch + Pitch | Three-axis reachability, added mass, power, wiring, cost, mechanical complexity, and control burden. |
+| A | 12 actuators: yaw about vertical at each coxa, then one pitch axis and a rigid distal link. The neutral leg azimuth is configurable; a lateral orientation near ±90° to body longitudinal is one candidate, not a fixed choice. | Can a constrained-radius/height-coupled foot path support the required gait at constant body height? |
+| B | 12 actuators: two pitch joints forming a planar 2R chain in a fixed vertical plane for each leg. | Is fore/aft walking enough, and can fixed planes support the required lateral and turning motions without unacceptable slip? |
+| C | 18 actuators: coxa yaw plus femur and tibia pitch joints, modeled as a yaw joint followed by planar 2R. | Does the extra positioning capability justify added mass, power, cost, wiring, and mechanical complexity? |
 
-No option is selected or frozen. These questions are prompts for a fair comparison, not findings. Each candidate must be assessed with consistent assumptions and recorded evidence.
+These definitions are explicit kinematic assumptions, not verified CAD layouts. Candidate A especially requires confirmation of what links and offsets are present after the single pitch joint. See the [geometry analysis](geometry-analysis.md).
 
-## Phase 1 work plan
+## Preliminary finding
 
-1. Capture use cases, payload/terrain assumptions, safety constraints, and measurable requirements; mark unknowns explicitly.
-2. Define a common coordinate convention and preliminary packaging envelopes without setting final chassis or link dimensions.
-3. Compare candidate joint topologies geometrically, kinematically, mechanically, and financially.
-4. Assess leg reach and inter-leg/body interference over candidate workspace and configurations.
-5. Develop load paths, mass budgets, preliminary actuator torque estimates, and margins, with assumptions, units, and uncertainty visible.
-6. Identify electrical, power, thermal, maintainability, fabrication, and risk considerations.
-7. Record the recommendation and rationale in a reviewed architecture decision record. Preserve alternatives and unresolved risks.
+Under these assumptions, C has the broadest single-foot positional workspace. B is the simpler candidate for predominantly longitudinal motion on a flat floor. A offers yaw-dependent azimuth changes, but a single pitch output couples radial reach to foot height. With a level body and level ground, this constrains stance foot placement. These findings justify continued evaluation; they do not select or approve an architecture.
 
-## Configurable parameters
+## Analysis documents
 
-Chassis dimensions, link lengths, materials, joint travel, actuator torque/speed, payload, and final mass remain TBD/configurable. The final control/PWM architecture (including whether to retain a PCA9685) is also undecided. Every value introduced for analysis must be identified as an assumption or measured/sourced input, include units and provenance, and remain changeable until Phase 1 approval.
+- [Architecture comparison](architecture-comparison.md) — common criteria, capability matrix, and conditional recommendation.
+- [Geometry analysis](geometry-analysis.md) — frames, forward maps, workspaces, singularities, and collision-analysis plan.
+- [Torque analysis](torque-analysis.md) — load cases, statics, dynamics, and actuator-sizing method.
+- [Mass and power budget](mass-and-power-budget.md) — sourced actuator-only subtotal and unknown BOM/electrical terms.
+- [Preliminary stability analysis](stability-preliminary-analysis.md) — support polygons, tripod gait constraints, and force distribution.
+- [Main report](../../reports/phase-1/phase-1-mechanical-engineering-report.md) — integrated findings, sources, assumptions, and outstanding measurements.
 
-## Evidence expected at the gate
+## Configurable inputs
 
-- Requirements and assumptions reviewed and traceable.
-- Comparable evaluation of all three topologies using consistent criteria.
-- Geometry/workspace, interference, load, torque, mass, and cost analyses with calculations or sources.
-- Explicit uncertainty, sensitivity, limitations, and risk register.
-- A documented decision proposal and approval record.
+Chassis length and width; body height; leg attachment coordinates/azimuths; coxa, femur, and tibia lengths; ground clearance; joint limits; materials; structural mass; actuator mass/torque/speed/current; payload; gait speed and foot-lift height; battery; and power architecture remain configurable. The official MG90S reference page itself leaves current and continuous torque unstated and presents voltage points that need supplier clarification [1].
 
-A plan or illustrative drawing alone is not evidence that a calculation or physical test has been performed. No CAD files, drawings, or calculations are claimed in this initial commit.
+## Evidence expected for the Phase 1 gate
+
+The gate requires reviewed requirements; a fair comparison of all three candidates; geometry and interference checks across the intended trajectories; force and actuator calculations over defined support scenarios; an approved BOM and cost basis; verified component specifications and measurements; uncertainty/sensitivity documentation; and a decision record signed by the project owner/reviewer. Plans, symbolic equations, and this preliminary comparison are not evidence that the full gate has passed.
+
+## References
+
+[1]: https://towerpro.com.tw/product/mg90s-3/ "TowerPro MG90S product specification"
