@@ -154,3 +154,18 @@ See [analytical-to-CAD joint-axis reconciliation](../../docs/mechanical-design/a
 `config/mechanical-design/design-parameters.template.json` is an intentionally unpopulated six-leg input template. It separates body envelope, per-leg attachment datums, effective link lengths, joint limits, foot-contact offsets, and provenance. All unresolved numeric values are `null`; do not replace them with guessed values to make analysis run.
 
 See [parametric mechanical design input register](../../docs/mechanical-design/parametric-design-input-register.md). The template is an intake artifact, not an approved design or valid analysis configuration.
+
+
+## Released design-parameter validation
+
+`design_parameters.py` validates the six-leg parameter register before it can feed analytical geometry. Analysis mode requires `status: released`, complete finite values, positive body-envelope/link dimensions, non-negative coxa offsets, ordered joint intervals, an empty unresolved-items list, and source/review provenance. It then adapts each leg to the existing `LegGeometry.from_dict` input shape.
+
+Run:
+
+```bash
+python tools/geometry/design_parameters.py config/mechanical-design/design-parameters.json \
+  --geometry-out build/leg-geometry.json \
+  --report-out build/design-parameter-validation.json
+```
+
+The committed `design-parameters.template.json` is intentionally `draft` with null values and must be rejected by analysis mode. Tests use explicitly synthetic fixture values only. Validation is data-contract checking, not CAD import, physical feasibility, or approval of dimensions. Foot-contact offsets are recorded but are not yet consumed by the point-foot FK model.
