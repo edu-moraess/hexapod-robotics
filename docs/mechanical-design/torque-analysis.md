@@ -17,7 +17,7 @@ Each contact must obey its ground normal and friction constraint, e.g. `||f_t,i|
 
 ## Joint torque from Jacobians and dynamics
 
-Let `J_{v,i}(q) = ∂p_i/∂q` be the translational Jacobian for contact foot `i`, and let `F_{ext,i}` be the force exerted by the environment on the robot at that foot (ground-on-robot reaction). With generalized effort positive in the direction of increasing coordinates, the contribution of one contact is `Q_{ext,i} = J_{v,i}(q)^T F_{ext,i}`. For the complete robot with active contact set `S`, sum all active-contact contributions:
+Let `q` denote the **full generalized-coordinate vector** of the floating-base robot (base position/orientation coordinates plus all joint coordinates), and let `J_{v,i}(q) = ∂p_i/∂q` be the translational Jacobian for contact foot `i`, expressed in the same frame as `F_{ext,i}`. Let `F_{ext,i}` be the force exerted by the environment on the robot at that foot (ground-on-robot reaction). With generalized effort positive in the direction of increasing coordinates, one contact contributes `Q_{ext,i} = J_{v,i}(q)^T F_{ext,i}`. For the complete robot with active contact set `S`, sum all active-contact contributions:
 
 ```text
 Q_contact = sum_{i in S} J_{v,i}(q)^T F_ext,i
