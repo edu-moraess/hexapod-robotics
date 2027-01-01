@@ -155,7 +155,7 @@ Eighteen actuators make power distribution a first-order design problem.
 
 No battery chemistry, voltage, regulator, current rating, wiring gauge, connector, or driver is selected at this stage.
 
-## 8. CAD and analysis deliverables
+The dimensionless parameterization and geometry-screening protocol are defined in [Candidate C — Parametric Geometry Design Space](geometry-design-space.md). The initial single-leg analytical tool is documented in [tools/geometry](../../tools/geometry/README.md).\n\n## 8. CAD and analysis deliverables
 
 The next mechanical design package shall include:
 
