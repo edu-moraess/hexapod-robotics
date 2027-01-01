@@ -102,18 +102,18 @@ Here `f_i` is the contact force exerted by the environment on the robot. On leve
 Let `q` denote the **full generalized-coordinate vector** of the floating-base robot (base position/orientation coordinates plus all joint coordinates), and let `J_{v,i}(q) = ∂p_i/∂q` be the translational Jacobian for contact foot `i`, expressed in the same frame as `F_{ext,i}`. Let `F_{ext,i}` be the force exerted by the environment on the robot at that foot (ground-on-robot reaction). With generalized effort positive in the direction of increasing coordinates, one contact contributes `Q_{ext,i} = J_{v,i}(q)^T F_{ext,i}`. For the complete robot with active contact set `S`, sum all active-contact contributions:
 
 ```text
-Q_contact = sum_{i in S} J_v,i(q)^T F_ext,i
+Q_contact = sum_{i in S} J_{v,i}(q)^T F_{ext,i}
 ```
 
 Equivalently, stack the active-contact Jacobians and forces and use the transpose mapping once. The single-contact expression is appropriate only for an isolated leg/contact model; it must not be mistaken for the complete multi-foot robot contribution. For a full foot wrench, use each 6D geometric Jacobian and a wrench expressed in the matching frame. The ideal whole-robot dynamics, with generalized actuator effort (zero in unactuated coordinates), are:
 
 ```text
 M(q) q_ddot + C(q,q_dot) q_dot + g(q)
-  = tau_act + sum_{i in S} J_v,i(q)^T F_ext,i + tau_friction,on_robot
+  = tau_act + sum_{i in S} J_{v,i}(q)^T F_{ext,i} + tau_friction,on_robot
 
 tau_act
   = M(q) q_ddot + C(q,q_dot) q_dot + g(q)
-    - sum_{i in S} J_v,i(q)^T F_ext,i - tau_friction,on_robot
+    - sum_{i in S} J_{v,i}(q)^T F_{ext,i} - tau_friction,on_robot
 ```
 
 Here `g(q)` is the generalized gravity term in the dynamics model. It is not itself a measured actuator torque; the actuator effort needed to compensate gravity appears through this term in the inverse-dynamics equation. `tau_friction,on_robot` is the signed generalized friction torque exerted on the robot; the actuator effort needed to overcome losses is not to be added with an assumed sign in place of it. If a source instead defines foot force as robot-on-ground, reverse its sign before using this equation. Reference [12] supports the Jacobian-transpose relation; the action–reaction sign follows from the explicit convention above.
