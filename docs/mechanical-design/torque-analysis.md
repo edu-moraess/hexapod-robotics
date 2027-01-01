@@ -17,14 +17,24 @@ Each contact must obey its ground normal and friction constraint, e.g. `||f_t,i|
 
 ## Joint torque from Jacobians and dynamics
 
-Let `J_v(q) = ∂p_foot/∂q` and `F_ext` be the force exerted by the environment on the robot (the ground-on-robot reaction). With torque positive in the direction of increasing `q`, the generalized contact torque is `Q_ext = J_v(q)^T F_ext`. For a full foot wrench, use the 6D geometric Jacobian and a wrench expressed in the matching frame. A general rigid-body model is
+Let `J_{v,i}(q) = ∂p_i/∂q` be the translational Jacobian for contact foot `i`, and let `F_{ext,i}` be the force exerted by the environment on the robot at that foot (ground-on-robot reaction). With generalized effort positive in the direction of increasing coordinates, the contribution of one contact is `Q_{ext,i} = J_{v,i}(q)^T F_{ext,i}`. For the complete robot with active contact set `S`, sum all active-contact contributions:
 
 ```text
-M(q) q_ddot + C(q,q_dot) q_dot + g(q) = tau_act + J_v(q)^T F_ext + tau_friction,on_robot
-tau_act = M(q) q_ddot + C(q,q_dot) q_dot + g(q) - J_v(q)^T F_ext - tau_friction,on_robot
+Q_contact = sum_{i in S} J_{v,i}(q)^T F_ext,i
 ```
 
-`tau_friction,on_robot` is the signed generalized friction torque exerted on the robot; do not substitute a positively valued motor-loss magnitude without defining its sign. A robot-on-ground wrench has the opposite sign and must be reversed before use here. Reference [12] supports the Jacobian-transpose mapping but does not itself fix this action–reaction convention. For the planar pitch chain, a static vertical point load `F_z` at the toe contributes a pitch moment with magnitude equal to the vertical force times the horizontal moment arm; its sign follows from the configured `J_v(q)` and the declared force convention.
+Equivalently, stack the active-contact Jacobians and forces and use the transpose mapping once. The single-contact expression is appropriate only for an isolated leg/contact model; it must not be mistaken for the complete multi-foot robot contribution. For a full foot wrench, use each 6D geometric Jacobian and a wrench expressed in the matching frame. The whole-robot rigid-body model, with generalized actuator effort (zero in unactuated coordinates), is
+
+```text
+M(q) q_ddot + C(q,q_dot) q_dot + g(q)
+  = tau_act + sum_{i in S} J_v,i(q)^T F_ext,i + tau_friction,on_robot
+
+tau_act
+  = M(q) q_ddot + C(q,q_dot) q_dot + g(q)
+    - sum_{i in S} J_v,i(q)^T F_ext,i - tau_friction,on_robot
+```
+
+Here `g(q)` is the generalized gravity term in the dynamics model. It is not itself a measured actuator torque; the actuator effort needed to compensate gravity appears through this term in the inverse-dynamics equation. `tau_friction,on_robot` is the signed generalized friction torque exerted on the robot; do not substitute a positively valued motor-loss magnitude without defining its sign. A robot-on-ground wrench has the opposite sign and must be reversed before use here. Reference [12] supports the Jacobian-transpose mapping but does not itself fix this action–reaction convention. For the planar pitch chain, a static vertical point load `F_z` at the toe contributes a pitch moment with magnitude equal to the vertical force times the horizontal moment arm; its sign follows from the configured `J_v(q)` and the declared force convention.
 
 For a two-link pitch chain with center-of-mass distances `d_f,d_t` from the proximal end of each link, link masses `m_f,m_t`, and toe/payload mass `m_p`, a gravity-only pitch estimate (positive-angle convention of `geometry-analysis.md`) is
 
