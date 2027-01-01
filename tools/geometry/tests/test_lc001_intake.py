@@ -186,6 +186,13 @@ class LC001IntakeTests(unittest.TestCase):
         report = validate_lc001_intake(data, self.root)
         self.assertTrue(any("friction_evidence.test_method" in item for item in report["blockers"]))
 
+    def test_friction_evidence_must_bind_to_contacts_artifact_revision(self):
+        data = copy.deepcopy(self.data)
+        data["model_inputs"]["contacts"][0]["friction_evidence"]["revision"] = "unrelated-revision"
+        report = validate_lc001_intake(data, self.root)
+        self.assertTrue(any("must match the released contacts artifact revision" in item
+                            for item in report["blockers"]))
+
     def test_boolean_mass_is_not_numeric(self):
         data = copy.deepcopy(self.data)
         data["model_inputs"]["mass_kg"] = True
