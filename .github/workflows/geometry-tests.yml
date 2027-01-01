@@ -1,6 +1,6 @@
 name: Geometry unit tests
 
-on:
+"on":
   push:
     branches:
       - main
