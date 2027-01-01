@@ -28,8 +28,10 @@ def fixture():
             },
         }
         get_frame(manifest, f"{leg}_root")["translation"] = [bx, by, bz]
+        # Leg azimuth belongs to the yaw/root frame so it rotates downstream
+        # translations as well as the hip and knee axes.
+        get_frame(manifest, f"{leg}_yaw")["rotation_xyz"] = [0, 0, az]
         get_frame(manifest, f"{leg}_hip")["translation"] = [coxa, 0, 0]
-        get_frame(manifest, f"{leg}_hip")["rotation_xyz"] = [0, 0, az]
         get_frame(manifest, f"{leg}_hip")["axis_vector"] = [0, 1, 0]
         get_frame(manifest, f"{leg}_knee")["translation"] = [femur, 0, 0]
         get_frame(manifest, f"{leg}_knee")["axis_vector"] = [0, 1, 0]
