@@ -33,6 +33,7 @@ Under these assumptions, C has the broadest single-foot positional workspace. B 
 - [Irregular-terrain requirements](irregular-terrain-requirements.md) — proposed mission scope, gait policy, qualitative terrain test matrix, and staged implementation dependencies.
 - [Requirements traceability and verification matrix](requirements-traceability-matrix.md) — links mission requirements to mechanical inputs, evidence and acceptance gates; all unresolved limits remain explicit.
 - [Mechanical load-case input register](load-case-input-register.md) — defines the evidence required before contact-force, torque, structural or actuator calculations can be accepted.
+- [Three-contact vertical static equilibrium](three-contact-static-equilibrium.md) — a restricted analytical solver for a three-point horizontal support case, with explicit assumptions and exclusions.
 - [Main report](../../reports/phase-1/phase-1-mechanical-engineering-report.md) — integrated findings, sources, assumptions, and outstanding measurements.
 
 ## Configurable inputs
