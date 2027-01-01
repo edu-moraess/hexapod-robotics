@@ -33,7 +33,9 @@ For a low-speed, flat-ground, primarily fore/aft demonstrator, **B is the strong
 
 **Under the stated simplified A hypothesis only,** at a fixed body height on level ground, the foot-height condition fixes pitch and thus radial reach; yaw then moves that foothold around an arc rather than independently extending/retracting it. This conditional result is not a finding about the unconfirmed physical architecture. The actual post-pitch geometry is unspecified; no additional joint or mechanism is assumed, and a different confirmed linkage would require a new model.
 
-## Current project decision\n\nBy explicit project-owner direction, **C (18-DOF yaw-pitch-pitch) is now the working reference architecture for the next Phase 1 design iteration** because the target includes multi-directional foothold placement, lateral/diagonal motion, body turns, and uneven-ground adaptation. This is a development baseline, not a final architecture approval. A and B remain alternatives; C must still pass the geometry, whole-body collision, contact-force, actuator, power, structural, fabrication, and cost gates. The owner must explicitly approve architecture freeze after reviewing the evidence. See the [mechanical reference architecture](mechanical-reference-architecture.md). See [the main report](../../reports/phase-1/phase-1-mechanical-engineering-report.md).
+## Current project decision
+
+By explicit project-owner direction, **C (18-DOF yaw-pitch-pitch) is now the working reference architecture for the next Phase 1 design iteration** because the target includes multi-directional foothold placement, lateral/diagonal motion, body turns, and uneven-ground adaptation. This is a development baseline, not a final architecture approval. A and B remain alternatives; C must still pass the geometry, whole-body collision, contact-force, actuator, power, structural, fabrication, and cost gates. The owner must explicitly approve architecture freeze after reviewing the evidence. See the [mechanical reference architecture](mechanical-reference-architecture.md). See [the main report](../../reports/phase-1/phase-1-mechanical-engineering-report.md).
 
 ## References
 
