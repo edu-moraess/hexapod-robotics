@@ -8,7 +8,7 @@
 
 - [Mechanical reference architecture — 18 DOF](mechanical-reference-architecture.md) — joint-axis chain, frame conventions, six-leg layout template, motion objectives, actuation/power implications, and Phase 1 gates.
 
-## Candidate topologies
+## Geometry design space and analytical tooling\n\n- [Candidate C parametric geometry design space](geometry-design-space.md) — normalized design variables, screening metrics, multi-objective comparison, and geometry-freeze gate.\n- [Single-leg workspace screening tool](../../tools/geometry/README.md) — parameterized FK/IK and workspace sampling; synthetic test values only.\n\n## Candidate topologies
 
 | Candidate | Definition used in the preliminary model | Main question |
 |---|---|---|
