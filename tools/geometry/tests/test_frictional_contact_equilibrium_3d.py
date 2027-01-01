@@ -125,6 +125,29 @@ class FrictionalContactEquilibrium3DTests(unittest.TestCase):
             for key in ("normal_force_n", "tangential_force_u_n", "tangential_force_v_n"):
                 self.assertAlmostEqual(a[key], b[key], places=6)
 
+    def test_rigid_world_rotation_preserves_solution(self):
+        base = _base(_flat_triangle(mu=0.2))
+        angle = 0.63
+        ca, sa = math.cos(angle), math.sin(angle)
+        def rotate(vec):
+            return [ca*vec[0]-sa*vec[1], sa*vec[0]+ca*vec[1], vec[2]]
+        rotated = copy.deepcopy(base)
+        rotated["com_world_m"] = rotate(base["com_world_m"])
+        rotated["gravity_world_m_s2"] = rotate(base["gravity_world_m_s2"])
+        for contact in rotated["contacts"]:
+            for key in ("point_world_m", "normal_world", "tangent_u_world", "tangent_v_world"):
+                contact[key] = rotate(contact[key])
+        first = solve_frictional_contact_equilibrium(base)
+        second = solve_frictional_contact_equilibrium(rotated)
+        self.assert_feasible_residuals(first)
+        self.assert_feasible_residuals(second)
+        a = {x["id"]: x["force_world_n"] for x in first["contact_reactions"]}
+        b = {x["id"]: x["force_world_n"] for x in second["contact_reactions"]}
+        for cid in a:
+            expected = rotate(a[cid])
+            for x, y in zip(expected, b[cid]):
+                self.assertAlmostEqual(x, y, places=5)
+
     def test_contact_order_permutation_preserves_physical_solution(self):
         base = _base(_flat_triangle(mu=0.2))
         permuted = copy.deepcopy(base)
