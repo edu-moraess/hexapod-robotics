@@ -158,6 +158,18 @@ The support polygon is only a screening condition under those contact assumption
 
 No numerical static margin or force distribution is reported because foot coordinates, body center of gravity, friction, gait phase, and mass distribution are unknown. Candidate C permits more foothold adjustment; it does not guarantee stability. Candidate B may support a tripod gait for compatible planes and longitudinal trajectories. Candidate A's reach coupling can make a geometrically favorable support triangle unreachable. See the [`preliminary stability analysis`](../../docs/mechanical-design/stability-preliminary-analysis.md).
 
+## Irregular-terrain mission and gait implications
+
+The initial mission is **walking over uneven ground**, not climbing vertical walls or ceilings. The terrain envelope is not yet quantified: obstacle/step height, gap width, ramp and cross-slope limits, friction, speed, payload, and operating duration remain TBD. The proposed qualitative verification classes are a flat reference surface, uneven height fields, isolated low obstacles/rocks, longitudinal ramps, cross-slopes, and transitions between these conditions. The corresponding requirements and verification routes are maintained in [irregular-terrain requirements](../../docs/mechanical-design/irregular-terrain-requirements.md).
+
+Uneven terrain changes more than the geometric support polygon. Feet may contact at different elevations and with nonvertical surface normals; contact forces, friction, body roll/pitch/height, touchdown uncertainty, and joint/actuator limits must be considered together. A support polygon on a projected plane remains a useful screening tool under its assumptions, but it is not a complete equilibrium or dynamic-stability proof on irregular ground.
+
+**Tripod gait is retained only as a flat-ground baseline.** On uneven terrain, its alternating three-foot support phases must be checked for actual contact, force feasibility, friction, reachable swing paths, and body posture throughout each transition. A slower ripple/wave-style sequence or locally adjusted gait phase may provide more continuous support in some terrain cases, but no alternative is selected here. Gait choice depends on the final mechanism, mass distribution, terrain envelope, actuator capability, and sensing/feedback strategy. Published hexapod work reports posture adaptation from terrain geometry, proprioceptive/force-based terrain classification, and camera-derived foothold optimization; these are different approaches rather than a single mandatory architecture [13–15].
+
+The three mechanical candidates therefore have different risks, not a simple pass/fail ranking for rough terrain. A's stated one-pitch hypothesis couples foot height and radial reach; B's fixed-plane legs constrain out-of-plane foothold placement; C offers more independent foot positioning but adds actuators, mass, power, and mechanical interfaces. None is proven to traverse uneven terrain without a defined envelope and full six-leg analysis. The terrain requirement does not by itself prove that C is necessary or that B is adequate.
+
+A camera or depth sensor may later provide terrain geometry and candidate footholds, but it is not required to begin mechanical engineering and does not replace contact-state estimation. Limited adaptation may also use proprioceptive information such as joint positions, body attitude, and contact feedback. Sensor selection is deferred until the mechanical architecture, interfaces, mass, power, and processing budget are understood. No terrain-perception or adaptive-gait algorithm is claimed as implemented in this phase.
+
 ## Comparative decision matrix
 
 | Criterion | A — Yaw + Pitch | B — Pitch + Pitch | C — Yaw + Pitch + Pitch |
@@ -208,3 +220,7 @@ This is a preliminary recommendation for review, not an approved design. Phase 1
 [10]: https://www.mdpi.com/2076-3417/11/22/10705 "Yunde Shi, Shilin Li, Mingqiu Guo, Yuan Yang, Dan Xia, and Xiang Luo, Structural Design, Simulation and Experiment of Quadruped Robot, Applied Sciences 11(22), 10705 (12 November 2021)"
 [11]: https://wiki.freecad.org/FreeCAD_Scripting_Basics "FreeCAD Wiki, FreeCAD Scripting Basics (no author/date stated)"
 [12]: https://modernrobotics.northwestern.edu/nu-gm-book-resource/11-5-force-control/ "Modern Robotics, 11.5 Force Control, Northwestern University resource (no separate publication date stated)"
+
+[13]: https://www.cambridge.org/core/journals/robotica/article/abs/development-and-implementation-of-a-new-approach-for-posture-control-of-a-hexapod-robot-to-walk-in-irregular-terrains/1B398F52F5E31EF8067E0E7D22BBF2B2 "Development and implementation of a new approach for posture control of a hexapod robot to walk in irregular terrains, Robotica."
+[14]: https://link.springer.com/article/10.1007/s11465-020-0623-1 "Yue Zhao et al., Terrain classification and adaptive locomotion for a hexapod robot Qingzhui, 2021."
+[15]: https://journal.hep.com.cn/fme/EN/10.1007/s11465-022-0742-y "Yunpeng Yin et al., Footholds optimization for legged robots walking on complex terrain, Frontiers of Mechanical Engineering, 2023."
