@@ -43,7 +43,7 @@ These are argument obligations, not claims that the obligations have been met.
 |---|---|---|---|
 | G1 — Context is adequate | Intended use, environment, people exposed, foreseeable misuse, system boundary, and configuration are defined | HR-SAF-001, HR-SAF-002; future operating concept | OPEN |
 | G2 — Hazards are adequately assessed | Hazard identification is sufficiently complete; risk evaluation and acceptance authority are justified | HR-SAF-002; future risk assessment | OPEN |
-| G3 — Requirements are controlled | Hazards trace to approved, measurable requirements, design allocation, and verification | HR-SAF-003; future design records | OPEN |
+| G3 — Requirements are controlled | Hazards trace to approved, measurable requirements, design allocation, and verification | HR-SAF-003, HR-SYS-003; future subsystem ICDs and design records | OPEN |
 | G4 — Controls are implemented | Credited mechanical, electrical, firmware, software, and procedural controls exist in the identified configuration | HR-SAF-001; future implementation records | OPEN |
 | G5 — Fault response is adequate | Fault detection, stop/hold/inhibit, and recovery account for mechanics, support, energy, and human exposure | HR-SAF-004; future hardware evidence | OPEN |
 | G6 — Verification is sufficient | Suitable methods meet pre-approved criteria at appropriate evidence levels | HR-SAF-005; future test records | OPEN |
@@ -130,6 +130,7 @@ No evidence item is currently credited as proof of implementation or effectivene
 | EVD-002 | Intended use and exposure / ODD | HR-SYS-001 context plus HR-SYS-002 ODD dimensions, terrain taxonomy, parameter register, domain monitoring and release-state distinctions; all quantitative limits remain TBD and review pending | PROPOSED_CONTEXT_ONLY |
 | EVD-003 | Approved hazard/risk record | Hazard review, risk method, residual-risk decisions | NOT_AVAILABLE |
 | EVD-004 | Approved safety requirements | Approved 37-requirement baseline or controlled successor, allocation, criteria | NOT_AVAILABLE |
+| EVD-013 | System requirements and logical interfaces | HR-SYS-003 proposed 35 system requirements and logical interface catalogue; approval, allocation, ICDs, and acceptance criteria outstanding | PROPOSED_CONTEXT_ONLY |
 | EVD-005 | Implemented design controls | Schematics, drawings, code/binary, inspection, design review | NOT_AVAILABLE |
 | EVD-006 | Fault-response evidence | Detection, stop/hold/inhibit, emergency path, reset, recovery | NOT_AVAILABLE |
 | EVD-007 | Software/analytical verification | Reproducible tests, analyses, versions, results, review | NOT_RUN |
@@ -196,7 +197,7 @@ Do not delete or overwrite failed, superseded, or contradictory evidence. Preser
 
 ## 10. Current engineering conclusion
 
-HR-SAF-006 establishes a proposed structure for a future, configuration-specific safety case. It connects the preliminary hazard register, proposed requirements, architecture, fault-response matrix, verification/validation plan, and system context to an explicit argument and evidence framework. HR-SYS-001 provides a draft intended-use and exposure baseline, while HR-SYS-002 provides the proposed ODD and operating-envelope framework; neither is an approved operating envelope.
+HR-SAF-006 establishes a proposed structure for a future, configuration-specific safety case. It connects the preliminary hazard register, proposed requirements, architecture, fault-response matrix, verification/validation plan, and system context to an explicit argument and evidence framework. HR-SYS-001 provides a draft intended-use and exposure baseline, HR-SYS-002 provides the proposed ODD and operating-envelope framework, and HR-SYS-003 provides proposed system requirements and logical interface contracts. None is an approved operating envelope, allocated implementation specification, or released ICD.
 
 **No safety claim is currently substantiated.** G0 and G1–G8 remain OPEN / NOT SUBSTANTIATED; implementation and verification evidence is NOT_AVAILABLE or NOT_RUN. No hazard risk has been formally accepted, no safety control is credited as implemented or effective, and no operational release is authorized.
 
@@ -211,6 +212,7 @@ This document does not authorize fabrication, energization, actuator motion, ben
 - [HR-SAF-005 — Safety Verification and Validation Plan](HR-SAF-005-safety-verification-validation-plan.md)
 - [HR-SYS-001 — Intended Use, Operational Concept and Exposure Definition](../system/HR-SYS-001-intended-use-operational-concept-exposure-definition.md)
 - [HR-SYS-002 — Operational Design Domain and Operating Envelope](../system/HR-SYS-002-operational-design-domain-operating-envelope.md)
+- [HR-SYS-003 — System Requirements and Interface Definition](../system/HR-SYS-003-system-requirements-and-interface-definition.md)
 - [Locomotion Architecture](../locomotion/README.md)
 - [Autonomous Navigation Architecture](../navigation/HR-NAV-001-autonomous-navigation.md)
 - [Localization and Sensor Fusion](../navigation/HR-NAV-002-localization-sensor-fusion.md)
