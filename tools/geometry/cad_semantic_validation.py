@@ -133,13 +133,23 @@ def validate_cad_semantics(manifest: dict, inventory: dict,
             blockers.append(str(exc))
     if extraction.get("source_sha256") != source_digest:
         mismatches.append("extraction.source_sha256 does not identify the verified CAD bytes.")
-    if mode == "automated" and extraction.get("execution_record") is None:
-        blockers.append("automated extraction requires extraction.execution_record.")
-    if mode == "manual_reviewed" and extraction.get("manual_method") is None:
-        blockers.append("manual_reviewed extraction requires extraction.manual_method.")
+    if mode == "automated":
+        try:
+            _obj(extraction.get("execution_record"), "extraction.execution_record")
+        except SemanticValidationError as exc:
+            blockers.append(str(exc))
+    if mode == "manual_reviewed":
+        try:
+            _text(extraction.get("manual_method"), "extraction.manual_method")
+        except SemanticValidationError as exc:
+            blockers.append(str(exc))
 
     snapshot = _obj(root.get("semantic_snapshot"), "inventory.semantic_snapshot")
     expected_snapshot = _semantic_snapshot(manifest)
+    try:
+        expected_encoded = _canonical(expected_snapshot)
+    except (TypeError, ValueError) as exc:
+        raise SemanticValidationError(f"manifest semantic records are not canonical JSON: {exc}") from exc
     actual_frames = snapshot.get("frames")
     actual_components = snapshot.get("components")
     if not isinstance(actual_frames, list) or not isinstance(actual_components, list):
@@ -152,7 +162,7 @@ def validate_cad_semantics(manifest: dict, inventory: dict,
         actual_encoded = _canonical(actual_snapshot)
     except (KeyError, TypeError, ValueError) as exc:
         raise SemanticValidationError(f"semantic_snapshot is malformed or non-finite: {exc}") from exc
-    if actual_encoded != _canonical(expected_snapshot):
+    if actual_encoded != expected_encoded:
         expected_frame_ids = {item["id"] for item in expected_snapshot["frames"]}
         actual_frame_ids = {item.get("id") for item in actual_frames if isinstance(item, dict)}
         expected_component_ids = {item["id"] for item in expected_snapshot["components"]}
