@@ -265,11 +265,12 @@ Acceptance of this context baseline does not approve an operating envelope, prov
 
 HR-SYS-001 records the project's source-backed initial mission intent: six-legged ground locomotion over uneven terrain, with wall/ceiling/near-vertical climbing and flight excluded from the initial release. It structures the operating lifecycle, candidate modes, roles, human exposure, environmental/terrain categories, foreseeable misuse, and unresolved operational decisions.
 
-The mission category is not a quantified capability. Deployment setting, user population, control mode, payload, speed, terrain limits, environmental limits, human proximity, power/charging design, and recovery procedures remain TBD. No operating envelope is approved, no risk is accepted, and no physical or autonomous operation is authorized.
+The mission category is not a quantified capability. Deployment setting, user population, control mode, payload, speed, terrain limits, environmental limits, human proximity, power/charging design, and recovery procedures remain TBD. HR-SYS-002 defines the structure for resolving and evidencing those limits; it does not release any numerical operating envelope. No risk is accepted, and no physical or autonomous operation is authorized.
 
 ## 15. Related documents
 
 - [Project plan](../project-plan.md)
+- [HR-SYS-002 — Operational Design Domain and Operating Envelope](HR-SYS-002-operational-design-domain-operating-envelope.md)
 - [Irregular-Terrain Mission Requirements](../mechanical-design/irregular-terrain-requirements.md)
 - [Locomotion Architecture](../locomotion/README.md)
 - [Autonomous Navigation Architecture](../navigation/HR-NAV-001-autonomous-navigation.md)
