@@ -44,8 +44,12 @@ HR-SAF-005 defines a proposed staged verification and validation strategy, an in
 
 HR-SAF-006 defines a proposed safety-case structure linking scope, hazards, requirements, implemented controls, fault responses, verification evidence, operating limits, residual-risk decisions, and release authorization. G0 and G1–G8 remain OPEN / NOT SUBSTANTIATED; no implementation or verification evidence is credited and no operational release is authorized.
 
+HR-SYS-001 records the proposed intended-use and operational-context baseline, including lifecycle activities, candidate modes, user roles, human exposure, terrain/environment categories, and foreseeable misuse. It does not approve an operating envelope; key exposure and deployment decisions remain TBD.
+
 ## Related documents
 
+- [System context documents](../system/README.md)
+- [HR-SYS-001 — Intended Use, Operational Concept and Exposure Definition](../system/HR-SYS-001-intended-use-operational-concept-exposure-definition.md)
 - [Project plan](../project-plan.md)
 - [Software architecture](../architecture/software-architecture.md)
 - [Locomotion architecture](../locomotion/README.md)
