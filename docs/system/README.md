@@ -8,11 +8,12 @@
 
 | ID | Document | Scope | Status |
 |---|---|---|---|
-| HR-SYS-001 | [Intended Use, Operational Concept and Exposure Definition](HR-SYS-001-intended-use-operational-concept-exposure-definition.md) | Mission intent, system boundary, lifecycle activities, candidate modes, user roles, human exposure, terrain/environment, foreseeable misuse, and open operating decisions | Proposed context baseline; review pending; operating envelope TBD |
+| HR-SYS-001 | [Intended Use, Operational Concept and Exposure Definition](HR-SYS-001-intended-use-operational-concept-exposure-definition.md) | Mission intent, system boundary, lifecycle activities, candidate modes, user roles, human exposure, terrain/environment, foreseeable misuse, and open operating decisions | Proposed context baseline; review pending |
+| HR-SYS-002 | [Operational Design Domain and Operating Envelope](HR-SYS-002-operational-design-domain-operating-envelope.md) | ODD dimensions, terrain taxonomy, candidate simulation cases, robot-dependent constraints, operating-envelope parameter register, monitoring, evidence and release progression | Proposed framework; quantitative limits TBD; no operating permission released |
 
 ## Engineering boundary
 
-The current mission intent is six-legged ground locomotion over uneven terrain. This does not define a quantified capability or authorize operation. The initial scope excludes wall/ceiling/near-vertical climbing and flight. Deployment setting, operating mode, user population, terrain limits, payload, speed, human proximity, environmental limits, and energy handling remain TBD.
+The current mission intent is six-legged ground locomotion over uneven terrain. This does not define a quantified capability or authorize operation. The initial scope excludes wall/ceiling/near-vertical climbing and flight. HR-SYS-002 distinguishes mission intent, candidate engineering envelope, verified capability, and authorized operating envelope; all quantitative limits remain TBD.
 
 This document set does not supersede the Phase 1 project plan, mechanical requirements, or safety documents. Context statements must be reconciled with those sources and reviewed before they are used as approved requirements or risk assumptions.
 
