@@ -26,3 +26,4 @@ The working body frame is +X forward, +Y left, +Z up. Each estimator input/outpu
 - [Phase 1 mechanical overview](../mechanical-design/phase-1-overview.md)
 - [Irregular-terrain requirements](../mechanical-design/irregular-terrain-requirements.md)
 - [Locomotion architecture](../locomotion/README.md)
+- [Safety architecture](../safety/HR-SAF-001-safety-architecture.md)
