@@ -42,7 +42,7 @@ The manifest schema is `hexapod_onshape_raw_evidence/1.0`:
 }
 ```
 
-Each corresponding `request_audit` record in `observation.json` must include the same unique `request_id`, `method: GET`, `response_bytes`, and `response_sha256`. `extraction.request_count` must equal the number of audit records and `all_requests_get` must be true.
+Each corresponding `request_audit` record in `observation.json` must include the same unique `request_id`, `method: GET`, successful `http_status` (2xx), `response_bytes`, and `response_sha256`. `extraction.request_count` must equal the number of audit records and `all_requests_get` must be true.
 
 ## 3. Fail-closed checks
 
@@ -85,7 +85,7 @@ The CLI emits a deterministic JSON report. The source evidence must remain immut
 | Path traversal and symlink rejection | Implemented |
 | File/package size limits | Implemented |
 | UTF-8 JSON validation | Implemented |
-| Synthetic tests | Added; pending Colab execution |
+| Synthetic tests | 12 tests added; pending Colab execution |
 | Real Onshape response evidence | None |
 | API integration or credentials | Not implemented / not requested |
 
