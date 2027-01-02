@@ -127,7 +127,7 @@ No evidence item is currently credited as proof of implementation or effectivene
 | Evidence ID | Evidence class | Required content | Current status |
 |---|---|---|---|
 | EVD-001 | Configuration baseline | Hardware, CAD, BOM, firmware, software, sensors, calibration, payload, environment | NOT_AVAILABLE |
-| EVD-002 | Intended use and exposure | Operating concept, people/tasks, environment, foreseeable misuse | NOT_AVAILABLE |
+| EVD-002 | Intended use and exposure | HR-SYS-001 draft context: mission, lifecycle, candidate modes, roles, exposure groups, environment, foreseeable misuse; review and operating limits still outstanding | PROPOSED_CONTEXT_ONLY |
 | EVD-003 | Approved hazard/risk record | Hazard review, risk method, residual-risk decisions | NOT_AVAILABLE |
 | EVD-004 | Approved safety requirements | Approved 37-requirement baseline or controlled successor, allocation, criteria | NOT_AVAILABLE |
 | EVD-005 | Implemented design controls | Schematics, drawings, code/binary, inspection, design review | NOT_AVAILABLE |
@@ -196,7 +196,7 @@ Do not delete or overwrite failed, superseded, or contradictory evidence. Preser
 
 ## 10. Current engineering conclusion
 
-HR-SAF-006 establishes a proposed structure for a future, configuration-specific safety case. It connects the preliminary hazard register, proposed requirements, architecture, fault-response matrix, and verification/validation plan into an explicit argument and evidence framework.
+HR-SAF-006 establishes a proposed structure for a future, configuration-specific safety case. It connects the preliminary hazard register, proposed requirements, architecture, fault-response matrix, verification/validation plan, and system context to an explicit argument and evidence framework. HR-SYS-001 now provides a draft intended-use and exposure baseline; it is not yet an approved operating concept or envelope.
 
 **No safety claim is currently substantiated.** G0 and G1–G8 remain OPEN / NOT SUBSTANTIATED; implementation and verification evidence is NOT_AVAILABLE or NOT_RUN. No hazard risk has been formally accepted, no safety control is credited as implemented or effective, and no operational release is authorized.
 
@@ -209,6 +209,7 @@ This document does not authorize fabrication, energization, actuator motion, ben
 - [HR-SAF-003 — Preliminary Safety Requirements and Traceability](HR-SAF-003-safety-requirements-traceability.md)
 - [HR-SAF-004 — Fault Response and Recovery Matrix](HR-SAF-004-fault-response-recovery-matrix.md)
 - [HR-SAF-005 — Safety Verification and Validation Plan](HR-SAF-005-safety-verification-validation-plan.md)
+- [HR-SYS-001 — Intended Use, Operational Concept and Exposure Definition](../system/HR-SYS-001-intended-use-operational-concept-exposure-definition.md)
 - [Locomotion Architecture](../locomotion/README.md)
 - [Autonomous Navigation Architecture](../navigation/HR-NAV-001-autonomous-navigation.md)
 - [Localization and Sensor Fusion](../navigation/HR-NAV-002-localization-sensor-fusion.md)
