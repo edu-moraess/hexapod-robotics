@@ -108,7 +108,7 @@ Distinguish document/inspection, software/interface test, analytical, simulation
 
 ### G7 — Operating envelope and residual risk
 
-Define enforceable limits for terrain, slope, surface, obstacles, gaps, environmental exposure, speed, acceleration, gait, foothold, joint, actuator, thermal and power behavior, payload and center of mass, localization/perception/contact health, human separation, guarding, supervision, maintenance, energy handling, and recovery.
+Define enforceable, configuration-specific limits using HR-SYS-002 for terrain, slope, surface, obstacles, gaps, environmental exposure, speed, acceleration, gait, foothold, joint, actuator, thermal and power behavior, payload and center of mass, localization/perception/contact health, human exposure, guarding, supervision, maintenance, energy handling, and recovery.
 
 Limits must be supported by released design data and evidence. No numerical operating envelope is established here. Residual risks require rationale, controls, warnings, restrictions, owner, and explicit acceptance authority. An unresolved hazard cannot silently become an operator warning.
 
@@ -127,7 +127,7 @@ No evidence item is currently credited as proof of implementation or effectivene
 | Evidence ID | Evidence class | Required content | Current status |
 |---|---|---|---|
 | EVD-001 | Configuration baseline | Hardware, CAD, BOM, firmware, software, sensors, calibration, payload, environment | NOT_AVAILABLE |
-| EVD-002 | Intended use and exposure | HR-SYS-001 draft context: mission, lifecycle, candidate modes, roles, exposure groups, environment, foreseeable misuse; review and operating limits still outstanding | PROPOSED_CONTEXT_ONLY |
+| EVD-002 | Intended use and exposure / ODD | HR-SYS-001 context plus HR-SYS-002 ODD dimensions, terrain taxonomy, parameter register, domain monitoring and release-state distinctions; all quantitative limits remain TBD and review pending | PROPOSED_CONTEXT_ONLY |
 | EVD-003 | Approved hazard/risk record | Hazard review, risk method, residual-risk decisions | NOT_AVAILABLE |
 | EVD-004 | Approved safety requirements | Approved 37-requirement baseline or controlled successor, allocation, criteria | NOT_AVAILABLE |
 | EVD-005 | Implemented design controls | Schematics, drawings, code/binary, inspection, design review | NOT_AVAILABLE |
@@ -196,7 +196,7 @@ Do not delete or overwrite failed, superseded, or contradictory evidence. Preser
 
 ## 10. Current engineering conclusion
 
-HR-SAF-006 establishes a proposed structure for a future, configuration-specific safety case. It connects the preliminary hazard register, proposed requirements, architecture, fault-response matrix, verification/validation plan, and system context to an explicit argument and evidence framework. HR-SYS-001 now provides a draft intended-use and exposure baseline; it is not yet an approved operating concept or envelope.
+HR-SAF-006 establishes a proposed structure for a future, configuration-specific safety case. It connects the preliminary hazard register, proposed requirements, architecture, fault-response matrix, verification/validation plan, and system context to an explicit argument and evidence framework. HR-SYS-001 provides a draft intended-use and exposure baseline, while HR-SYS-002 provides the proposed ODD and operating-envelope framework; neither is an approved operating envelope.
 
 **No safety claim is currently substantiated.** G0 and G1–G8 remain OPEN / NOT SUBSTANTIATED; implementation and verification evidence is NOT_AVAILABLE or NOT_RUN. No hazard risk has been formally accepted, no safety control is credited as implemented or effective, and no operational release is authorized.
 
@@ -210,6 +210,7 @@ This document does not authorize fabrication, energization, actuator motion, ben
 - [HR-SAF-004 — Fault Response and Recovery Matrix](HR-SAF-004-fault-response-recovery-matrix.md)
 - [HR-SAF-005 — Safety Verification and Validation Plan](HR-SAF-005-safety-verification-validation-plan.md)
 - [HR-SYS-001 — Intended Use, Operational Concept and Exposure Definition](../system/HR-SYS-001-intended-use-operational-concept-exposure-definition.md)
+- [HR-SYS-002 — Operational Design Domain and Operating Envelope](../system/HR-SYS-002-operational-design-domain-operating-envelope.md)
 - [Locomotion Architecture](../locomotion/README.md)
 - [Autonomous Navigation Architecture](../navigation/HR-NAV-001-autonomous-navigation.md)
 - [Localization and Sensor Fusion](../navigation/HR-NAV-002-localization-sensor-fusion.md)
