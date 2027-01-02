@@ -1,0 +1,233 @@
+{
+  "schema_version": "1.0",
+  "design_id": "hexapod-candidate-c",
+  "revision": "unassigned",
+  "status": "draft",
+  "units": {
+    "length": "m",
+    "angle": "rad",
+    "mass": "kg"
+  },
+  "body": {
+    "reference_frame": "body",
+    "envelope_xyz_m": {
+      "x": null,
+      "y": null,
+      "z": null
+    },
+    "envelope_definition": "pending"
+  },
+  "legs": {
+    "front_left": {
+      "attachment": {
+        "x_m": null,
+        "y_m": null,
+        "z_m": null,
+        "azimuth_rad": null
+      },
+      "chain": {
+        "coxa_offset_m": null,
+        "femur_length_m": null,
+        "tibia_length_m": null
+      },
+      "joint_limits_rad": {
+        "yaw": [
+          null,
+          null
+        ],
+        "hip": [
+          null,
+          null
+        ],
+        "knee": [
+          null,
+          null
+        ]
+      },
+      "foot_contact_offset_body_local_m": [
+        null,
+        null,
+        null
+      ]
+    },
+    "middle_left": {
+      "attachment": {
+        "x_m": null,
+        "y_m": null,
+        "z_m": null,
+        "azimuth_rad": null
+      },
+      "chain": {
+        "coxa_offset_m": null,
+        "femur_length_m": null,
+        "tibia_length_m": null
+      },
+      "joint_limits_rad": {
+        "yaw": [
+          null,
+          null
+        ],
+        "hip": [
+          null,
+          null
+        ],
+        "knee": [
+          null,
+          null
+        ]
+      },
+      "foot_contact_offset_body_local_m": [
+        null,
+        null,
+        null
+      ]
+    },
+    "rear_left": {
+      "attachment": {
+        "x_m": null,
+        "y_m": null,
+        "z_m": null,
+        "azimuth_rad": null
+      },
+      "chain": {
+        "coxa_offset_m": null,
+        "femur_length_m": null,
+        "tibia_length_m": null
+      },
+      "joint_limits_rad": {
+        "yaw": [
+          null,
+          null
+        ],
+        "hip": [
+          null,
+          null
+        ],
+        "knee": [
+          null,
+          null
+        ]
+      },
+      "foot_contact_offset_body_local_m": [
+        null,
+        null,
+        null
+      ]
+    },
+    "front_right": {
+      "attachment": {
+        "x_m": null,
+        "y_m": null,
+        "z_m": null,
+        "azimuth_rad": null
+      },
+      "chain": {
+        "coxa_offset_m": null,
+        "femur_length_m": null,
+        "tibia_length_m": null
+      },
+      "joint_limits_rad": {
+        "yaw": [
+          null,
+          null
+        ],
+        "hip": [
+          null,
+          null
+        ],
+        "knee": [
+          null,
+          null
+        ]
+      },
+      "foot_contact_offset_body_local_m": [
+        null,
+        null,
+        null
+      ]
+    },
+    "middle_right": {
+      "attachment": {
+        "x_m": null,
+        "y_m": null,
+        "z_m": null,
+        "azimuth_rad": null
+      },
+      "chain": {
+        "coxa_offset_m": null,
+        "femur_length_m": null,
+        "tibia_length_m": null
+      },
+      "joint_limits_rad": {
+        "yaw": [
+          null,
+          null
+        ],
+        "hip": [
+          null,
+          null
+        ],
+        "knee": [
+          null,
+          null
+        ]
+      },
+      "foot_contact_offset_body_local_m": [
+        null,
+        null,
+        null
+      ]
+    },
+    "rear_right": {
+      "attachment": {
+        "x_m": null,
+        "y_m": null,
+        "z_m": null,
+        "azimuth_rad": null
+      },
+      "chain": {
+        "coxa_offset_m": null,
+        "femur_length_m": null,
+        "tibia_length_m": null
+      },
+      "joint_limits_rad": {
+        "yaw": [
+          null,
+          null
+        ],
+        "hip": [
+          null,
+          null
+        ],
+        "knee": [
+          null,
+          null
+        ]
+      },
+      "foot_contact_offset_body_local_m": [
+        null,
+        null,
+        null
+      ]
+    }
+  },
+  "provenance": {
+    "source_cad_file": null,
+    "source_revision": null,
+    "source_sha256": null,
+    "parameter_review_owner": null,
+    "review_date": null,
+    "unresolved_items": [
+      "body envelope",
+      "six leg attachment datums",
+      "effective link lengths",
+      "joint hard-stops and operating limits",
+      "foot contact datums"
+    ]
+  },
+  "notes": [
+    "Template only: all null values are intentionally unresolved.",
+    "Do not use this file as input to kinematic analysis until populated and reviewed.",
+    "No project dimensions or mechanical limits are approved by this template."
+  ]
+}

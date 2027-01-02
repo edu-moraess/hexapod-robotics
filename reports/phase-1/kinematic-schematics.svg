@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="500" viewBox="0 0 1200 500" role="img" aria-labelledby="title desc">
+<title id="title">Symbolic kinematic schematics for hexapod candidates A, B and C</title>
+<desc id="desc">Three symbolic, not-to-scale explanatory diagrams, not CAD models or validated collision envelopes. Candidate A depicts only the assumed vertical-yaw, fixed-offset, one-pitch, rigid-distal-link model; its actual post-pitch linkage remains unknown. B is a fixed-plane two-link pitch chain, and C is yaw plus two pitch links.</desc>
+<defs>
+  <marker id="arrow" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 Z" fill="#263746"/></marker>
+  <marker id="blueArrow" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 Z" fill="#1976a8"/></marker>
+  <style>
+    text{font-family:Arial,sans-serif;fill:#172b3a} .title{font-size:22px;font-weight:bold} .label{font-size:16px} .small{font-size:13px;fill:#41596b} .panel{fill:#f8fbfd;stroke:#91a6b5;stroke-width:1.5} .link{stroke:#1976a8;stroke-width:9;stroke-linecap:round} .joint{fill:#f2a900;stroke:#263746;stroke-width:2} .axis{stroke:#263746;stroke-width:2;marker-end:url(#arrow)} .dim{stroke:#526a7a;stroke-width:1.5;stroke-dasharray:5 4} .floor{stroke:#7a8d99;stroke-width:2}
+  </style>
+</defs>
+<rect x="12" y="12" width="376" height="476" rx="10" class="panel"/>
+<rect x="412" y="12" width="376" height="476" rx="10" class="panel"/>
+<rect x="812" y="12" width="376" height="476" rx="10" class="panel"/>
+
+<!-- A -->
+<text x="32" y="48" class="title">A — yaw + pitch (12 servos)</text>
+<text x="32" y="74" class="small">Top view: yaw changes azimuth; neutral α is configurable</text>
+<circle cx="135" cy="153" r="9" class="joint"/>
+<line x1="135" y1="153" x2="230" y2="153" class="dim"/>
+<line x1="135" y1="153" x2="212" y2="112" stroke="#1976a8" stroke-width="6"/>
+<path d="M180 153 A45 45 0 0 0 174 131" fill="none" stroke="#a15d00" stroke-width="2"/>
+<text x="177" y="118" class="label">ψ</text>
+<line x1="135" y1="153" x2="185" y2="153" class="axis"/>
+<text x="188" y="158" class="small">+x<tspan baseline-shift="sub">B</tspan></text>
+<text x="91" y="177" class="small">yaw axis z</text>
+<text x="225" y="108" class="small">leg azimuth</text>
+<text x="32" y="222" class="small">Side view in rotated leg plane (not to scale)</text>
+<line x1="54" y1="430" x2="350" y2="430" class="floor"/>
+<circle cx="100" cy="300" r="9" class="joint"/>
+<line x1="100" y1="300" x2="160" y2="300" class="link"/>
+<circle cx="160" cy="300" r="8" class="joint"/>
+<line x1="160" y1="300" x2="273" y2="357" class="link"/>
+<circle cx="273" cy="357" r="8" class="joint"/>
+<line x1="100" y1="300" x2="273" y2="300" class="dim"/>
+<line x1="273" y1="300" x2="273" y2="357" class="dim"/>
+<path d="M205 300 A45 45 0 0 1 201 320" fill="none" stroke="#a15d00" stroke-width="2"/>
+<text x="211" y="319" class="label">q</text>
+<text x="113" y="286" class="small">offset c</text>
+<text x="193" y="356" class="small">distal link L</text>
+<text x="277" y="331" class="small">ρ = c + L cos q</text>
+<text x="279" y="369" class="small">z = z<tspan baseline-shift="sub">i</tspan> − L sin q</text>
+<text x="74" y="454" class="small">Foot remains on a yaw-swept curve/surface.</text>
+
+<!-- B -->
+<text x="432" y="48" class="title">B — pitch + pitch (12 servos)</text>
+<text x="432" y="74" class="small">One fixed vertical plane per leg</text>
+<line x1="448" y1="430" x2="752" y2="430" class="floor"/>
+<line x1="482" y1="366" x2="604" y2="288" class="link"/>
+<line x1="604" y1="288" x2="696" y2="370" class="link"/>
+<circle cx="482" cy="366" r="10" class="joint"/>
+<circle cx="604" cy="288" r="10" class="joint"/>
+<circle cx="696" cy="370" r="9" fill="#79b86a" stroke="#263746" stroke-width="2"/>
+<line x1="482" y1="366" x2="696" y2="366" class="dim"/>
+<line x1="482" y1="366" x2="482" y2="260" class="axis"/>
+<text x="467" y="250" class="small">+z</text>
+<line x1="482" y1="366" x2="548" y2="366" class="axis"/>
+<text x="550" y="387" class="small">+s</text>
+<path d="M535 366 A53 53 0 0 0 528 339" fill="none" stroke="#a15d00" stroke-width="2"/>
+<text x="535" y="339" class="label">q₁</text>
+<path d="M632 306 A34 34 0 0 1 648 322" fill="none" stroke="#a15d00" stroke-width="2"/>
+<text x="650" y="307" class="label">q₂</text>
+<text x="519" y="316" class="small">L<tspan baseline-shift="sub">f</tspan></text>
+<text x="652" y="356" class="small">L<tspan baseline-shift="sub">t</tspan></text>
+<text x="470" y="405" class="small">s = c + L<tspan baseline-shift="sub">f</tspan> cos q₁ + L<tspan baseline-shift="sub">t</tspan> cos(q₁+q₂)</text>
+<text x="470" y="425" class="small">z = z<tspan baseline-shift="sub">i</tspan> − L<tspan baseline-shift="sub">f</tspan> sin q₁ − L<tspan baseline-shift="sub">t</tspan> sin(q₁+q₂)</text>
+<text x="448" y="462" class="small">No independent out-of-plane foot placement.</text>
+
+<!-- C -->
+<text x="832" y="48" class="title">C — yaw + pitch + pitch</text>
+<text x="832" y="74" class="small">18 servos; yaw azimuth; pitch pair controls reach</text>
+<circle cx="900" cy="155" r="9" class="joint"/>
+<line x1="900" y1="155" x2="1004" y2="155" class="dim"/>
+<line x1="900" y1="155" x2="995" y2="112" stroke="#1976a8" stroke-width="6"/>
+<path d="M956 155 A56 56 0 0 0 950 132" fill="none" stroke="#a15d00" stroke-width="2"/>
+<text x="957" y="123" class="label">ψ</text>
+<text x="1008" y="160" class="small">ρ</text>
+<line x1="900" y1="155" x2="950" y2="155" class="axis"/>
+<text x="950" y="177" class="small">+x<tspan baseline-shift="sub">B</tspan></text>
+<text x="836" y="211" class="small">Yaw-swiveled planar 2R reach (symbolic)</text>
+<line x1="842" y1="430" x2="1155" y2="430" class="floor"/>
+<circle cx="890" cy="340" r="8" class="joint"/>
+<line x1="890" y1="340" x2="940" y2="340" class="link"/>
+<circle cx="940" cy="340" r="8" class="joint"/>
+<line x1="940" y1="340" x2="1043" y2="279" class="link"/>
+<circle cx="1043" cy="279" r="9" class="joint"/>
+<line x1="1043" y1="279" x2="1110" y2="355" class="link"/>
+<circle cx="1110" cy="355" r="8" fill="#79b86a" stroke="#263746" stroke-width="2"/>
+<path d="M986 340 A45 45 0 0 0 979 316" fill="none" stroke="#a15d00" stroke-width="2"/>
+<text x="985" y="316" class="label">q₁</text>
+<path d="M1064 296 A31 31 0 0 1 1081 313" fill="none" stroke="#a15d00" stroke-width="2"/>
+<text x="1080" y="292" class="label">q₂</text>
+<text x="920" y="359" class="small">c</text>
+<text x="980" y="281" class="small">L<tspan baseline-shift="sub">f</tspan></text>
+<text x="1087" y="346" class="small">L<tspan baseline-shift="sub">t</tspan></text>
+<text x="836" y="461" class="small">3 coordinates; workspace and collisions still limit targets.</text>
+</svg>

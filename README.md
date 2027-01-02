@@ -60,7 +60,7 @@ Each phase has objectives, deliverables, and approval criteria in the [project p
 ├── firmware/esp32/       # Planned ESP32 firmware
 ├── mechanical/           # CAD, drawings, and engineering calculations
 ├── python/               # Analysis, visualization, simulation utilities, tests
-├── reports/              # Reviewed engineering reports and validation evidence
+├── reports/              # Preliminary engineering reports; validation evidence when recorded
 └── simulation/           # Planned models, worlds, and scenarios
 ```
 
@@ -72,7 +72,7 @@ Work proceeds from requirements and analytical calculations to automated tests, 
 
 ## Current status
 
-The repository is initialized with project documentation, requirements, an architecture outline, and a decision-log process. Phase 1 has not been approved as complete. No kinematics, simulator, firmware, CAD model, physical build, or test results are included in this initial commit.
+The repository includes preliminary mechanical and kinematic analyses. No kinematics implementation, simulator, firmware, parametric CAD model, physical build, or test results are included. Phase 1 has not been approved as complete.
 
 ## License
 

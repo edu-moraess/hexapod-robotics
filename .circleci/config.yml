@@ -1,0 +1,28 @@
+version: 2.1
+
+jobs:
+  geometry-unit-tests:
+    docker:
+      - image: cimg/python:3.12
+    working_directory: ~/project
+    steps:
+      - checkout
+      - run:
+          name: Check Python version
+          command: python --version
+      - run:
+          name: Compile geometry modules
+          command: python -m compileall -q tools/geometry
+      - run:
+          name: Run geometry unit tests
+          command: |
+            set -o pipefail
+            python -m unittest discover -s tools/geometry/tests -p 'test_*.py' -v 2>&1 | tee geometry-test-results.txt
+      - store_artifacts:
+          path: geometry-test-results.txt
+          destination: geometry-test-results
+
+workflows:
+  geometry-validation:
+    jobs:
+      - geometry-unit-tests
