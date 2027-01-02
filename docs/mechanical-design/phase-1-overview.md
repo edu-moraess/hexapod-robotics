@@ -4,6 +4,11 @@
 
 **Status: In progress — not approved complete.** By project-owner direction, Candidate C (18 actuated DOF; yaw-pitch-pitch per leg) is the working reference architecture for the next design iteration. This is not an architecture freeze or fabrication approval. Candidates A and B remain documented alternatives. The quantitative terrain envelope, chassis geometry, payload, gait, materials, and component lot remain unspecified.
 
+## Mechanical architecture and geometry definition
+
+- [HR-MEC-002 — Mechanical Architecture and Design Decomposition](HR-MEC-002-mechanical-architecture-and-design-decomposition.md) — proposed assembly hierarchy, six-leg module breakdown, mechanical interfaces, load-path responsibilities, CAD decomposition, and source-geometry reconciliation requirements.
+- [HR-MEC-003 — Geometry, Joint and Datum Definition Register](HR-MEC-003-geometry-joint-and-datum-definition-register.md) — controlled parameter catalogue and source-evidence workflow for body datums, six leg stations, joints, links, feet, actuator envelopes, and the unresolved distal junction. All dimensional values remain UNKNOWN; no geometry was extracted or released.
+
 ## Mechanical architecture decomposition
 
 - [HR-MEC-002 — Mechanical Architecture and Design Decomposition](HR-MEC-002-mechanical-architecture-and-design-decomposition.md) — proposed assembly hierarchy, six-leg module breakdown, mechanical interfaces, load-path responsibilities, CAD decomposition, source-geometry reconciliation, and unresolved Phase 1 inputs. No dimensions or components are released.
