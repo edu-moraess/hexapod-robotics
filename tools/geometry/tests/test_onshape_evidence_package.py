@@ -54,6 +54,14 @@ class RawEvidencePackageTests(unittest.TestCase):
         with self.assertRaisesRegex(EvidencePackageError, "byte_count|SHA-256"):
             validate_evidence_package(self.observation, self.manifest, self.root)
 
+
+    def test_same_size_raw_tampering_is_caught_by_recomputed_hash(self):
+        tampered = self.raw.replace(b"TEST_ONLY", b"BEST_ONLY")
+        self.assertEqual(len(tampered), len(self.raw))
+        (self.root / "responses" / "r-001.json").write_bytes(tampered)
+        with self.assertRaisesRegex(EvidencePackageError, "SHA-256 does not match"):
+            validate_evidence_package(self.observation, self.manifest, self.root)
+
     def test_missing_raw_artifact_is_rejected(self):
         (self.root / "responses" / "r-001.json").unlink()
         with self.assertRaisesRegex(EvidencePackageError, "missing or escapes"):
