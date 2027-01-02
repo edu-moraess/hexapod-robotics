@@ -66,6 +66,7 @@ Use typed, versioned data contracts. At minimum, interfaces carry schema version
 - [Preliminary stability analysis](../mechanical-design/stability-preliminary-analysis.md)
 - [Irregular-terrain mission requirements](../mechanical-design/irregular-terrain-requirements.md)
 - [Software architecture](../architecture/software-architecture.md)
+- [Safety architecture](../safety/HR-SAF-001-safety-architecture.md)
 
 ## Open decisions
 
