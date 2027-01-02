@@ -85,7 +85,7 @@ The CLI emits a deterministic JSON report. The source evidence must remain immut
 | Path traversal and symlink rejection | Implemented |
 | File/package size limits | Implemented |
 | UTF-8 JSON validation | Implemented |
-| Synthetic tests | 12 tests added; pending Colab execution |
+| Synthetic tests | 13 tests added; pending Colab execution |
 | Real Onshape response evidence | None |
 | API integration or credentials | Not implemented / not requested |
 
