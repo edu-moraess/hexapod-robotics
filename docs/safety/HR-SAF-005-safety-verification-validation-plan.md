@@ -330,6 +330,7 @@ HR-SAF-005 defines a proposed staged verification and validation strategy, maps 
 - [HR-SAF-002 — Preliminary Hazard Analysis](HR-SAF-002-preliminary-hazard-analysis.md)
 - [HR-SAF-003 — Preliminary Safety Requirements and Traceability](HR-SAF-003-safety-requirements-traceability.md)
 - [HR-SAF-004 — Fault Response and Recovery Matrix](HR-SAF-004-fault-response-recovery-matrix.md)
+- [HR-SAF-006 — Safety Case and Evidence Argument](HR-SAF-006-safety-case-evidence-argument.md)
 - [Locomotion Architecture](../locomotion/README.md)
 - [Autonomous Navigation Architecture](../navigation/HR-NAV-001-autonomous-navigation.md)
 - [Localization and Sensor Fusion](../navigation/HR-NAV-002-localization-sensor-fusion.md)
