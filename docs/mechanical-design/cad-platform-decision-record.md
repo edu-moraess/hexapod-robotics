@@ -10,8 +10,8 @@
 
 Select **Onshape as the preferred CAD platform candidate**, subject to two mandatory conditions:
 
-1. The project must use a subscription whose permitted purpose and data-privacy properties match the actual project. The Onshape Free plan is not acceptable for confidential/proprietary design because its documents are public. The Student plan is acceptable only while the work genuinely qualifies as classroom instruction, student learning, school-club activity, or academic research and is not commercial or organizational use. Otherwise, a paid commercial plan is required.
-2. The exact account tier and API permissions must pass a read-only proof of concept against a private document owned by the project account, including assembly instances, mates/connectors, transforms, version pinning, and source immutability.
+1. The selected subscription must permit the actual project use. The project owner has confirmed no commercial purpose or revenue generation and explicitly accepts public visibility for a synthetic TEST-ONLY fixture. Onshape Free may be used for this bounded POC, subject to current vendor terms. The fixture must contain no real robot geometry, dimensions, parameters, or confidential data. The Student plan is acceptable only while the work genuinely qualifies as classroom instruction, student learning, school-club activity, or academic research and is not commercial or organizational use. Otherwise, a paid commercial plan is required.
+2. The account and API permissions must pass a read-only proof of concept against a public TEST-ONLY document deliberately created and controlled by the project owner, including assembly instances, mates/connectors, transforms, version pinning, and source immutability.
 
 This is a **platform recommendation**, not a qualified backend, approved engineering design, or authorization to claim mechanical feasibility. No production CAD adapter is authorized by this record.
 
@@ -97,7 +97,7 @@ The account tier is a hard engineering gate, not an administrative detail.
 
 | Subscription | Privacy / permitted use | Decision |
 |---|---|---|
-| Onshape Free | Documents are public and can be viewed/copied by other Onshape users; non-commercial use | **Reject for confidential/proprietary project design** |
+| Onshape Free | Documents are public and can be viewed/copied by other Onshape users; non-commercial use | **Accepted for this public synthetic POC only; never place real robot design data here** |
 | Onshape Student | Private documents; only classroom instruction, student learning projects, school clubs/organizations, and academic research; not commercial or other organizational use | **Conditional** — use only if the project activity genuinely meets the current terms |
 | Onshape Standard | Private documents and commercial use; vendor currently lists US$1,500/user/year billed annually | **Preferred commercial route**, subject to budget approval |
 | FreeCAD | Open-source desktop software; project controls file storage | **Fallback** if cloud workflow is not mandatory |
@@ -109,7 +109,7 @@ If the Hexapod Robotics work is purely student learning or academic research, th
 
 ## 5. API and extraction feasibility — mandatory proof of concept
 
-Before any production adapter, run a bounded proof of concept using a private project-owned document and a deliberately small controlled assembly.
+Before any production adapter, run a bounded proof of concept using a deliberately public, project-owner-created TEST-ONLY document and a deliberately small controlled assembly.
 
 ### POC-01 — Account and API authorization
 - Confirm the actual subscription tier and its permitted use.
@@ -213,13 +213,11 @@ Until then, the decision status remains **CONDITIONAL RECOMMENDATION — NOT QUA
 
 ## 9. Immediate next action
 
-Do not implement the Onshape adapter yet.
+Do not implement the production Onshape adapter yet.
 
-First establish the project-use classification:
-- **Academic/student research only**, within Onshape Student terms; or
-- **Organizational/commercial/proprietary**, requiring a commercial subscription or the FreeCAD fallback.
+The project owner has confirmed that Hexapod Robotics currently has no commercial purpose or revenue generation and accepts public visibility for a synthetic test fixture. Create the controlled public TEST-ONLY assembly defined in `onshape-public-test-fixture-specification.md`, verify account/API access, and run the bounded read-only POC. Real robot CAD geometry and engineering parameters must not be placed in this public document.
 
-Then verify the actual Onshape account tier and run POC-01 through POC-05 on a small controlled private assembly. Only after those results pass should implementation of the native backend begin.
+Only after the POC passes its critical gates may a production backend be considered.
 
 ## 10. References
 
