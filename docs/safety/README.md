@@ -1,8 +1,8 @@
 # Safety Engineering Documents
 
-**Revision:** 0.2-draft  
+**Revision:** 0.3-draft  
 **Date:** 2027-01-02  
-**Status:** Preliminary safety architecture and hazard identification; no safety control is implemented, tested, or physically validated.
+**Status:** Preliminary safety architecture, hazard identification, requirements, and fault-response analysis; no safety control is implemented, tested, or physically validated.
 
 ## Document map
 
@@ -11,6 +11,7 @@
 | HR-SAF-001 | [Safety Architecture and Supervisory Control](HR-SAF-001-safety-architecture.md) | Motion authorization, state machine, command validation, fault response, emergency stop, watchdogs, and recovery | Proposed |
 | HR-SAF-002 | [Preliminary Hazard Analysis](HR-SAF-002-preliminary-hazard-analysis.md) | System-level hazard register, candidate controls, detection/response concepts, verification evidence, and risk-assessment workflow | Preliminary; risk not yet ranked |
 | HR-SAF-003 | [Preliminary Safety Requirements and Traceability](HR-SAF-003-safety-requirements-traceability.md) | 37 proposed system-level safety requirements, hazard-to-requirement coverage, allocation, verification, and change-control workflow | Proposed; none approved or verified |
+| HR-SAF-004 | [Fault Response and Recovery Matrix](HR-SAF-004-fault-response-recovery-matrix.md) | Fault-family triggers, supervisory responses, command/actuator/power considerations, latching, recovery, and verification evidence | Proposed; no response implemented or validated |
 
 ## Engineering boundary
 
@@ -28,10 +29,13 @@ The physical response to a fault must be based on the selected mechanics, actuat
 - Prefer inherently safer design and engineering safeguards; software monitoring and procedures do not automatically replace physical protection.
 - Proposed, specified, implemented, tested, simulated, and physically validated are distinct evidence states.
 - Numeric thresholds, risk rankings, hardware decisions, and compliance claims require traceable evidence and review.
+- Fault responses must account for support, actuator holding/backdrive/braking, stored energy, electrical isolation, and human exposure; no universal torque-off or torque-on response is assumed.
 
-## Requirements baseline
+## Requirements and fault-response baseline
 
-HR-SAF-003 translates the preliminary hazard register into proposed requirements. All 37 requirements remain PROPOSED; they are not approved, allocated to selected hardware/software, implemented, verified, or released. The hazard-to-requirement matrix is a coverage index, not proof of mitigation.
+HR-SAF-003 translates the preliminary hazard register into 37 proposed requirements. All remain PROPOSED; they are not approved, allocated to selected hardware/software, implemented, verified, or released. The hazard-to-requirement matrix is a coverage index, not proof of mitigation.
+
+HR-SAF-004 organizes preliminary fault-family responses and recovery conditions against the hazard and requirement baselines. All responses remain PROPOSED and require reconciliation with selected hardware, released mechanical geometry, electrical architecture, and reviewed risk assessment before implementation.
 
 ## Related documents
 
