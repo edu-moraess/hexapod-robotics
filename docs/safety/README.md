@@ -10,6 +10,7 @@
 |---|---|---|---|
 | HR-SAF-001 | [Safety Architecture and Supervisory Control](HR-SAF-001-safety-architecture.md) | Motion authorization, state machine, command validation, fault response, emergency stop, watchdogs, and recovery | Proposed |
 | HR-SAF-002 | [Preliminary Hazard Analysis](HR-SAF-002-preliminary-hazard-analysis.md) | System-level hazard register, candidate controls, detection/response concepts, verification evidence, and risk-assessment workflow | Preliminary; risk not yet ranked |
+| HR-SAF-003 | [Preliminary Safety Requirements and Traceability](HR-SAF-003-safety-requirements-traceability.md) | 37 proposed system-level safety requirements, hazard-to-requirement coverage, allocation, verification, and change-control workflow | Proposed; none approved or verified |
 
 ## Engineering boundary
 
@@ -27,6 +28,10 @@ The physical response to a fault must be based on the selected mechanics, actuat
 - Prefer inherently safer design and engineering safeguards; software monitoring and procedures do not automatically replace physical protection.
 - Proposed, specified, implemented, tested, simulated, and physically validated are distinct evidence states.
 - Numeric thresholds, risk rankings, hardware decisions, and compliance claims require traceable evidence and review.
+
+## Requirements baseline
+
+HR-SAF-003 translates the preliminary hazard register into proposed requirements. All 37 requirements remain PROPOSED; they are not approved, allocated to selected hardware/software, implemented, verified, or released. The hazard-to-requirement matrix is a coverage index, not proof of mitigation.
 
 ## Related documents
 
