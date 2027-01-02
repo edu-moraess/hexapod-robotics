@@ -1,7 +1,7 @@
 # Onshape Raw Response Evidence Package Contract
 
-**Stage:** 1.12A — Raw response byte-integrity gate  
-**Status:** IMPLEMENTED — SYNTHETIC TESTS PENDING COLAB EXECUTION  
+**Stage:** 1.12A — Raw response byte-integrity gate
+**Status:** IMPLEMENTED — SYNTHETIC TESTS PENDING COLAB EXECUTION
 **Scope:** Offline verification of preserved raw JSON response artifacts against the request audit.
 
 ## 1. Purpose and claim boundary
