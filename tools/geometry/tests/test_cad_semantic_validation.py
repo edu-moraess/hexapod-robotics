@@ -96,7 +96,10 @@ class CadSemanticValidationTests(unittest.TestCase):
         data["assembly"]["source"]["sha256"] = "f" * 64
         report = validate_cad_semantics(self.manifest, data, self.root)
         self.assertEqual(report["status"], "MISMATCH")
-        self.assertFalse(report["source_sha256_verified"])
+        # The CAD bytes still match the manifest; it is the inventory's claim
+        # about those bytes that mismatches.
+        self.assertTrue(report["source_sha256_verified"])
+        self.assertTrue(any("assembly.source.sha256" in item for item in report["mismatches"]))
 
     def test_missing_independent_review_blocks(self):
         data = copy.deepcopy(self.inventory)
@@ -126,7 +129,7 @@ class CadSemanticValidationTests(unittest.TestCase):
     def test_manual_extraction_requires_method_description(self):
         data = copy.deepcopy(self.inventory)
         data["extraction"]["mode"] = "manual_reviewed"
-        data["extraction"].pop("manual_method")
+        data["extraction"]["manual_method"] = None
         report = validate_cad_semantics(self.manifest, data, self.root)
         self.assertEqual(report["status"], "BLOCKED")
 
