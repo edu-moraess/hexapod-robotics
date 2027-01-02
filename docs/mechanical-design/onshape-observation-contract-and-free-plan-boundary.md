@@ -69,8 +69,9 @@ A Free account does not satisfy the private-document precondition in the Read-On
 | Item | Status |
 |---|---|
 | Observation schema implementation | Created |
-| Synthetic unit tests | Created; awaiting Colab execution |
+| Synthetic unit tests (observation contract) | 15 focused and 216 full-suite tests PASS on commit `734001581e44af956ed3e7dd85e1f6c57f85cbd1` (Colab, 2027-01-02; user-provided execution log) |
 | API integration | Not implemented |
+| Raw-response package verifier | Implemented on `feat/onshape-raw-evidence-integrity`; new tests pending Colab execution |
 | API credentials | Not requested or stored |
 | CAD fixture | Not created |
 | Raw API evidence | None |
@@ -82,4 +83,4 @@ A Free account does not satisfy the private-document precondition in the Read-On
 
 A software test PASS means only that the validator accepts or rejects the supplied JSON contract as designed. It is not an Onshape API qualification, CAD extraction approval, CAD semantic validation, or mechanical verification.
 
-The next validation action is to run focused tests and the complete project suite in Colab against the exact branch commit, then back up the source bundle and logs to Google Drive. No API credentials are required for that software validation.
+The observation-contract baseline has been executed: 15 focused tests and 216 complete geometry tests passed on commit `734001581e44af956ed3e7dd85e1f6c57f85cbd1` in Colab on 2027-01-02 (based on the execution log supplied by the project owner). The raw-response package verifier is a subsequent change and has not yet been executed. Run its focused tests and the complete suite in Colab against the exact new branch HEAD before treating that addition as validated. No API credentials are required for software validation.
