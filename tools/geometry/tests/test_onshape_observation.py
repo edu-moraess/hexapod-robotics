@@ -171,6 +171,21 @@ class OnshapeObservationTests(unittest.TestCase):
         with self.assertRaisesRegex(ObservationError, "unknown mate connector"):
             validate_observation(data)
 
+    def test_non_utc_timestamp_offset_is_rejected(self):
+        data = copy.deepcopy(self.data)
+        data["extraction"]["started_at_utc"] = "2027-01-02T15:00:00+03:00"
+        with self.assertRaisesRegex(ObservationError, "must be expressed in UTC"):
+            validate_observation(data)
+
+    def test_non_right_handed_declaration_is_rejected(self):
+        data = copy.deepcopy(self.data)
+        data["assembly"]["instances"][0]["normalized_transform"]["handedness"] = "left"
+        data["integrity"]["normalized_snapshot_sha256"] = hashlib.sha256(
+            _canonical(_semantic_payload(data))
+        ).hexdigest()
+        with self.assertRaisesRegex(ObservationError, "must be right"):
+            validate_observation(data)
+
     def test_timestamp_order_is_enforced(self):
         data = copy.deepcopy(self.data)
         data["extraction"]["started_at_utc"] = "2027-01-03T12:00:00Z"
