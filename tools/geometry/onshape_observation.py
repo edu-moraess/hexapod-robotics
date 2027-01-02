@@ -104,6 +104,20 @@ def _validate_transform(value: Any, label: str) -> None:
     if handedness not in {"right", "left"}:
         raise ObservationError(f"{label}.handedness must be right or left")
     _string(transform.get("rotation_representation"), f"{label}.rotation_representation")
+    rotation = [row[:3] for row in numbers[:3]]
+    for i in range(3):
+        for j in range(3):
+            dot = sum(rotation[i][k] * rotation[j][k] for k in range(3))
+            expected = 1.0 if i == j else 0.0
+            if abs(dot - expected) > 1e-10:
+                raise ObservationError(f"{label}.matrix rotation block is not orthonormal")
+    determinant = (
+        rotation[0][0] * (rotation[1][1] * rotation[2][2] - rotation[1][2] * rotation[2][1])
+        - rotation[0][1] * (rotation[1][0] * rotation[2][2] - rotation[1][2] * rotation[2][0])
+        + rotation[0][2] * (rotation[1][0] * rotation[2][1] - rotation[1][1] * rotation[2][0])
+    )
+    if abs(determinant - 1.0) > 1e-10:
+        raise ObservationError(f"{label}.matrix rotation block must be proper right-handed rotation")
 
 
 def _validate_records(assembly: dict) -> None:
@@ -124,8 +138,15 @@ def _validate_records(assembly: dict) -> None:
         if not path or any(not isinstance(part, str) or not part.strip() for part in path):
             raise ObservationError(f"{label}.occurrence_path must contain non-empty strings")
         state = _object(instance.get("state"), f"{label}.state")
-        for field in ("suppression", "visibility", "load"):
-            _string(state.get(field), f"{label}.state.{field}")
+        allowed_states = {
+            "suppression": {"suppressed", "unsuppressed", "unknown"},
+            "visibility": {"visible", "hidden", "unknown"},
+            "load": {"loaded", "unloaded", "unknown"},
+        }
+        for field, allowed in allowed_states.items():
+            value = _string(state.get(field), f"{label}.state.{field}")
+            if value not in allowed:
+                raise ObservationError(f"{label}.state.{field} has unsupported value {value!r}")
         _object(instance.get("raw_transform"), f"{label}.raw_transform")
         _validate_transform(instance.get("normalized_transform"), f"{label}.normalized_transform")
 
@@ -134,12 +155,21 @@ def _validate_records(assembly: dict) -> None:
         _string(connector.get("instance_native_id"), f"{label}.instance_native_id")
         _validate_transform(connector.get("frame"), f"{label}.frame")
 
+    connector_ids = {item["native_id"] for item in connectors}
+    instance_ids = {item["native_id"] for item in instances}
+    for i, connector in enumerate(connectors):
+        if connector["instance_native_id"] not in instance_ids:
+            raise ObservationError(
+                f"assembly.mate_connectors[{i}] references an unknown instance"
+            )
     for i, mate in enumerate(mates):
         label = f"assembly.mates[{i}]"
         _string(mate.get("mate_type"), f"{label}.mate_type")
         sides = _array(mate.get("connector_native_ids"), f"{label}.connector_native_ids")
         if len(sides) != 2 or any(not isinstance(item, str) or not item.strip() for item in sides):
             raise ObservationError(f"{label}.connector_native_ids must contain exactly two IDs")
+        if any(item not in connector_ids for item in sides):
+            raise ObservationError(f"{label} references an unknown mate connector")
         _string(mate.get("source_reference"), f"{label}.source_reference")
     for i, record in enumerate(subassemblies):
         _object(record, f"assembly.subassemblies[{i}]")
