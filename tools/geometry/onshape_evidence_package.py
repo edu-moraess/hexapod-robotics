@@ -74,7 +74,7 @@ def validate_evidence_package(
 ) -> dict:
     """Rehash raw response bytes and bind them one-to-one to GET audit records."""
     root = Path(evidence_root)
-    if not root.exists() or not root.is_dir():
+    if root.is_symlink() or not root.exists() or not root.is_dir():
         raise EvidencePackageError("evidence_root must be an existing directory")
     manifest = _obj(manifest, "manifest")
     if manifest.get("schema") != SCHEMA:
@@ -84,6 +84,9 @@ def validate_evidence_package(
     if extraction.get("all_requests_get") is not True:
         raise EvidencePackageError("observation must declare all_requests_get=true")
     audit = _arr(observation.get("request_audit"), "request_audit")
+    declared_count = extraction.get("request_count")
+    if isinstance(declared_count, bool) or not isinstance(declared_count, int) or declared_count != len(audit):
+        raise EvidencePackageError("extraction.request_count must match request_audit length")
     records = _arr(manifest.get("files"), "manifest.files")
 
     audit_by_id: dict[str, dict] = {}
@@ -132,6 +135,11 @@ def validate_evidence_package(
             raise EvidencePackageError(f"{request_id} content_type must be application/json")
 
         artifact = _safe_artifact(root, relative)
+        actual_size = artifact.stat().st_size
+        if actual_size > MAX_FILE_BYTES:
+            raise EvidencePackageError(f"{request_id} exceeds per-file size limit")
+        if total_bytes + actual_size > MAX_TOTAL_BYTES:
+            raise EvidencePackageError("evidence package exceeds total size limit")
         payload = artifact.read_bytes()
         if len(payload) != declared_size:
             raise EvidencePackageError(f"{request_id} byte_count does not match raw file")
