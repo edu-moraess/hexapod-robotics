@@ -2,7 +2,7 @@
 
 **Revision:** 0.4-draft  
 **Date:** 2027-01-02  
-**Status:** Preliminary safety architecture, hazard identification, requirements, fault-response analysis, and verification planning; no safety control is implemented, tested, or physically validated.
+**Status:** Preliminary safety architecture, hazard identification, requirements, fault-response analysis, verification planning, and safety-case structure; no safety control is implemented, tested, or physically validated.
 
 ## Document map
 
@@ -13,6 +13,7 @@
 | HR-SAF-003 | [Preliminary Safety Requirements and Traceability](HR-SAF-003-safety-requirements-traceability.md) | 37 proposed system-level safety requirements, hazard-to-requirement coverage, allocation, verification, and change-control workflow | Proposed; none approved or verified |
 | HR-SAF-004 | [Fault Response and Recovery Matrix](HR-SAF-004-fault-response-recovery-matrix.md) | Fault-family triggers, supervisory responses, command/actuator/power considerations, latching, recovery, and verification evidence | Proposed; no response implemented or validated |
 | HR-SAF-005 | [Safety Verification and Validation Plan](HR-SAF-005-safety-verification-validation-plan.md) | Evidence levels, staged verification gates, mapping of 37 requirements, 12 proposed verification cases, test safety, instrumentation, and result control | Proposed plan; all activities NOT_RUN |
+| HR-SAF-006 | [Safety Case and Evidence Argument](HR-SAF-006-safety-case-evidence-argument.md) | Configuration-specific top-level claim, argument decomposition, evidence register, claim status, release gates, defeaters, and change control | Proposed framework; claims not substantiated |
 
 ## Engineering boundary
 
@@ -40,6 +41,8 @@ HR-SAF-003 translates the preliminary hazard register into 37 proposed requireme
 HR-SAF-004 organizes preliminary fault-family responses and recovery conditions against the hazard and requirement baselines. All responses remain PROPOSED and require reconciliation with selected hardware, released mechanical geometry, electrical architecture, and reviewed risk assessment before implementation.
 
 HR-SAF-005 defines a proposed staged verification and validation strategy, an initial method/evidence-level mapping for the 37 requirements, and 12 proposed verification cases. All activities are NOT_RUN. The plan does not authorize energization, motion, physical testing, autonomous operation, or fabrication release.
+
+HR-SAF-006 defines a proposed safety-case structure linking scope, hazards, requirements, implemented controls, fault responses, verification evidence, operating limits, residual-risk decisions, and release authorization. G0 and G1–G8 remain OPEN / NOT SUBSTANTIATED; no implementation or verification evidence is credited and no operational release is authorized.
 
 ## Related documents
 
