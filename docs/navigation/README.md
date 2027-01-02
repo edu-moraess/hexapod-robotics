@@ -7,7 +7,7 @@
 | ID | Document | Scope | Status |
 |---|---|---|---|
 | HR-NAV-001 | [Autonomous Navigation Architecture](HR-NAV-001-autonomous-navigation.md) | Mission management, global/local planning, navigation interfaces | Proposed |
-| HR-NAV-002 | [Localization and Sensor Fusion](HR-NAV-002-localization-sensor-fusion.md) | State estimation, leg odometry, IMU fusion, uncertainty and health | Proposed
+| HR-NAV-002 | [Localization and Sensor Fusion](HR-NAV-002-localization-sensor-fusion.md) | State estimation, leg odometry, IMU fusion, uncertainty and health | Proposed |
 | HR-NAV-003 | [Perception and Environment Mapping](HR-NAV-003-perception-environment-mapping.md) | Occupancy, elevation, terrain interpretation, traversability, map lifecycle and interfaces | Proposed |
 
 ## Engineering boundary
