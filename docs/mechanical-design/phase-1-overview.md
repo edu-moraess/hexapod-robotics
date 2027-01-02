@@ -10,6 +10,10 @@
 - [HR-MEC-003 — Geometry, Joint and Datum Definition Register](HR-MEC-003-geometry-joint-and-datum-definition-register.md) — controlled parameter catalogue and source-evidence workflow for body datums, six leg stations, joints, links, feet, actuator envelopes, and the unresolved distal junction. All dimensional values remain UNKNOWN; no geometry was extracted or released.
 - [HR-MEC-004 — Material Selection and Preliminary Structural Sizing Basis](HR-MEC-004-material-selection-and-structural-sizing-basis.md) — material/process qualification, component failure modes, strength/stiffness/fatigue/buckling checks, joint and fastener verification, FEA quality controls, proposed requirements and release gates. No materials or structural margins are approved.
 
+## Actuation and transmission architecture
+
+- [HR-ACT-001 — Actuation and Transmission Architecture](HR-ACT-001-actuation-and-transmission-architecture.md) — joint-level actuation functions, neutral technology trade space, torque-speed-duty requirements, transmission mapping, structural support, control/safety interfaces, 14 proposed actuator requirements and selection/qualification workflow. No actuator, gearbox, bus or electrical rating is selected.
+
 ## Working reference architecture
 
 - [Mechanical reference architecture — 18 DOF](mechanical-reference-architecture.md) — joint-axis chain, frame conventions, six-leg layout template, motion objectives, actuation/power implications, and Phase 1 gates.
