@@ -20,10 +20,11 @@ class RawEvidencePackageTests(unittest.TestCase):
         (self.root / "responses" / "r-001.json").write_bytes(self.raw)
         digest = hashlib.sha256(self.raw).hexdigest()
         self.observation = {
-            "extraction": {"all_requests_get": True},
+            "extraction": {"all_requests_get": True, "request_count": 1},
             "request_audit": [{
                 "request_id": "r-001",
                 "method": "GET",
+                "http_status": 200,
                 "response_bytes": len(self.raw),
                 "response_sha256": digest,
             }],
@@ -93,6 +94,22 @@ class RawEvidencePackageTests(unittest.TestCase):
             byte_count=len(raw), sha256=digest
         )
         with self.assertRaisesRegex(EvidencePackageError, "not valid UTF-8 JSON"):
+            validate_evidence_package(self.observation, self.manifest, self.root)
+
+
+    def test_audit_requires_successful_http_status(self):
+        self.observation["request_audit"][0]["http_status"] = 500
+        with self.assertRaisesRegex(EvidencePackageError, "successful 2xx"):
+            validate_evidence_package(self.observation, self.manifest, self.root)
+
+    def test_declared_request_count_must_match_audit(self):
+        self.observation["extraction"]["request_count"] = 2
+        with self.assertRaisesRegex(EvidencePackageError, "request_count"):
+            validate_evidence_package(self.observation, self.manifest, self.root)
+
+    def test_audit_boolean_byte_count_is_rejected(self):
+        self.observation["request_audit"][0]["response_bytes"] = True
+        with self.assertRaisesRegex(EvidencePackageError, "response_bytes"):
             validate_evidence_package(self.observation, self.manifest, self.root)
 
     def test_symlink_artifact_is_rejected(self):
