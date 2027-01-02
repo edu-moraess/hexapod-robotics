@@ -97,6 +97,13 @@ def validate_evidence_package(
             raise EvidencePackageError(f"duplicate request_id in audit: {request_id}")
         if item.get("method") != "GET":
             raise EvidencePackageError(f"request {request_id} is not GET")
+        status = item.get("http_status")
+        if isinstance(status, bool) or not isinstance(status, int) or not 200 <= status < 300:
+            raise EvidencePackageError(f"request {request_id} must have a successful 2xx status")
+        response_size = item.get("response_bytes")
+        if isinstance(response_size, bool) or not isinstance(response_size, int) or response_size < 0:
+            raise EvidencePackageError(f"request {request_id} response_bytes must be a non-negative integer")
+        _digest(item.get("response_sha256"), f"{request_id}.response_sha256")
         audit_by_id[request_id] = item
 
     files_by_id: dict[str, dict] = {}
