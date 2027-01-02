@@ -281,6 +281,7 @@ All quantitative operating limits remain TBD. U1/U2/S1/S2 remain simulation scre
 ## 19. Related documents
 
 - [System Context Documents](README.md)
+- [HR-SYS-003 — System Requirements and Interface Definition](HR-SYS-003-system-requirements-and-interface-definition.md)
 - [HR-SYS-001 — Intended Use, Operational Concept and Exposure Definition](HR-SYS-001-intended-use-operational-concept-exposure-definition.md)
 - [Irregular-Terrain Mission Requirements](../mechanical-design/irregular-terrain-requirements.md)
 - [Locomotion Architecture](../locomotion/README.md)
