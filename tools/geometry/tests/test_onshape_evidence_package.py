@@ -83,6 +83,11 @@ class RawEvidencePackageTests(unittest.TestCase):
         self.observation["request_audit"].append(dict(
             self.observation["request_audit"][0], request_id="r-002"
         ))
+        # Keep the fixture internally consistent so validation reaches the
+        # duplicate-path invariant rather than failing at the request-count gate.
+        self.observation["extraction"]["request_count"] = len(
+            self.observation["request_audit"]
+        )
         with self.assertRaisesRegex(EvidencePackageError, "duplicate artifact path"):
             validate_evidence_package(self.observation, self.manifest, self.root)
 
