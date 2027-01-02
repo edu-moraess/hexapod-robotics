@@ -238,8 +238,8 @@ The source package must be stored in the project-approved remote backup location
 - Use a runtime secret facility or another approved secret store.
 - Never print environment variables or authentication headers.
 - Redact document names and user IDs if they are not needed for public engineering evidence.
-- Do not commit raw API responses if they contain private design information.
-- Store private evidence in access-controlled storage; commit only sanitized schemas, test reports and non-sensitive metadata.
+- Do not commit raw API responses if they contain account identifiers, personal data, or any non-public information.
+- Store any evidence containing account identifiers or non-public metadata in access-controlled storage; commit only sanitized schemas, test reports and non-sensitive metadata.
 - Rotate and revoke the POC credential after testing if it is no longer required.
 - Treat API response content as untrusted input; validate schemas and size limits.
 
@@ -247,7 +247,7 @@ The source package must be stored in the project-approved remote backup location
 
 Stop immediately if:
 - account purpose/plan eligibility is unclear;
-- private storage is unavailable;
+- public visibility acceptance is withdrawn or the designated document is no longer available;
 - the document is not owned by or authorized to the project;
 - the API terms prohibit the intended operation;
 - quota allocation cannot be established;
@@ -263,7 +263,7 @@ Do not work around a stop condition by switching to unrelated public-document sc
 
 | Field | Current state |
 |---|---|
-| Account purpose/use eligibility | NOT CONFIRMED |
+| Account purpose/use eligibility | CONFIRMED — non-commercial; public synthetic fixture accepted |
 | Subscription tier | NOT CONFIRMED |
 | Public TEST-ONLY project document | NOT CREATED |
 | Dedicated POC credential | NOT CREATED |
