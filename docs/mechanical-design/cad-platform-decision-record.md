@@ -10,7 +10,7 @@
 
 Select **Onshape as the preferred CAD platform candidate**, subject to two mandatory conditions:
 
-1. The selected subscription must permit the actual project use. The project owner has confirmed no commercial purpose or revenue generation and explicitly accepts public visibility for a synthetic TEST-ONLY fixture. Onshape Free may be used for this bounded POC, subject to current vendor terms. The fixture must contain no real robot geometry, dimensions, parameters, or confidential data. The Student plan is acceptable only while the work genuinely qualifies as classroom instruction, student learning, school-club activity, or academic research and is not commercial or organizational use. Otherwise, a paid commercial plan is required.
+1. The selected subscription must permit the actual project use. The project owner has confirmed no commercial purpose or revenue generation and explicitly accepts public visibility for a synthetic TEST-ONLY fixture. Onshape Free may be used for this bounded POC, subject to current vendor terms. The fixture must contain no real robot geometry, dimensions, parameters, or confidential data. This approval does not qualify the project for an Education subscription and does not authorize use of Free for commercial activity.
 2. The account and API permissions must pass a read-only proof of concept against a public TEST-ONLY document deliberately created and controlled by the project owner, including assembly instances, mates/connectors, transforms, version pinning, and source immutability.
 
 This is a **platform recommendation**, not a qualified backend, approved engineering design, or authorization to claim mechanical feasibility. No production CAD adapter is authorized by this record.
@@ -105,7 +105,7 @@ The account tier is a hard engineering gate, not an administrative detail.
 
 An academic enrollment by itself does not automatically make every project eligible for an Education subscription. The actual purpose and use of the CAD work must satisfy Onshape's current Education terms. Work performed on behalf of an organization, commercial product development, or profit-generating activity must not be placed under a Student subscription unless Onshape's current terms explicitly permit it.
 
-If the Hexapod Robotics work is purely student learning or academic research, the Student plan may be evaluated after account verification. If it is organizational, proprietary, or commercial, use a paid commercial plan or choose the FreeCAD fallback. Do not use Onshape Free as a workaround for private data.
+The project owner has classified the current Hexapod Robotics work as non-commercial and has accepted public visibility for the synthetic POC fixture. This does not authorize placing the real robot's proprietary or engineering design data in an Onshape Free document. Reassess the subscription if the project's purpose changes.
 
 ## 5. API and extraction feasibility — mandatory proof of concept
 
@@ -116,11 +116,11 @@ Before any production adapter, run a bounded proof of concept using a deliberate
 - Confirm individual developer settings and API access.
 - Confirm API call allocation/limits.
 - Create a dedicated API credential with read-only permission if supported by the account/API workflow.
-- Verify the credential can read the project-owned private document.
+- Verify the credential can read only the designated public TEST-ONLY document required by this POC.
 - Verify write/delete operations are not granted to the extraction credential.
 - Store secrets outside source control and notebooks.
 
-**Failure:** BLOCKED. Do not use public-document scraping or broaden permissions as a shortcut.
+**Failure:** BLOCKED. Do not enumerate or scrape unrelated public documents or broaden permissions as a shortcut.
 
 ### POC-02 — Immutable source identity
 - Read document ID, element ID, workspace/version/microversion references.
@@ -203,7 +203,7 @@ The exact endpoint list, response schemas, pagination behavior, rate-limit handl
 The recommendation becomes a qualified platform decision only when all of the following pass:
 
 1. **Purpose and subscription gate:** actual project use is permitted by the selected plan; privacy requirements are met.
-2. **API access gate:** project-owned private document can be read using supported authentication and acceptable API limits.
+2. **API access gate:** the designated project-owner-created public TEST-ONLY document can be read using supported authentication and acceptable API limits.
 3. **Assembly conformance gate:** fixtures demonstrate occurrence identity, hierarchy, joints/mates, connectors, suppression state and transforms.
 4. **Reproducibility gate:** pinned source version produces stable semantic extraction.
 5. **Read-only gate:** source remains unchanged and the credential has no unnecessary write/delete capability.
