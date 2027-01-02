@@ -11,8 +11,6 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
-import math
-import re
 from datetime import date
 from pathlib import Path
 from typing import Any
@@ -23,7 +21,6 @@ from kinematic_joint_axes import evaluate_joint_axes
 
 SCHEMA_VERSION = "1.0"
 INVENTORY_SCHEMA = "cad_semantic_inventory/1.0"
-SHA256_RE = re.compile(r"^[0-9a-f]{64}$")
 ALLOWED_EXTRACTION_MODES = {"automated", "manual_reviewed"}
 
 
@@ -104,6 +101,8 @@ def validate_cad_semantics(manifest: dict, inventory: dict,
         raise SemanticValidationError(f"inventory.schema must be {INVENTORY_SCHEMA!r}.")
 
     manifest_result = validate_manifest(manifest, verify_source=False)
+    if not manifest_result["release_ready"]:
+        blockers.append("engineering manifest must be released and complete.")
     assembly = manifest["assembly"]
     inventory_assembly = _obj(root.get("assembly"), "inventory.assembly")
     for field, expected in (("id", manifest_result["assembly_id"]),
@@ -125,7 +124,7 @@ def validate_cad_semantics(manifest: dict, inventory: dict,
 
     extraction = _obj(root.get("extraction"), "inventory.extraction")
     mode = extraction.get("mode")
-    if mode not in ALLOWED_EXTRACTION_MODES:
+    if not isinstance(mode, str) or mode not in ALLOWED_EXTRACTION_MODES:
         blockers.append("extraction.mode must be automated or manual_reviewed.")
     for field in ("tool", "tool_version", "adapter", "adapter_version", "record_id"):
         try:
