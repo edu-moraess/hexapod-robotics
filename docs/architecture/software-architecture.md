@@ -32,6 +32,10 @@ A higher-level motion request is validated against the approved configuration, t
 
 The leg joint topology (12-servo Yaw + Pitch, 12-servo Pitch + Pitch, or 18-servo Yaw + Pitch + Pitch), geometry, actuator specifications, PWM architecture, sensor suite, communication protocol, and simulator interface remain open. Record decisions in `docs/decisions/` with context, alternatives, consequences, evidence, and status. Do not treat this outline as approval of a specific hardware design.
 
+## System requirements and interface baseline
+
+`docs/system/HR-SYS-003-system-requirements-and-interface-definition.md` defines proposed system-level requirements and logical interface contracts across mechanical, actuation/power, embedded control, motion, estimation, perception, navigation, safety, operator, and lifecycle domains. These names and boundaries are not implemented APIs or selected hardware. Interface Control Documents, units, frames, timing, failure behavior, and producer/consumer agreement must be completed before implementation. All requirements remain proposed.
+
 ## Validation expectations
 
-Each interface should have documented units and ranges, automated tests for valid and invalid cases, and independent analytical checks where practical. Integration tests must state whether they use stubs, simulation, or physical hardware. Results should be tied to a repository revision and never generalized beyond the tested configuration.
+Each interface should have documented units and ranges, automated tests for valid and invalid cases, and independent analytical checks where practical. The system-level interface baseline is indexed in [HR-SYS-003](../system/HR-SYS-003-system-requirements-and-interface-definition.md). Integration tests must state whether they use stubs, simulation, or physical hardware. Results should be tied to a repository revision and never generalized beyond the tested configuration.
