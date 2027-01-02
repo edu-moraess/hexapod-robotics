@@ -148,6 +148,29 @@ class OnshapeObservationTests(unittest.TestCase):
         with self.assertRaises(ObservationError):
             validate_observation(data)
 
+    def test_reflection_transform_is_rejected(self):
+        data = copy.deepcopy(self.data)
+        data["assembly"]["instances"][0]["normalized_transform"]["matrix"][0][0] = -1
+        data["integrity"]["normalized_snapshot_sha256"] = hashlib.sha256(
+            _canonical(_semantic_payload(data))
+        ).hexdigest()
+        with self.assertRaisesRegex(ObservationError, "proper right-handed rotation"):
+            validate_observation(data)
+
+    def test_mate_must_reference_existing_connectors(self):
+        data = copy.deepcopy(self.data)
+        data["assembly"]["mates"] = [{
+            "native_id": "mate-1",
+            "mate_type": "REVOLUTE",
+            "connector_native_ids": ["missing-a", "missing-b"],
+            "source_reference": "TEST_ONLY_MICROVERSION",
+        }]
+        data["integrity"]["normalized_snapshot_sha256"] = hashlib.sha256(
+            _canonical(_semantic_payload(data))
+        ).hexdigest()
+        with self.assertRaisesRegex(ObservationError, "unknown mate connector"):
+            validate_observation(data)
+
     def test_timestamp_order_is_enforced(self):
         data = copy.deepcopy(self.data)
         data["extraction"]["started_at_utc"] = "2027-01-03T12:00:00Z"
