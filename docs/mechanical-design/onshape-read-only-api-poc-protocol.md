@@ -2,7 +2,7 @@
 
 **Document ID:** HR-MECH-CAD-POC-001  
 **Stage:** 1.11B — Native extraction contract and fixture qualification  
-**Status:** SPECIFICATION READY — EXECUTION BLOCKED pending compliant account and controlled private document  
+**Status:** SPECIFICATION READY — EXECUTION BLOCKED pending Onshape account/API setup and controlled public TEST-ONLY fixture  
 **Parent decision:** `1ecb6be8559549c5804f9f083e17da971f32d2aa`  
 **Scope:** Prove whether the nominated Onshape account and supported REST API can provide reliable, reproducible, read-only assembly evidence.
 
@@ -11,7 +11,7 @@
 This protocol defines a bounded, non-production proof of concept (POC) for the preferred Onshape candidate. It is deliberately narrower than a production adapter.
 
 The POC must establish:
-- lawful and authorized access to a project-owned private document;
+- lawful and authorized access to a public TEST-ONLY document deliberately created and controlled by the project owner;
 - exact source identity and immutable version pinning;
 - independent observation of assembly instances, hierarchy, mates, mate connectors and supported component states;
 - transform and unit interpretation;
@@ -19,21 +19,19 @@ The POC must establish:
 - source immutability and credential containment;
 - precise declaration of unavailable geometry or metadata.
 
-No robot CAD geometry is created by this protocol. All POC models are artificial conformance fixtures marked TEST-ONLY and must never be imported into the hexapod engineering manifest.
+No robot CAD geometry is created by this protocol. All POC models are artificial conformance fixtures marked TEST-ONLY and must never be imported into the hexapod engineering manifest. Public visibility is explicitly accepted for this synthetic fixture only; it does not authorize publication of real robot geometry, dimensions, parameters, or design intent.
 
 ## 2. Safety and authorization preconditions
 
 Execution is prohibited until all preconditions are recorded as PASS:
 
 1. The project owner has confirmed the actual intended use and the selected subscription's permitted purpose.
-2. The subscription provides private document storage appropriate to the design's confidentiality.
-3. A private document is owned by or explicitly authorized to the project owner.
-4. The API terms and current account/API limits have been reviewed.
+2. The project owner explicitly accepts that the fixture document is public and may be viewed or copied by other Onshape users.
+3. The public document is deliberately created by the project owner for this POC; it contains only synthetic primitives, test names, and arbitrary test transforms, with no real robot design data.
+4. The API terms and current account/API limits have been reviewed. Use only supported API endpoints and the owner's designated document; do not perform broad public-document discovery, scraping, or data mining.
 5. A dedicated credential has been created for the POC with the minimum supported permissions. If the platform cannot constrain it to read-only operations, this limitation must be explicitly accepted for the POC, and the test harness must enforce GET-only behavior.
 6. The credential is stored outside source control and notebook source. It must never appear in Git history, notebook output, exception traces, logs, screenshots, or the evidence bundle.
 7. The source document is a disposable, controlled TEST-ONLY fixture and contains no confidential robot design data.
-
-Do not use Onshape Public Documents for automated data mining or extraction. This POC only targets an authorized project-owned private document. Do not scrape public documents or use public examples as an extraction data source.
 
 ### 2.1 Plan and API budget
 
@@ -192,7 +190,7 @@ Do not classify a cylindrical face, edge or arbitrary geometry as a mechanical r
 
 | Test | Procedure | PASS condition |
 |---|---|---|
-| T-01 Authorization | Read private project-owned document using POC credential | Authorized access succeeds; no public-document scraping |
+| T-01 Authorization | Read the project-owner-created public TEST-ONLY document using POC credential | Authorized access succeeds for the designated fixture; no unrelated public-document scraping |
 | T-02 Immutable pin | Repeat assembly reads against same Version/Microversion | Every request uses exact same immutable reference |
 | T-03 Occurrence identity | Compare POC-F01 and POC-F02 | Repeated part definitions remain distinct occurrences |
 | T-04 Hierarchy | Inspect POC-F03 | Parent-child occurrence path matches independent expected result |
@@ -208,7 +206,7 @@ Do not classify a cylindrical face, edge or arbitrary geometry as a mechanical r
 Overall POC result:
 - **PASS:** all critical tests pass and limitations are bounded.
 - **PASS WITH RESTRICTIONS:** only if restrictions do not affect occurrence identity, hierarchy, joint semantics, transform correctness, immutable source pinning, read-only safety or reproducibility.
-- **BLOCKED:** missing permission, private source, fixture, API capability or independent expected result.
+- **BLOCKED:** missing permission, designated fixture, API capability or independent expected result.
 - **FAIL:** observed behavior contradicts expected results, source mutates, or critical semantics are unreliable.
 - **INDETERMINATE:** insufficient evidence to classify.
 
@@ -259,7 +257,7 @@ Stop immediately if:
 - instance identity, mate semantics or transforms cannot be independently reconciled;
 - any secret is exposed.
 
-Do not work around a stop condition by switching to public-document scraping, undocumented endpoints, UI scraping, or manual guesses.
+Do not work around a stop condition by switching to unrelated public-document scraping, undocumented endpoints, UI scraping, or manual guesses.
 
 ## 11. Execution record — open
 
@@ -267,7 +265,7 @@ Do not work around a stop condition by switching to public-document scraping, un
 |---|---|
 | Account purpose/use eligibility | NOT CONFIRMED |
 | Subscription tier | NOT CONFIRMED |
-| Private project document | NOT PROVIDED |
+| Public TEST-ONLY project document | NOT CREATED |
 | Dedicated POC credential | NOT CREATED |
 | API quota baseline | NOT MEASURED |
 | Controlled fixture assembly | NOT CREATED |
