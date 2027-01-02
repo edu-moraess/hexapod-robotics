@@ -56,6 +56,8 @@ def _utc(value: Any, label: str) -> datetime:
         raise ObservationError(f"{label} must be RFC3339 date-time") from exc
     if parsed.tzinfo is None or parsed.utcoffset() is None:
         raise ObservationError(f"{label} must include a UTC offset")
+    if parsed.utcoffset().total_seconds() != 0:
+        raise ObservationError(f"{label} must be expressed in UTC (Z or +00:00)")
     return parsed
 
 
@@ -101,8 +103,8 @@ def _validate_transform(value: Any, label: str) -> None:
     if direction not in {"child_to_parent", "parent_to_child"}:
         raise ObservationError(f"{label}.direction is unsupported")
     handedness = _string(transform.get("handedness"), f"{label}.handedness")
-    if handedness not in {"right", "left"}:
-        raise ObservationError(f"{label}.handedness must be right or left")
+    if handedness != "right":
+        raise ObservationError(f"{label}.handedness must be right for the normalized frame contract")
     _string(transform.get("rotation_representation"), f"{label}.rotation_representation")
     rotation = [row[:3] for row in numbers[:3]]
     for i in range(3):
